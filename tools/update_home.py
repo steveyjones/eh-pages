@@ -66,7 +66,7 @@ if k and len(rows) >= 4 and 'Year ahead' not in data.get('kpi_lock', []):
 else: notes.append('year-ahead kept (locked or table not read)')
 
 # forward book (section 2)
-m = re.search(r'aria-label="Listed paid hire by month: ([^"]+)"', r)
+m = re.search(r'aria-label="Listed paid (?:hire|bookings) by month[^:]*: ([^"]+)"', r)
 if m:
     months = []
     for mo, v in re.findall(r'([A-Za-z]+)\s*£([\d,]+)', m.group(1)):

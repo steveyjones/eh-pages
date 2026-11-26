@@ -27,6 +27,10 @@ bars = ''.join(
 decisions = ''.join(
     f'<li><span class="tag t-{e(t.lower())}">{e(t)}</span><div><strong>{e(h)}</strong>{"<p>" + e(p) + "</p>" if p else ""}</div></li>'
     for t, h, p in data.get('decisions', []))
+# fixed card names on the homepage, whatever the saved data says
+for p in data.get('papers', []):
+    if p.get('go') == 'report':
+        p['title'] = 'Report in more detail'
 NUMWORD = {1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight'}
 papers = ''.join(
     f'<a class="paper" href="#{p["go"]}" data-go="{p["go"]}"><span class="ic">{ICONS.get(p["icon"], "")}</span>'
@@ -213,7 +217,7 @@ footer{{margin:64px 0 0;padding:22px 0 36px;border-top:1px solid var(--line);fon
   <span class="private"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Trustees and Co-Leads only</span></div>
   <div class="herogrid"><div class="herol">
   <div class="eyebrow">Trustee portal</div>
-  <h1>The house, <em>at a glance</em></h1>
+  <h1>The house report <em>— at a glance</em></h1>
   <div class="meet" data-meet="{e(m["iso"])}"><div class="count"><span id="cd">–</span><small id="cdl">days to go</small></div>
   <div class="mt">Next meeting: {e(m["label"])}, {e(m["time"])}, {e(m["place"])}</div>
   <div class="ms">Then {later}</div></div>

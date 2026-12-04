@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept A — Gathered · Mosaic demo</title>
+<link rel="icon" type="image/svg+xml" href="assets/mosaic-favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;family=Josefin+Sans:wght@400;600;700&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F3EE}
+a{color:#213054}a:hover{color:#0F1A33}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.nav a{color:#213054;text-decoration:none}.nav a:hover{text-decoration:underline}
+.dark a{color:#FFFFFF}.dark a:hover{color:#E5BB49}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+@media (max-width:760px){.wrap{padding:0 16px}.hide-sm{display:none !important}.h1{font-size:44px !important}}
+</style>
+<style>
+.mdb{position:sticky;top:0;z-index:2147483000;display:flex;align-items:center;gap:14px;height:46px;padding:0 16px;
+background:#FFFFFF;border-bottom:1px solid #E2DCD0;box-shadow:0 1px 6px rgba(33,48,84,.06);
+font:500 14px/1 Roboto,system-ui,-apple-system,'Segoe UI',sans-serif;color:#213054;box-sizing:border-box}
+.mdb *{box-sizing:border-box}
+.mdb a{color:#213054;text-decoration:none}
+.mdb-brand{display:flex;align-items:center;gap:8px;font:700 13px 'Josefin Sans',sans-serif;letter-spacing:.18em}
+.mdb-brand img{width:24px;height:24px;display:block}
+.mdb-tag{padding:3px 8px;border-radius:999px;border:1.5px dashed #8C8473;color:#5A5446;font-size:11px;font-weight:700;letter-spacing:.08em}
+.mdb-title{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.mdb-sp{flex:1 1 auto}
+.mdb-menu{position:relative}
+.mdb-menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:8px;background:#F1ECE3;font-weight:700}
+.mdb-menu summary::-webkit-details-marker{display:none}
+.mdb-menu[open] summary{background:#213054;color:#FFFFFF}
+.mdb-panel{position:absolute;right:0;top:40px;width:300px;max-height:75vh;overflow:auto;background:#FFFFFF;border-radius:12px;
+box-shadow:0 18px 40px rgba(15,26,51,.25);padding:10px}
+.mdb-panel p{margin:8px 8px 4px;font:700 11px 'Josefin Sans',sans-serif;letter-spacing:.14em;color:#5A6378}
+.mdb-panel a{display:block;padding:9px 10px;border-radius:8px;font-weight:500}
+.mdb-panel a:hover,.mdb-panel a[aria-current]{background:#F6F3EE}
+.mdb-back{display:flex;align-items:center;height:34px;padding:0 12px;border-radius:8px;font-weight:700;border:1.5px solid #213054}
+.mdb a:focus-visible,.mdb summary:focus-visible{outline:3px solid #E5BB49;outline-offset:2px}
+@media (max-width:640px){.mdb-tag,.mdb-title{display:none}.mdb-back span{display:none}}
+</style>
+</head>
+<body>
+<div class="mdb" role="navigation" aria-label="Demo pages"><a class="mdb-brand" href="index.html"><img src="assets/mosaic-mark-color.svg" alt="">MOSAIC</a><span class="mdb-tag">DEMO · SAMPLE DATA</span><span class="mdb-title">Concept A — Gathered</span><span class="mdb-sp"></span><details class="mdb-menu"><summary>All pages ▾</summary><div class="mdb-panel"><p>PORTALS</p><a href="credentialing.html">Credentialing manager</a><a href="candidate.html">Candidate portal</a><a href="coaching.html">Leadership minister</a><a href="ministry-hub.html">Ministry Hub</a><a href="oversight.html">Oversight (Marta)</a><p>LEARNING</p><a href="learning.html">Mosaic Institute</a><p>TRUST &amp; SAFETY</p><a href="data-protection.html">How data is protected</a><p>WEBSITE CONCEPTS</p><a href="concept-a.html" aria-current="page">Concept A — Gathered</a><a href="concept-b.html">Concept B — Many Voices</a><a href="concept-c.html">Concept C — Pathways</a><a href="living-mosaic.html">Living mosaic</a></div></details><a class="mdb-back" href="index.html">←<span>&nbsp;All demos</span></a></div>
+<div id="dc-root-wrap"><div id="dc-root"></div></div>
+<script type="text/x-dc-template" id="dc-tpl">
+<div style="font-family:'Source Sans 3',sans-serif;color:#1B2333;background:#F6F3EE;font-size:18px;line-height:1.6">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<g id="mstar">
+<path fill="var(--o,#B891C2)" d="M100 0L100 95L195 95ZM300 0L300 95L205 95ZM0 100L95 100L95 195ZM0 300L95 300L95 205ZM400 100L305 100L305 195ZM400 300L305 300L305 205ZM100 400L100 305L195 305ZM300 400L300 305L205 305Z"></path>
+<path fill="var(--m,#213054)" d="M100 100L195 100L100 195ZM205 100L300 100L300 195ZM100 205L100 300L195 300ZM300 205L300 300L205 300Z"></path>
+<path fill="var(--c,#E5BB49)" d="M195 195L195 112L112 195ZM205 195L205 112L288 195ZM195 205L112 205L195 288ZM205 205L288 205L205 288Z"></path>
+</g>
+</defs>
+</svg>
+
+<!-- Assembly strip -->
+<div style="background:#E5BB49;color:#213054">
+<div class="wrap" style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:center;min-height:48px;padding-top:8px;padding-bottom:8px;font-size:16px">
+<span style="font-weight:600">Delegate Assembly 2026 — are you coming?</span>
+<a href="#" style="font-family:'Josefin Sans',sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px">RSVP now →</a>
+</div>
+</div>
+
+<!-- Header -->
+<header style="background:#F6F3EE;border-bottom:1px solid #E2DCD0">
+<div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:20px;padding-bottom:20px">
+<a href="#" style="display:flex;align-items:center;gap:14px;text-decoration:none">
+<svg viewBox="0 0 400 400" width="48" height="48" role="img" aria-label="Mosaic Mennonite Conference"><use href="#mstar"></use></svg>
+<span style="font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:24px;letter-spacing:.32em;color:#213054">MOSAIC</span>
+</a>
+<nav class="nav hide-sm" aria-label="Main" style="display:flex;flex-wrap:wrap;gap:28px;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:15px;letter-spacing:.05em;text-transform:uppercase">
+<a href="#">About</a><a href="#">Congregations</a><a href="#">Resources</a><a href="#">Events</a><a href="#">Institute</a><a href="#">Stories</a>
+</nav>
+<div style="display:flex;gap:12px;align-items:center">
+<button type="button" aria-label="Choose language" style="min-height:44px;padding:0 14px;border:1px solid #C9C1B2;background:transparent;border-radius:999px;font:600 14px 'Josefin Sans',sans-serif;color:#213054;letter-spacing:.05em">EN ▾</button>
+<a class="btn" href="#" style="background:#213054;color:#FFFFFF">Give</a>
+</div>
+</div>
+</header>
+
+<!-- Hero -->
+<section style="background:#213054;color:#FFFFFF;overflow:hidden">
+<div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding-top:96px;padding-bottom:96px">
+<div style="flex:1 1 460px;min-width:0">
+<p style="margin:0 0 24px;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:15px;letter-spacing:.24em;text-transform:uppercase;color:#E5BB49">Missional · Intercultural · Formational</p>
+<h1 class="h1" style="margin:0 0 28px;font-family:Fraunces,serif;font-weight:400;font-size:72px;line-height:1.04;letter-spacing:-.01em">Living like Jesus, <em style="color:#B891C2">together.</em></h1>
+<p style="margin:0 0 40px;max-width:540px;font-size:20px;color:#D7DCE8">A community of congregations and ministries across several U.S. states, with global connections — believing God’s design is for all people in all places to flourish.</p>
+<div class="dark" style="display:flex;flex-wrap:wrap;gap:16px">
+<a class="btn" href="#" style="background:#E5BB49;color:#213054">Find a congregation</a>
+<a class="btn" href="#" style="border:1px solid #8C97B3;color:#FFFFFF">Who we are</a>
+</div>
+</div>
+<div style="flex:1 1 420px;min-width:0;display:flex;justify-content:center">
+<svg viewBox="0 0 1240 1240" style="width:100%;max-width:520px;height:auto" aria-hidden="true">
+<rect width="1240" height="1240" fill="#1A2747"></rect>
+<g transform="translate(20 20)"><use href="#mstar" style="--o:#B891C2;--m:#F6F3EE;--c:#E5BB49"></use></g>
+<g transform="translate(420 20)"><use href="#mstar" style="--o:#68B0AB;--m:#2E4374;--c:#F6F3EE"></use></g>
+<g transform="translate(820 20)"><use href="#mstar" style="--o:#E5BB49;--m:#B891C2;--c:#F6F3EE"></use></g>
+<g transform="translate(20 420)"><use href="#mstar" style="--o:#E5BB49;--m:#2E4374;--c:#68B0AB"></use></g>
+<g transform="translate(420 420)"><use href="#mstar" style="--o:#B891C2;--m:#F6F3EE;--c:#E5BB49"></use></g>
+<g transform="translate(820 420)"><use href="#mstar" style="--o:#68B0AB;--m:#F6F3EE;--c:#B891C2"></use></g>
+<g transform="translate(20 820)"><use href="#mstar" style="--o:#F6F3EE;--m:#B891C2;--c:#2E4374"></use></g>
+<g transform="translate(420 820)"><use href="#mstar" style="--o:#E5BB49;--m:#68B0AB;--c:#F6F3EE"></use></g>
+<g transform="translate(820 820)"><use href="#mstar" style="--o:#B891C2;--m:#2E4374;--c:#E5BB49"></use></g>
+</svg>
+</div>
+</div>
+</section>
+
+<!-- Three threads -->
+<section style="padding:112px 0 96px">
+<div class="wrap">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:56px">
+<div style="max-width:640px">
+<p style="margin:0 0 12px;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:#5A6378">Our priorities</p>
+<h2 style="margin:0;font-family:Fraunces,serif;font-weight:400;font-size:48px;line-height:1.1;color:#213054">Three threads, one quilt.</h2>
+</div>
+<p style="margin:0;max-width:420px;color:#4A5266">By the power of the Spirit, we shape our life and work together around three priorities.</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px">
+<article style="background:#FFFFFF;border-radius:4px;padding:40px 36px;display:flex;flex-direction:column;gap:16px">
+<svg viewBox="0 0 400 400" width="56" height="56" aria-hidden="true"><use href="#mstar" style="--o:#68B0AB;--m:#213054;--c:#E5BB49"></use></svg>
+<h3 style="margin:0;font-family:Fraunces,serif;font-weight:600;font-size:28px;color:#213054">Missional</h3>
+<p style="margin:0;color:#4A5266">Sent to heal what has been broken — in our relationships, our neighbourhoods and the world — by sharing and living the Good News of Jesus.</p>
+<a href="#" style="margin-top:auto;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase">Explore missional →</a>
+</article>
+<article style="background:#FFFFFF;border-radius:4px;padding:40px 36px;display:flex;flex-direction:column;gap:16px">
+<svg viewBox="0 0 400 400" width="56" height="56" aria-hidden="true"><use href="#mstar" style="--o:#B891C2;--m:#213054;--c:#E5BB49"></use></svg>
+<h3 style="margin:0;font-family:Fraunces,serif;font-weight:600;font-size:28px;color:#213054">Intercultural</h3>
+<p style="margin:0;color:#4A5266">Made in God’s image, we celebrate our cultural differences, let our relationships across cultures change us, and work together for racial justice.</p>
+<a href="#" style="margin-top:auto;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase">Explore intercultural →</a>
+</article>
+<article style="background:#FFFFFF;border-radius:4px;padding:40px 36px;display:flex;flex-direction:column;gap:16px">
+<svg viewBox="0 0 400 400" width="56" height="56" aria-hidden="true"><use href="#mstar" style="--o:#E5BB49;--m:#213054;--c:#68B0AB"></use></svg>
+<h3 style="margin:0;font-family:Fraunces,serif;font-weight:600;font-size:28px;color:#213054">Formational</h3>
+<p style="margin:0;color:#4A5266">As Anabaptist Christians we are called both to know and to follow God — becoming more like Jesus as we build relationships and share the Good News.</p>
+<a href="#" style="margin-top:auto;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase">Explore formational →</a>
+</article>
+</div>
+</div>
+</section>
+
+<!-- Find a congregation -->
+<section style="background:#EAE4D8;padding:96px 0">
+<div class="wrap" style="display:flex;flex-wrap:wrap;gap:56px;align-items:center">
+<div style="flex:1 1 420px;min-width:0">
+<p style="margin:0 0 12px;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:#5A6378">Church &amp; ministry directory</p>
+<h2 style="margin:0 0 20px;font-family:Fraunces,serif;font-weight:400;font-size:44px;line-height:1.1;color:#213054">Find a Mosaic congregation near you.</h2>
+<p style="margin:0 0 32px;color:#4A5266">Worshipping in many languages, in cities, suburbs and countryside. Search by place, language or ministry.</p>
+<form style="display:flex;flex-wrap:wrap;gap:12px">
+<label style="flex:1 1 260px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#213054">Town, city or ZIP
+<input type="text" placeholder="e.g. Souderton, PA" style="min-height:52px;padding:0 16px;border:1px solid #B7AE9D;border-radius:4px;font:inherit;font-weight:400;font-size:17px;background:#FFFFFF"></label>
+<label style="flex:0 1 200px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#213054">Worship language
+<select style="min-height:52px;padding:0 12px;border:1px solid #B7AE9D;border-radius:4px;font:inherit;font-weight:400;font-size:17px;background:#FFFFFF"><option>Any</option><option>English</option><option>Español</option><option>Tiếng Việt</option><option>Bahasa Indonesia</option><option>Kreyòl ayisyen</option><option>中文</option></select></label>
+<button type="button" class="btn" style="align-self:flex-end;border:0;background:#213054;color:#FFFFFF;cursor:pointer">Search</button>
+</form>
+</div>
+<div style="flex:1 1 420px;min-width:0;aspect-ratio:4/3;background:#D5CDBD;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#5A6378;font-size:15px;text-align:center;padding:24px;box-sizing:border-box">[Interactive map of congregations]</div>
+</div>
+</section>
+
+<!-- Stories -->
+<section style="padding:112px 0 96px">
+<div class="wrap">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:48px">
+<h2 style="margin:0;font-family:Fraunces,serif;font-weight:400;font-size:44px;color:#213054">Stories from the conference</h2>
+<a href="#" style="font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase">All articles →</a>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px 32px">
+<article style="display:flex;flex-direction:column;gap:14px">
+<div style="aspect-ratio:3/2;background:#DDD6C8;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#5A6378;font-size:15px">[Story photo]</div>
+<p style="margin:0;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#2F7A5E">Missional</p>
+<h3 style="margin:0;font-family:Fraunces,serif;font-weight:600;font-size:24px;line-height:1.25;color:#213054">[Latest article headline]</h3>
+<p style="margin:0;color:#4A5266;font-size:17px">[Short standfirst pulled from the article’s first paragraph.]</p>
+</article>
+<article style="display:flex;flex-direction:column;gap:14px">
+<div style="aspect-ratio:3/2;background:#DDD6C8;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#5A6378;font-size:15px">[Story photo]</div>
+<p style="margin:0;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#7A4E8A">Intercultural</p>
+<h3 style="margin:0;font-family:Fraunces,serif;font-weight:600;font-size:24px;line-height:1.25;color:#213054">[Article headline]</h3>
+<p style="margin:0;color:#4A5266;font-size:17px">[Short standfirst.]</p>
+</article>
+<article style="display:flex;flex-direction:column;gap:14px">
+<div style="aspect-ratio:3/2;background:#DDD6C8;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#5A6378;font-size:15px">[Story photo]</div>
+<p style="margin:0;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#8A6410">Formational</p>
+<h3 style="margin:0;font-family:Fraunces,serif;font-weight:600;font-size:24px;line-height:1.25;color:#213054">[Article headline]</h3>
+<p style="margin:0;color:#4A5266;font-size:17px">[Short standfirst.]</p>
+</article>
+</div>
+</div>
+</section>
+
+<!-- Gather + Institute -->
+<section style="padding:0 0 112px">
+<div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px">
+<div style="background:#FFFFFF;border-radius:4px;padding:48px 40px">
+<h2 style="margin:0 0 28px;font-family:Fraunces,serif;font-weight:400;font-size:36px;color:#213054">Gather with us</h2>
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column">
+<li style="display:flex;gap:24px;padding:20px 0;border-top:1px solid #E2DCD0"><span style="flex:0 0 72px;font-family:'Josefin Sans',sans-serif;font-weight:700;color:#213054">[DATE]</span><span><a href="#" style="font-weight:600;font-size:19px">Delegate Assembly 2026</a><br><span style="color:#5A6378;font-size:16px">Delegates, pastors and members discern together.</span></span></li>
+<li style="display:flex;gap:24px;padding:20px 0;border-top:1px solid #E2DCD0"><span style="flex:0 0 72px;font-family:'Josefin Sans',sans-serif;font-weight:700;color:#213054">[DATE]</span><span><a href="#" style="font-weight:600;font-size:19px">Youth Event</a><br><span style="color:#5A6378;font-size:16px">Young people from across the conference.</span></span></li>
+<li style="display:flex;gap:24px;padding:20px 0;border-top:1px solid #E2DCD0;border-bottom:1px solid #E2DCD0"><span style="flex:0 0 72px;font-family:'Josefin Sans',sans-serif;font-weight:700;color:#213054">[DATE]</span><span><a href="#" style="font-weight:600;font-size:19px">[Next calendar event]</a><br><span style="color:#5A6378;font-size:16px">From the conference calendar.</span></span></li>
+</ul>
+<a href="#" style="display:inline-block;margin-top:24px;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase">Full calendar →</a>
+</div>
+<div style="background:#213054;color:#FFFFFF;border-radius:4px;padding:48px 40px;display:flex;flex-direction:column;gap:20px" class="dark">
+<p style="margin:0;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:#E5BB49">Mosaic Institute</p>
+<h2 style="margin:0;font-family:Fraunces,serif;font-weight:400;font-size:36px;line-height:1.15">Formation for leaders, congregations and anyone following Jesus.</h2>
+<p style="margin:0;color:#D7DCE8">Courses, cohorts and learning grounded in Anabaptist faith and practice.</p>
+<a class="btn" href="#" style="align-self:flex-start;margin-top:auto;background:#E5BB49;color:#213054">Browse learning</a>
+</div>
+</div>
+</section>
+
+<!-- Give -->
+<section style="background:#E5BB49;padding:80px 0">
+<div class="wrap" style="display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between">
+<h2 style="margin:0;max-width:720px;font-family:Fraunces,serif;font-weight:400;font-size:40px;line-height:1.15;color:#213054">Your gifts help congregations flourish and new communities begin.</h2>
+<a class="btn" href="#" style="background:#213054;color:#FFFFFF">Give to Mosaic</a>
+</div>
+</section>
+
+<!-- Footer -->
+<footer class="dark" style="background:#172340;color:#D7DCE8;padding:80px 0 40px;font-size:16px">
+<div class="wrap">
+<div style="display:flex;flex-wrap:wrap;gap:48px;justify-content:space-between;margin-bottom:56px">
+<div style="flex:1 1 280px;max-width:360px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;align-items:center;gap:14px">
+<svg viewBox="0 0 400 400" width="44" height="44" role="img" aria-label="Mosaic Mennonite Conference"><use href="#mstar" style="--m:#FFFFFF"></use></svg>
+<span style="font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:22px;letter-spacing:.32em;color:#FFFFFF">MOSAIC</span>
+</div>
+<p style="margin:0">Mosaic Mennonite Conference — a community of congregations and ministries committed to living like Jesus together.</p>
+<p style="margin:0;font-size:14px;color:#AEB7CC">Aligned with Mennonite World Conference</p>
+</div>
+<nav aria-label="Footer" style="flex:2 1 520px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px">
+<div style="display:flex;flex-direction:column;gap:10px"><p style="margin:0 0 6px;font-family:'Josefin Sans',sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:#E5BB49">About</p><a href="#">Our history</a><a href="#">Vision &amp; mission</a><a href="#">Staff</a><a href="#">Boards</a></div>
+<div style="display:flex;flex-direction:column;gap:10px"><p style="margin:0 0 6px;font-family:'Josefin Sans',sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:#E5BB49">Resources</p><a href="#">Leaders’ resources</a><a href="#">Conference documents</a><a href="#">Church safety</a><a href="#">Pastoral openings</a></div>
+<div style="display:flex;flex-direction:column;gap:10px"><p style="margin:0 0 6px;font-family:'Josefin Sans',sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:#E5BB49">Media</p><a href="#">Articles</a><a href="#">Newsletters</a><a href="#">Video &amp; audio</a><a href="#">Bulletin announcements</a></div>
+<div style="display:flex;flex-direction:column;gap:10px"><p style="margin:0 0 6px;font-family:'Josefin Sans',sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:#E5BB49">Language</p><a href="#">English</a><a href="#">Español</a><a href="#">Tiếng Việt</a><a href="#">Bahasa Indonesia</a><a href="#">Kreyòl ayisyen</a><a href="#">繁體中文</a></div>
+</nav>
+</div>
+<div style="border-top:1px solid #33416A;padding-top:24px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:14px;color:#AEB7CC">
+<span>© 2026 Mosaic Mennonite Conference</span>
+<span style="display:flex;gap:20px"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Contact</a></span>
+</div>
+</div>
+</footer>
+
+</div>
+</script>
+<script type="text/x-dc" id="dc-logic" data-props='{"$preview":{"width":1440,"height":4300}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+<script src="assets/morphdom-umd.min.js"></script>
+<script src="assets/dc-lite.js"></script>
+</body>
+</html>

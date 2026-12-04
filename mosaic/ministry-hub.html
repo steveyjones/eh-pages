@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ministry Hub · Mosaic demo</title>
+<link rel="icon" type="image/svg+xml" href="assets/mosaic-favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&amp;family=Roboto:wght@400;500;700&amp;family=Fraunces:opsz,wght@9..144,400&amp;family=Noto+Sans+TC:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F3EE}
+a{color:#213054}a:hover{color:#0F1A33}
+.mh-card{background:#FFFFFF;border-radius:18px;box-shadow:0 1px 2px rgba(33,48,84,.06),0 6px 20px rgba(33,48,84,.06);padding:24px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.mh-h{margin:0;font-family:'Josefin Sans','Noto Sans TC',sans-serif;font-weight:700;font-size:20px;color:#213054}
+.mh-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:0;font:600 15px Roboto,'Noto Sans TC',sans-serif;cursor:pointer}
+.mh-btn:focus-visible,.mh-pick:focus-visible,.mh-lang:focus-visible{outline:3px solid #E5BB49;outline-offset:2px}
+.mh-pick{all:unset;box-sizing:border-box;flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;font:700 17px 'Josefin Sans',sans-serif;cursor:pointer}
+.mh-lang{appearance:none;-webkit-appearance:none;min-height:44px;padding:0 40px 0 40px;border:1.5px solid #3B4A75;border-radius:999px;background:#2E4374;color:#FFFFFF;font:600 15px Roboto,'Noto Sans TC',sans-serif;cursor:pointer}
+@keyframes mh-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.mh-anim{animation:mh-in .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes mh-toast{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+.mh-toast{animation:mh-toast .3s ease both}
+</style>
+<style>
+.mdb{position:sticky;top:0;z-index:2147483000;display:flex;align-items:center;gap:14px;height:46px;padding:0 16px;
+background:#FFFFFF;border-bottom:1px solid #E2DCD0;box-shadow:0 1px 6px rgba(33,48,84,.06);
+font:500 14px/1 Roboto,system-ui,-apple-system,'Segoe UI',sans-serif;color:#213054;box-sizing:border-box}
+.mdb *{box-sizing:border-box}
+.mdb a{color:#213054;text-decoration:none}
+.mdb-brand{display:flex;align-items:center;gap:8px;font:700 13px 'Josefin Sans',sans-serif;letter-spacing:.18em}
+.mdb-brand img{width:24px;height:24px;display:block}
+.mdb-tag{padding:3px 8px;border-radius:999px;border:1.5px dashed #8C8473;color:#5A5446;font-size:11px;font-weight:700;letter-spacing:.08em}
+.mdb-title{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.mdb-sp{flex:1 1 auto}
+.mdb-menu{position:relative}
+.mdb-menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:8px;background:#F1ECE3;font-weight:700}
+.mdb-menu summary::-webkit-details-marker{display:none}
+.mdb-menu[open] summary{background:#213054;color:#FFFFFF}
+.mdb-panel{position:absolute;right:0;top:40px;width:300px;max-height:75vh;overflow:auto;background:#FFFFFF;border-radius:12px;
+box-shadow:0 18px 40px rgba(15,26,51,.25);padding:10px}
+.mdb-panel p{margin:8px 8px 4px;font:700 11px 'Josefin Sans',sans-serif;letter-spacing:.14em;color:#5A6378}
+.mdb-panel a{display:block;padding:9px 10px;border-radius:8px;font-weight:500}
+.mdb-panel a:hover,.mdb-panel a[aria-current]{background:#F6F3EE}
+.mdb-back{display:flex;align-items:center;height:34px;padding:0 12px;border-radius:8px;font-weight:700;border:1.5px solid #213054}
+.mdb a:focus-visible,.mdb summary:focus-visible{outline:3px solid #E5BB49;outline-offset:2px}
+@media (max-width:640px){.mdb-tag,.mdb-title{display:none}.mdb-back span{display:none}}
+</style>
+</head>
+<body>
+<div class="mdb" role="navigation" aria-label="Demo pages"><a class="mdb-brand" href="index.html"><img src="assets/mosaic-mark-color.svg" alt="">MOSAIC</a><span class="mdb-tag">DEMO · SAMPLE DATA</span><span class="mdb-title">Ministry Hub</span><span class="mdb-sp"></span><details class="mdb-menu"><summary>All pages ▾</summary><div class="mdb-panel"><p>PORTALS</p><a href="credentialing.html">Credentialing manager</a><a href="candidate.html">Candidate portal</a><a href="coaching.html">Leadership minister</a><a href="ministry-hub.html" aria-current="page">Ministry Hub</a><a href="oversight.html">Oversight (Marta)</a><p>LEARNING</p><a href="learning.html">Mosaic Institute</a><p>TRUST &amp; SAFETY</p><a href="data-protection.html">How data is protected</a><p>WEBSITE CONCEPTS</p><a href="concept-a.html">Concept A — Gathered</a><a href="concept-b.html">Concept B — Many Voices</a><a href="concept-c.html">Concept C — Pathways</a><a href="living-mosaic.html">Living mosaic</a></div></details><a class="mdb-back" href="index.html">←<span>&nbsp;All demos</span></a></div>
+<div id="dc-root-wrap"><div id="dc-root"></div></div>
+<script type="text/x-dc-template" id="dc-tpl">
+<div lang="{{langCode}}" style="min-height:100vh;background:#F6F3EE;font-family:Roboto,'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;color:#1B2333;font-size:16px;line-height:1.5">
+
+<header style="background:#213054;color:#FFFFFF">
+<div style="max-width:1280px;margin:0 auto;padding:14px 24px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px">
+<div style="display:flex;align-items:center;gap:12px">
+<svg viewBox="0 0 1050 400" height="36" width="95" role="img" aria-label="Mosaic Mennonite Conference" style="display:block"><g><path fill="#B891C2" d="M100 0L100 95L195 95ZM300 0L300 95L205 95ZM0 100L95 100L95 195ZM0 300L95 300L95 205ZM400 100L305 100L305 195ZM400 300L305 300L305 205ZM100 400L100 305L195 305ZM300 400L300 305L205 305Z"/><path fill="#FFFFFF" d="M100 100L195 100L100 195ZM205 100L300 100L300 195ZM100 205L100 300L195 300ZM300 205L300 300L205 300Z"/><path fill="#E5BB49" d="M195 195L195 112L112 195ZM205 195L205 112L288 195ZM195 205L112 205L195 288ZM205 205L288 205L205 288Z"/></g><path fill="#FFFFFF" d="M450.0 241.0V159.0H450.10933324079815L492.24646661147 218.7835600763331L487.2607996946338 217.7339418792843L529.2885998245075 159.0H529.4635347448198V241.0H517.8521762736481V185.39341562619217L518.6175176344108 191.3630990605631L489.33815729532563 232.82215466399668H489.1194908137294L459.29345559547784 191.3630990605631L461.28335007360147 185.8744888258446V241.0Z M581.2569358982795 201.4223495782925Q581.2569358982795 193.177616184408 584.3838683201411 185.85228471334574Q587.5108007420026 178.52695324228347 593.0758653011799 172.8744212229501Q598.6409298603572 167.22188920361674 605.975070566786 164.00748932159914Q613.3092112732148 160.79308943958154 621.6972001362498 160.79308943958154Q630.0195873197706 160.79308943958154 637.360291675913 164.00932322578203Q644.7009960320555 167.22555701198252 650.3381551663088 172.876255127133Q655.9753143005619 178.52695324228347 659.1569133428225 185.85228471334574Q662.338512385083 193.177616184408 662.338512385083 201.43440168841482Q662.338512385083 209.8223905514497 659.1569133428225 217.15653125787853Q655.9753143005619 224.49067196430735 650.3446480618705 230.05573652348465Q644.7139818231792 235.62080108266196 637.3696161114142 238.74773350452347Q630.025250399649 241.874665926385 621.6912224408225 241.874665926385Q613.2915928024817 241.874665926385 605.9662613314194 238.79146506580756Q598.6409298603572 235.7082642052301 593.0758653011799 230.1869312073369Q587.5108007420026 224.66559820944371 584.3838683201411 217.320023506833Q581.2569358982795 209.97444880422228 581.2569358982795 201.4223495782925ZM593.2837658895895 201.46767378948053Q593.2837658895895 207.54397626471896 595.4898561110418 212.82231710607607Q597.6959463324941 218.10065794743318 601.6343530132635 222.1155991980376Q605.5727596940329 226.130540448642 610.7694008935373 228.3827939313548Q615.9660420930417 230.63504741406763 621.9791773970551 230.63504741406763Q627.9422297190788 230.63504741406763 633.0917967325902 228.3827939313548Q638.2413637461017 226.130540448642 642.084257079817 222.11306758571303Q645.9271504135322 218.09559472278406 648.1194164036526 212.8139056199654Q650.311682393773 207.53221651714676 650.311682393773 201.43892351581235Q650.311682393773 195.32057546461385 648.0922297508173 189.98513847167524Q645.8727771078615 184.64970147873663 641.9877225123225 180.61502849515043Q638.1026679167837 176.58035551156422 632.9209881475215 174.30653173173155Q627.7393083782591 172.03270795189889 621.7539925803972 172.03270795189889Q615.6978011996106 172.03270795189889 610.5248043951887 174.32058383221397Q605.3518075907667 176.60845971252905 601.4607069820928 180.6728121569169Q597.5696063734189 184.73716460130478 595.4266861315042 190.07235026343142Q593.2837658895895 195.40753592555808 593.2837658895895 201.46767378948053Z M755.4600347133986 176.8433792221922Q751.3490857740023 174.67856717410803 746.5274924573578 173.12603168470434Q741.7058991407132 171.57349619530066 737.2451150613958 171.57349619530066Q731.10062683435 171.57349619530066 727.4926559135394 174.3505327510104Q723.8846849927287 177.12756930672015 723.8846849927287 181.9382058763102Q723.8846849927287 185.39311199503865 726.2790768935845 187.89683279910474Q728.6734687944404 190.4005536031708 732.511054268726 192.25921435915103Q736.3486397430116 194.11787511513123 740.5688872225028 195.71413349064318Q744.198745611895 197.06986394150476 747.7739373808881 198.85199663403176Q751.3491291498814 200.6341293265588 754.2136548536868 203.24719638418674Q757.0781805574921 205.86026344181465 758.7837765113902 209.74159782773597Q760.4893724652882 213.62293221365732 760.4893724652882 219.28639929210567Q760.4893724652882 225.5402554606529 757.3624400434267 230.67892211575267Q754.2355076215651 235.81758877085244 748.3752355045747 238.84612734861872Q742.5149633875842 241.874665926385 734.2493426226833 241.874665926385Q729.1762993350371 241.874665926385 724.4203033603187 240.74854135382253Q719.6643073856003 239.62241678126009 715.487761104278 237.7090850672929Q711.3112148229555 235.79575335332572 707.9218496575104 233.49972927103767L713.1261830559428 224.33747703458792Q715.7939210715576 226.28361392590003 719.1723164771845 227.93454325939896Q722.5507118828115 229.5854725928979 726.2024317152578 230.59133320313515Q729.8541515477042 231.59719381337243 733.1778629825805 231.59719381337243Q736.7639637851612 231.59719381337243 740.2735365242887 230.36174467518765Q743.7831092634162 229.1262955370029 746.0900250289401 226.43672644144922Q748.3969407944641 223.74715734589554 748.3969407944641 219.33013085338973Q748.3969407944641 215.65658427859248 746.3524274094084 213.09820986689107Q744.3079140243526 210.53983545518966 740.9951419861793 208.68117903679735Q737.682369948006 206.82252261840503 733.8557325455992 205.40119916320523Q730.1384023584629 203.97986703282962 726.2898688122987 202.2305308424717Q722.4413352661343 200.4811946521138 719.1503986454877 197.9774564976961Q715.859462024841 195.4737183432784 713.8586585131299 191.8110417637775Q711.8578550014187 188.1483651842766 711.8578550014187 182.87848215738504Q711.8578550014187 176.4496650429982 714.8645234609551 171.70458677704312Q717.8711919204914 166.95950851108802 723.2285337323632 164.21523375684413Q728.585875544235 161.47095900260024 735.5394887443825 161.23042240277402Q743.5646162853362 161.23042240277402 749.4576849044959 163.17656796926195Q755.3507535236554 165.12271353574988 759.8990267510683 167.89979346733872Z M804.0172049049021 241.0 838.9164308887887 158.40962826025276H839.6161705700373L874.5153965539239 241.0H861.0890785249408L835.7675849728181 176.7122712900981L844.1426344054511 171.15805070068973L815.5410915783298 241.0ZM825.2498625407812 211.26138452843753H853.523275517871L857.4812030310641 221.27644124821816H821.7730082272404Z M923.0944542140089 161.6677553659665H934.7495442464647V241.0H923.0944542140089Z M1050.0 234.9429141692916Q1048.2069539362974 236.2111728224092 1044.7629525135685 237.89491167084097Q1041.3189510908398 239.57865051927274 1036.661335947453 240.7594590625859Q1032.003720804066 241.94026760589904 1026.4276994978343 241.874665926385Q1017.1780969161019 241.74346256735691 1009.7980988246406 238.56186352509633Q1002.4181007331792 235.38026448283574 997.2466375759104 229.86986654405752Q992.0751744186415 224.3594686052793 989.3199776180463 217.2090720545292Q986.5647808174512 210.05867550377909 986.5647808174512 201.94614556648793Q986.5647808174512 193.02454270714998 989.4183757997295 185.50241053513352Q992.2719707820078 177.98027836311707 997.5308970618448 172.44801464369678Q1002.7898233416819 166.9157509242765 1009.9620856730741 163.85442018192902Q1017.1343480044662 160.79308943958154 1025.7060810231799 160.79308943958154Q1033.0095727391274 160.79308943958154 1038.891714974348 162.76109644912358Q1044.7738572095684 164.72910345866563 1048.8847801234372 167.2874995583066L1044.227121604171 178.2428499095137Q1041.0564749713772 176.03432365049707 1036.4098165750447 174.03351580119798Q1031.7631581787125 172.03270795189889 1026.0778209820342 172.03270795189889Q1020.5674620815471 172.03270795189889 1015.5928299883478 174.25216059485467Q1010.6181978951485 176.47161323781046 1006.8243569949107 180.47318989811745Q1003.0305160946727 184.47476655842445 1000.8657300721161 189.79926849224807Q998.7009440495593 195.12377042607173 998.7009440495593 201.33386900780744Q998.7009440495593 207.60957794423302 1000.6579986496348 212.98875083604364Q1002.6150532497103 218.36792372785425 1006.2886301876229 222.31483376776217Q1009.9622071255354 226.2617438076701 1015.1117741390469 228.44839561086886Q1020.2613411525584 230.63504741406763 1026.6682360976604 230.63504741406763Q1032.8127763757611 230.63504741406763 1037.4703698312085 228.75450786468164Q1042.1279632866558 226.87396831529566 1045.0580733196236 224.53423869725097Z"/></svg>
+<span style="width:1px;height:24px;background:#3B4A75"></span>
+<span style="font-weight:600;font-size:16px;color:#D7DCE8">Ministry Hub</span>
+</div>
+<nav aria-label="Portal" style="display:flex;flex-wrap:wrap;gap:6px;flex:1 1 auto">
+<a href="#" aria-current="page" style="padding:10px 14px;border-radius:8px;background:#2E4374;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:15px">{{t.navHome}}</a>
+<a href="#" style="padding:10px 14px;border-radius:8px;color:#C9D0E0;text-decoration:none;font-weight:500;font-size:15px">{{t.navCred}}</a>
+<a href="#" style="padding:10px 14px;border-radius:8px;color:#C9D0E0;text-decoration:none;font-weight:500;font-size:15px">{{t.navCong}}</a>
+<a href="#" style="padding:10px 14px;border-radius:8px;color:#C9D0E0;text-decoration:none;font-weight:500;font-size:15px">{{t.navLearn}}</a>
+</nav>
+<div style="display:flex;align-items:center;gap:12px;margin-left:auto">
+<label style="position:relative;display:flex;align-items:center">
+<span style="position:absolute;left:-9999px">{{t.lang}}</span>
+<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#E5BB49" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute;left:14px;pointer-events:none"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"></path></svg>
+<select class="mh-lang" value="{{langCode}}" onChange="{{setLang}}">
+<sc-for list="{{langs}}" as="o" hint-placeholder-count="6"><option value="{{o.code}}">{{o.name}}</option></sc-for>
+</select>
+<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute;right:14px;pointer-events:none"><path d="M6 9l6 6 6-6"></path></svg>
+</label>
+<span aria-label="Ana Torres" style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#68B0AB;color:#213054;font-weight:700;font-size:14px">AT</span>
+</div>
+</div>
+</header>
+
+<section style="background:#213054;color:#FFFFFF;position:relative;overflow:hidden">
+<svg viewBox="0 0 400 400" aria-hidden="true" style="position:absolute;right:-80px;top:-70px;width:400px;height:400px;opacity:.12">
+<path fill="#B891C2" d="M100 0L100 95L195 95ZM300 0L300 95L205 95ZM0 100L95 100L95 195ZM0 300L95 300L95 205ZM400 100L305 100L305 195ZM400 300L305 300L305 205ZM100 400L100 305L195 305ZM300 400L300 305L205 305Z"></path>
+<path fill="#FFFFFF" d="M100 100L195 100L100 195ZM205 100L300 100L300 195ZM100 205L100 300L195 300ZM300 205L300 300L205 300Z"></path>
+<path fill="#E5BB49" d="M195 195L195 112L112 195ZM205 195L205 112L288 195ZM195 205L112 205L195 288ZM205 205L288 205L205 288Z"></path>
+</svg>
+<div style="position:relative;max-width:1280px;margin:0 auto;padding:36px 24px 92px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between">
+<div style="flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:10px">
+<p style="margin:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+<span style="font-family:'Josefin Sans','Noto Sans TC',sans-serif;font-weight:600;font-size:14px;letter-spacing:.22em;color:#E5BB49">{{t.greet}}</span>
+<span style="padding:3px 10px;border-radius:999px;border:1.5px dashed #8C97B3;color:#D7DCE8;font-size:12px;font-weight:700;letter-spacing:.08em">{{t.sample}}</span>
+<sc-if value="{{notEnglish}}" hint-placeholder-val="{{false}}"><span style="padding:3px 10px;border-radius:999px;background:#2E4374;color:#D7DCE8;font-size:12px;font-weight:600">{{t.aiNote}}</span></sc-if>
+</p>
+<h1 style="margin:0;font-family:Fraunces,'Noto Sans TC',serif;font-weight:400;font-size:44px;line-height:1.12">{{t.h1}}</h1>
+<p style="margin:0;max-width:600px;font-size:18px;color:#D7DCE8">{{t.lead}}</p>
+</div>
+<div style="flex:0 1 380px;display:flex;flex-direction:column;gap:10px;padding:20px 22px;border-radius:18px;background:#2E4374">
+<span style="font:700 13px 'Josefin Sans','Noto Sans TC',sans-serif;letter-spacing:.16em;color:#E5BB49">{{t.myCred}}</span>
+<span style="font:400 26px Fraunces,'Noto Sans TC',serif">{{t.ordained}}</span>
+<span style="display:flex;flex-wrap:wrap;gap:6px"><span style="padding:3px 10px;border-radius:999px;background:#E4F1EB;color:#1F4D3B;font-size:13px;font-weight:700">{{t.active}}</span><span style="padding:3px 10px;border-radius:999px;background:#213054;color:#D7DCE8;font-size:13px;font-weight:600">{{t.since}}</span></span>
+<span style="font-size:15px;color:#D7DCE8">{{t.role}}</span>
+<span style="font-size:14px;color:#C9D0E0">{{t.report}}</span>
+</div>
+</div>
+</section>
+
+<div style="max-width:1280px;margin:-60px auto 0;padding:0 24px 64px;box-sizing:border-box;position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:24px;align-items:start">
+
+<section class="mh-card mh-anim" aria-label="{{t.safeH}}" style="grid-column:1/-1">
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline">
+<h2 class="mh-h">{{t.safeH}}</h2>
+<span style="font-size:14px;color:#5A6378">{{t.safeNote}}</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
+<sc-for list="{{safety}}" as="s" hint-placeholder-count="4">
+<div style="{{s.box}}">
+<span style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><span style="font-weight:700;font-size:16px;color:#213054">{{s.name}}</span><span style="{{s.pill}}">{{s.status}}</span></span>
+<span style="font-size:14px;color:#4A5266">{{s.detail}}</span>
+<span style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto">
+<span style="font-size:14px;font-weight:700;color:#213054">{{s.date}}</span>
+<sc-if value="{{s.canRenew}}" hint-placeholder-val="{{false}}"><button type="button" class="mh-btn" onClick="{{s.renew}}" style="min-height:40px;background:#213054;color:#FFFFFF">{{s.action}}</button></sc-if>
+</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section class="mh-card mh-anim" aria-label="{{t.coachH}}" style="animation-delay:80ms">
+<h2 class="mh-h">{{t.coachH}}</h2>
+<div style="display:flex;gap:12px;align-items:center"><span style="flex:0 0 48px;height:48px;border-radius:50%;background:#7A4E8A;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:700">LM</span><span><span style="display:block;font-weight:700;color:#213054">[Leadership minister]</span><span style="font-size:14px;color:#5A6378">{{t.nextSession}}</span></span></div>
+<div style="padding:12px 14px;border-radius:12px;background:#FBF4DE;font-size:15px;color:#3D3420"><b>{{t.agreedLabel}}</b> {{t.agreedText}}</div>
+<p style="margin:0;font-weight:600;font-size:15px;color:#213054">{{t.arrive}}</p>
+<div role="group" aria-label="{{t.ariaEnergy}}" style="display:flex;gap:6px">
+<sc-for list="{{pulse}}" as="p" hint-placeholder-count="5"><button type="button" class="mh-pick" aria-pressed="{{p.aria}}" onClick="{{p.pick}}" style="{{p.style}}">{{p.n}}</button></sc-for>
+</div>
+<span style="font-size:13px;color:#5A6378">{{t.scale}}</span>
+</section>
+
+<section class="mh-card mh-anim" aria-label="{{t.growH}}" style="animation-delay:140ms">
+<h2 class="mh-h">{{t.growH}}</h2>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div><div style="display:flex;justify-content:space-between;font-size:15px"><span style="font-weight:600;color:#213054">[Mosaic Institute course]</span><span style="font-weight:700;color:#6E4F0B">60%</span></div><div style="height:8px;border-radius:999px;background:#ECE8E0;margin-top:6px"><div style="width:60%;height:8px;border-radius:999px;background:#E5BB49"></div></div></div>
+<div style="display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;background:#E8F3F2"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1F5C57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 20c.3-2.5 1.8-4.5 4-4.5 2.2 0 3.5 1.6 3.8 4"></path></svg><span style="font-size:15px;color:#1F4D4A"><b>{{t.cohortB}}</b> · {{t.cohortT}}</span></div>
+<div style="display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;background:#F1E8F4"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#7A4E8A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M5 12H2M22 12h-3M12 22v-3"></path><circle cx="12" cy="12" r="5"></circle></svg><span style="font-size:15px;color:#3D2A46"><b>{{t.sabB}}</b> · {{t.sabT}} · <a href="#">{{t.sabLink}}</a></span></div>
+</div>
+</section>
+
+<section class="mh-card mh-anim" aria-label="{{t.congH}}" style="animation-delay:200ms">
+<h2 class="mh-h">{{t.congH}}</h2>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:15px">
+<span style="display:flex;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid #EFEBE3"><span style="color:#5A6378">{{t.dirEntry}}</span><a href="#" style="font-weight:700">{{t.dirVal}}</a></span>
+<span style="display:flex;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid #EFEBE3"><span style="color:#5A6378">{{t.delegates}}</span><span style="font-weight:700;color:#213054">{{t.delegatesVal}}</span></span>
+<span style="display:flex;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid #EFEBE3"><span style="color:#5A6378">{{t.prayerDay}}</span><span style="font-weight:700;color:#213054">{{t.prayerDayVal}}</span></span>
+</div>
+<label style="display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px;color:#213054">{{t.prayerLabel}}
+<textarea style="min-height:80px;padding:10px 12px;border:1.5px solid #D5CFC3;border-radius:12px;font:400 15px/1.5 Roboto,'Noto Sans TC',sans-serif;resize:vertical">A meeting place for the new plant. Leaders for the youth group.</textarea></label>
+</section>
+
+<section class="mh-card mh-anim" aria-label="{{t.reachH}}" style="animation-delay:230ms">
+<h2 class="mh-h">{{t.reachH}}</h2>
+<div role="group" aria-label="{{t.reachH}}" style="display:flex;gap:6px;padding:4px;border-radius:14px;background:#F1ECE3">
+<sc-for list="{{channels}}" as="ch" hint-placeholder-count="3"><button type="button" class="mh-pick" aria-pressed="{{ch.aria}}" onClick="{{ch.pick}}" style="{{ch.style}}">{{ch.label}}</button></sc-for>
+</div>
+<span style="font-size:14px;color:#4A5266">{{t.reachNote}}</span>
+</section>
+
+<section class="mh-card mh-anim" aria-label="{{t.payH}}" style="animation-delay:260ms;background:#213054;color:#FFFFFF">
+<h2 class="mh-h" style="color:#FFFFFF">{{t.payH}}</h2>
+<p style="margin:0;color:#D7DCE8;font-size:15px">{{t.payText}}</p>
+<button type="button" class="mh-btn" aria-pressed="{{mentorAria}}" onClick="{{toggleMentor}}" style="{{mentorStyle}}">{{mentorLabel}}</button>
+<span style="font-size:14px;color:#C9D0E0">{{t.later}}</span>
+</section>
+</div>
+
+<section aria-label="{{t.dbH}}" style="max-width:1280px;margin:0 auto;padding:0 24px 64px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><h2 style="margin:0;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:26px;color:#213054">{{t.dbH}}</h2><span style="padding:3px 10px;border-radius:999px;border:1.5px dashed #8C8473;color:#5A5446;font-size:12px;font-weight:700;letter-spacing:.08em">{{t.dbSample}}</span></div>
+<p style="margin:0;color:#4A5266;font-size:16px">{{t.dbNote}}</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px">
+<div style="background:#FFFFFF;border-radius:18px;padding:22px;box-shadow:0 1px 2px rgba(33,48,84,.06),0 6px 20px rgba(33,48,84,.06);display:flex;flex-direction:column;gap:12px;min-width:0"><h3 style="margin:0;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:18px;color:#213054">{{t.dbCred}}</h3><p style="margin:0;font-size:16px;font-weight:600;color:#1F4D3B">{{t.dbOrd}}</p>
+<p style="margin:6px 0 0;font:700 13px 'Josefin Sans',sans-serif;letter-spacing:.12em;color:#5A6378">{{t.dbRenewals}}</p>
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px"><sc-for list="{{dash.ren}}" as="r" hint-placeholder-count="4"><li style="display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:#F6F3EE;font-size:14px"><span style="font-weight:600;color:#213054">{{r.name}}</span><span style="flex:0 0 auto;font-weight:700;color:#213054">{{r.date}}</span></li></sc-for></ul>
+</div>
+<div style="background:#FFFFFF;border-radius:18px;padding:22px;box-shadow:0 1px 2px rgba(33,48,84,.06),0 6px 20px rgba(33,48,84,.06);display:flex;flex-direction:column;gap:12px;min-width:0"><div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><h3 style="margin:0;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:18px;color:#213054">{{t.dbLearn}}</h3><span style="padding:4px 12px;border-radius:999px;background:#FBF4DE;color:#6E4F0B;font-weight:700;font-size:14px">{{dash.totalLabel}}</span></div>
+<p style="margin:0;font-size:14px;color:#5A6378">{{t.dbOptional}}</p>
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{dash.learn}}" as="l" hint-placeholder-count="3">
+<li style="display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:#F6F3EE;font-size:15px"><span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-weight:600;color:#213054">{{l.what}}</span><span style="font-size:13px;color:#5A6378">{{l.date}}<sc-if value="{{l.inst}}" hint-placeholder-val="{{false}}"> · {{t.dbFromInst}}</sc-if></span></span><span style="flex:0 0 auto;font-weight:700;color:#213054">{{l.hoursLabel}}</span></li>
+</sc-for>
+</ul>
+<sc-if value="{{dash.logClosed}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{dash.openLog}}" style="align-self:flex-start;min-height:44px;padding:0 18px;border:0;border-radius:12px;font:600 15px Roboto,sans-serif;cursor:pointer;background:#213054;color:#FFFFFF">+ {{t.dbLog}}</button></sc-if>
+<sc-if value="{{dash.logOpen}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:14px;border:1.5px solid #E6E2DA">
+<label style="display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px;color:#213054">{{t.dbWhat}}<input type="text" value="{{dash.lw}}" onChange="{{dash.setLw}}" style="min-height:44px;padding:0 12px;border:1.5px solid #D5CFC3;border-radius:10px;font:400 15px Roboto,sans-serif;color:#1B2333;background:#FFFFFF"></label>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<label style="display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px;color:#213054">{{t.dbHours}}<input type="number" min="0" step="0.5" value="{{dash.lh}}" onChange="{{dash.setLh}}" style="min-height:44px;padding:0 12px;border:1.5px solid #D5CFC3;border-radius:10px;font:400 15px Roboto,sans-serif;color:#1B2333;background:#FFFFFF"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px;color:#213054">{{t.dbDate}}<input type="date" value="{{dash.ld}}" onChange="{{dash.setLd}}" style="min-height:44px;padding:0 12px;border:1.5px solid #D5CFC3;border-radius:10px;font:400 15px Roboto,sans-serif;color:#1B2333;background:#FFFFFF"></label>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" onClick="{{dash.addLog}}" style="min-height:44px;padding:0 18px;border:0;border-radius:12px;font:600 15px Roboto,sans-serif;cursor:pointer;background:#213054;color:#FFFFFF">{{t.dbAdd}}</button><button type="button" onClick="{{dash.cancelLog}}" style="min-height:44px;padding:0 18px;border:0;border-radius:12px;font:600 15px Roboto,sans-serif;cursor:pointer;background:#F1ECE3;color:#213054">{{t.dbCancel}}</button></div>
+</div>
+</sc-if>
+</div></div>
+<div style="background:#FFFFFF;border-radius:18px;padding:22px;box-shadow:0 1px 2px rgba(33,48,84,.06),0 6px 20px rgba(33,48,84,.06);display:flex;flex-direction:column;gap:12px;min-width:0"><h3 style="margin:0;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:18px;color:#213054">{{t.dbCong}}</h3>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px"><div style="display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:14px;background:#E8F3F2"><span style="font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:34px;line-height:1;color:#213054">4</span><span style="font-size:13px;color:#1F4D4A">{{t.dbEvents}}</span></div><div style="display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:14px;background:#FBF4DE"><span style="font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:34px;line-height:1;color:#213054">2</span><span style="font-size:13px;color:#5A410A">{{t.dbDelegates}}</span></div><div style="display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:14px;background:#F1E8F4"><span style="font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:20px;line-height:1.2;color:#213054">{{t.dbPrayerVal}}</span><span style="font-size:13px;color:#3D2A46">{{t.dbPrayerDay}}</span></div></div>
+</div>
+</div>
+</section>
+
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{false}}">
+<div class="mh-toast" role="status" style="position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:12px;max-width:min(620px,calc(100% - 32px));padding:14px 20px;border-radius:14px;background:#213054;color:#FFFFFF;font-size:15px;box-shadow:0 16px 40px rgba(15,26,51,.35)">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#E5BB49" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+<span>{{toast}}</span>
+</div>
+</sc-if>
+
+</div>
+</script>
+<script type="text/x-dc" id="dc-logic" data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      items: [
+        { n: 0, days: 21, done: false, booked: false },
+        { n: 1, days: 90, done: false, booked: false },
+        { n: 2, days: 60, done: false, booked: false },
+        { n: 3, days: 999, done: true, booked: false }
+      ],
+      energy: 0, mentor: false, channel: 'whatsapp', toast: '', lang: this.initialLang(), learn: [{ k: '[Mosaic Institute course]', h: 8, d: '2026-10', inst: true }, { what: 'Peer cohort retreat', h: 6, d: '2026-11-10', inst: false }, { what: 'Reading: The Upside-Down Kingdom', h: 5, d: '2026-09-15', inst: false }], logOpen: false, lw: '', lh: '', ld: ''
+    };
+  }
+  langs() {
+    return [
+      { code: 'en', name: 'English' },
+      { code: 'es', name: 'Español' },
+      { code: 'vi', name: 'Tiếng Việt' },
+      { code: 'id', name: 'Bahasa Indonesia' },
+      { code: 'ht', name: 'Kreyòl ayisyen' },
+      { code: 'zh-Hant', name: '繁體中文' }
+    ];
+  }
+  initialLang() {
+    let saved = null;
+    try { saved = window.localStorage.getItem('mosaic-portal-lang'); } catch (e) {}
+    if (saved) return saved;
+    return 'es';
+  }
+  dict() {
+    const en = {
+      reachH: "How we reach you", reachNote: "Reminders, including child protection renewals, come this way in your language.", chEmail: "Email", chWhats: "WhatsApp", chSms: "SMS", tReach: "Got it — reminders will now come by {x}.",
+      navHome: 'Home', navCred: 'Credential', navCong: 'Congregation', navLearn: 'Learning', lang: 'Language',
+      greet: 'GOOD MORNING, PASTOR ANA', sample: 'SAMPLE DATA',
+      h1: 'Welcome to your Ministry Hub.',
+      lead: 'The credentialing journey is done. This is where your credential, your coaching, your congregation and your next season of growth live now.',
+      myCred: 'MY CREDENTIAL', ordained: 'Ordained', active: 'Active · in good standing', since: 'Since June 2019',
+      role: 'Lead pastor, Iglesia Camino de Paz · Orlando, FL', report: 'Annual ministry report due 31 January',
+      safeH: 'Safe church & child protection',
+      safeNote: 'Keeping these current keeps your credential active. Reminders go out 60, 30 and 7 days before.',
+      items: [
+        ['Child protection training', 'Recognising and reporting abuse. Renew every 2 years.'],
+        ['Background check', 'Criminal record check for work with children and vulnerable adults.'],
+        ['Abuse & misconduct policy', 'Read and sign the new policy once the board approves it.'],
+        ['Congregation safety policy', 'Your church’s own policy on file with the conference.']
+      ],
+      dates: ['Renews 24 Dec 2026', 'Renews 3 Mar 2027', 'Due early 2027', 'Reviewed Sep 2026'],
+      booked0: 'Booked · 15 Dec 2026', inProg: 'In progress',
+      actions: ['Book renewal', 'Start renewal', 'Remind me', ''],
+      stCurrent: 'Current', stDue: 'Due in {n} days', stComing: 'Coming up',
+      coachH: 'My coach', nextSession: 'Next session · Tue 15 Dec, 11:00 ET',
+      agreedLabel: 'Agreed last time:', agreedText: 'share the plant timeline with the elders.',
+      arrive: 'How are you arriving at the next session?',
+      scale: '1 = running on empty · 5 = full of energy. Only your coach sees this.', ariaEnergy: 'Energy',
+      growH: 'Keep growing', cohortB: 'Peer cohort', cohortT: 'Spanish-speaking pastors · meets monthly, next 12 Jan',
+      sabB: 'Sabbatical', sabT: 'eligible from 2027', sabLink: 'start planning',
+      congH: 'My congregation', dirEntry: 'Directory entry', dirVal: 'Up to date · edit', delegates: 'Assembly delegates', delegatesVal: '2 named',
+      prayerDay: 'Prayer cycle day', prayerDayVal: '14 February', prayerLabel: 'Prayer points for the conference',
+      payH: 'Pay it forward', payText: 'Walk with someone newer. Mosaic matches mentors with candidates in your language and region.',
+      mentorOn: '✓ Open to mentoring', mentorOff: 'I am open to mentoring', later: 'Later: train as a leadership minister yourself.',
+      aiNote: 'AI draft translation · review pending', langNote: 'Your emails and reminders will also arrive in this language.',
+      toasts: ['Training booked for 15 Dec. Your record updates automatically when you finish.', 'Renewal started. You will get a secure link to complete the check.', 'We will remind you as soon as the new policy is approved.'],
+      tPulse: 'Thanks. Your coach will see this before your next session.',
+      tMentor: 'Thank you. The credentialing team will be in touch when there is a good match.'
+    };
+    const es = {
+      reachH: "Cómo te contactamos", reachNote: "Los recordatorios, incluidas las renovaciones de protección infantil, llegan por esta vía en tu idioma.", chEmail: "Correo", chWhats: "WhatsApp", chSms: "SMS", tReach: "Listo: los recordatorios llegarán por {x}.",
+      navHome: 'Inicio', navCred: 'Credencial', navCong: 'Congregación', navLearn: 'Aprendizaje', lang: 'Idioma',
+      greet: 'BUENOS DÍAS, PASTORA ANA', sample: 'DATOS DE EJEMPLO',
+      h1: 'Bienvenida a tu Ministry Hub.',
+      lead: 'El camino de acreditación ha terminado. Aquí viven ahora tu credencial, tu acompañamiento, tu congregación y tu próxima etapa de crecimiento.',
+      myCred: 'MI CREDENCIAL', ordained: 'Ordenada', active: 'Activa · en regla', since: 'Desde junio de 2019',
+      role: 'Pastora principal, Iglesia Camino de Paz · Orlando, FL', report: 'Informe ministerial anual: vence el 31 de enero',
+      safeH: 'Iglesia segura y protección infantil',
+      safeNote: 'Mantener esto al día mantiene activa tu credencial. Los recordatorios se envían 60, 30 y 7 días antes.',
+      items: [
+        ['Capacitación en protección infantil', 'Reconocer y denunciar el abuso. Se renueva cada 2 años.'],
+        ['Verificación de antecedentes', 'Verificación de antecedentes penales para trabajar con niños y adultos vulnerables.'],
+        ['Política sobre abuso y conducta indebida', 'Lee y firma la nueva política cuando la junta la apruebe.'],
+        ['Política de seguridad de la congregación', 'La política propia de tu iglesia, archivada en la conferencia.']
+      ],
+      dates: ['Se renueva el 24 dic 2026', 'Se renueva el 3 mar 2027', 'Vence a principios de 2027', 'Revisada sep 2026'],
+      booked0: 'Reservada · 15 dic 2026', inProg: 'En curso',
+      actions: ['Reservar renovación', 'Iniciar renovación', 'Recordármelo', ''],
+      stCurrent: 'Al día', stDue: 'Vence en {n} días', stComing: 'Próximamente',
+      coachH: 'Mi acompañante pastoral', nextSession: 'Próxima sesión · mar 15 dic, 11:00 ET',
+      agreedLabel: 'Acordado la última vez:', agreedText: 'compartir con los ancianos el calendario de la nueva iglesia.',
+      arrive: '¿Cómo llegas a la próxima sesión?',
+      scale: '1 = sin energía · 5 = llena de energía. Solo tu acompañante lo verá.', ariaEnergy: 'Energía',
+      growH: 'Seguir creciendo', cohortB: 'Grupo de pares', cohortT: 'pastores hispanohablantes · se reúne cada mes, próxima vez 12 ene',
+      sabB: 'Año sabático', sabT: 'disponible desde 2027', sabLink: 'empezar a planificar',
+      congH: 'Mi congregación', dirEntry: 'Ficha en el directorio', dirVal: 'Al día · editar', delegates: 'Delegados a la Asamblea', delegatesVal: '2 nombrados',
+      prayerDay: 'Día en el ciclo de oración', prayerDayVal: '14 de febrero', prayerLabel: 'Motivos de oración para la conferencia',
+      payH: 'Devolver lo recibido', payText: 'Acompaña a alguien que empieza. Mosaic asigna mentores a candidatos de tu idioma y región.',
+      mentorOn: '✓ Disponible para ser mentora', mentorOff: 'Estoy disponible para ser mentora', later: 'Más adelante: fórmate como ministra de liderazgo.',
+      aiNote: 'Traducción preliminar con IA · pendiente de revisión', langNote: 'Tus correos y recordatorios también llegarán en este idioma.',
+      toasts: ['Capacitación reservada para el 15 dic. Tu registro se actualiza automáticamente al terminar.', 'Renovación iniciada. Recibirás un enlace seguro para completar la verificación.', 'Te avisaremos en cuanto se apruebe la nueva política.'],
+      tPulse: 'Gracias. Tu acompañante lo verá antes de la próxima sesión.',
+      tMentor: 'Gracias. El equipo de acreditación se pondrá en contacto cuando haya una buena opción.'
+    };
+    const vi = {
+      reachH: "Cách chúng tôi liên lạc với bạn", reachNote: "Các lời nhắc, kể cả gia hạn bảo vệ trẻ em, sẽ được gửi qua kênh này bằng ngôn ngữ của bạn.", chEmail: "Email", chWhats: "WhatsApp", chSms: "SMS", tReach: "Đã ghi nhận — lời nhắc sẽ được gửi qua {x}.",
+      navHome: 'Trang chủ', navCred: 'Chứng nhận', navCong: 'Hội thánh', navLearn: 'Học tập', lang: 'Ngôn ngữ',
+      greet: 'CHÀO BUỔI SÁNG, MỤC SƯ ANA', sample: 'DỮ LIỆU MẪU',
+      h1: 'Chào mừng đến với Ministry Hub của bạn.',
+      lead: 'Hành trình chứng nhận đã hoàn tất. Đây là nơi lưu giữ chứng nhận, việc đồng hành, hội thánh và mùa tăng trưởng tiếp theo của bạn.',
+      myCred: 'CHỨNG NHẬN CỦA TÔI', ordained: 'Đã được phong chức', active: 'Đang hiệu lực · tư cách tốt', since: 'Từ tháng 6/2019',
+      role: 'Mục sư quản nhiệm, Iglesia Camino de Paz · Orlando, FL', report: 'Báo cáo mục vụ hằng năm: hạn 31 tháng 1',
+      safeH: 'Hội thánh an toàn & bảo vệ trẻ em',
+      safeNote: 'Cập nhật các mục này giúp chứng nhận của bạn luôn hiệu lực. Lời nhắc được gửi trước 60, 30 và 7 ngày.',
+      items: [
+        ['Tập huấn bảo vệ trẻ em', 'Nhận biết và báo cáo xâm hại. Gia hạn mỗi 2 năm.'],
+        ['Kiểm tra lý lịch', 'Kiểm tra lý lịch tư pháp để làm việc với trẻ em và người dễ bị tổn thương.'],
+        ['Chính sách về xâm hại & hành vi sai trái', 'Đọc và ký chính sách mới khi hội đồng phê duyệt.'],
+        ['Chính sách an toàn của hội thánh', 'Chính sách riêng của hội thánh bạn, được lưu tại hội nghị.']
+      ],
+      dates: ['Gia hạn 24/12/2026', 'Gia hạn 3/3/2027', 'Hạn đầu năm 2027', 'Đã xem xét 9/2026'],
+      booked0: 'Đã đặt lịch · 15/12/2026', inProg: 'Đang thực hiện',
+      actions: ['Đặt lịch gia hạn', 'Bắt đầu gia hạn', 'Nhắc tôi', ''],
+      stCurrent: 'Còn hiệu lực', stDue: 'Còn {n} ngày', stComing: 'Sắp đến hạn',
+      coachH: 'Người đồng hành của tôi', nextSession: 'Buổi tiếp theo · Thứ Ba 15/12, 11:00 ET',
+      agreedLabel: 'Đã thống nhất lần trước:', agreedText: 'chia sẻ lộ trình mở hội thánh mới với các trưởng lão.',
+      arrive: 'Bạn đến buổi gặp tới với tâm trạng thế nào?',
+      scale: '1 = cạn kiệt năng lượng · 5 = tràn đầy năng lượng. Chỉ người đồng hành của bạn thấy điều này.', ariaEnergy: 'Năng lượng',
+      growH: 'Tiếp tục tăng trưởng', cohortB: 'Nhóm đồng nghiệp', cohortT: 'mục sư nói tiếng Tây Ban Nha · họp hằng tháng, lần tới 12/1',
+      sabB: 'Kỳ nghỉ sabbat', sabT: 'đủ điều kiện từ 2027', sabLink: 'bắt đầu lên kế hoạch',
+      congH: 'Hội thánh của tôi', dirEntry: 'Thông tin danh bạ', dirVal: 'Đã cập nhật · chỉnh sửa', delegates: 'Đại biểu Đại hội', delegatesVal: 'Đã cử 2 người',
+      prayerDay: 'Ngày trong chu kỳ cầu nguyện', prayerDayVal: '14 tháng 2', prayerLabel: 'Ý cầu nguyện gửi đến hội nghị',
+      payH: 'Trao lại phước hạnh', payText: 'Đồng hành với người mới hơn. Mosaic ghép người cố vấn với ứng viên cùng ngôn ngữ và khu vực.',
+      mentorOn: '✓ Sẵn sàng làm người cố vấn', mentorOff: 'Tôi sẵn sàng làm người cố vấn', later: 'Sau này: được đào tạo để trở thành mục sư lãnh đạo.',
+      aiNote: 'Bản dịch nháp bằng AI · đang chờ kiểm duyệt', langNote: 'Email và lời nhắc cũng sẽ được gửi bằng ngôn ngữ này.',
+      toasts: ['Đã đặt lịch tập huấn ngày 15/12. Hồ sơ của bạn sẽ tự động cập nhật khi hoàn thành.', 'Đã bắt đầu gia hạn. Bạn sẽ nhận đường dẫn an toàn để hoàn tất việc kiểm tra.', 'Chúng tôi sẽ nhắc bạn ngay khi chính sách mới được phê duyệt.'],
+      tPulse: 'Cảm ơn bạn. Người đồng hành sẽ thấy điều này trước buổi gặp tới.',
+      tMentor: 'Cảm ơn bạn. Nhóm chứng nhận sẽ liên hệ khi có người phù hợp.'
+    };
+    const id = {
+      reachH: "Cara kami menghubungi Anda", reachNote: "Pengingat, termasuk pembaruan perlindungan anak, dikirim lewat jalur ini dalam bahasa Anda.", chEmail: "Email", chWhats: "WhatsApp", chSms: "SMS", tReach: "Siap — pengingat kini akan dikirim lewat {x}.",
+      navHome: 'Beranda', navCred: 'Kredensial', navCong: 'Jemaat', navLearn: 'Pembelajaran', lang: 'Bahasa',
+      greet: 'SELAMAT PAGI, PENDETA ANA', sample: 'DATA CONTOH',
+      h1: 'Selamat datang di Ministry Hub Anda.',
+      lead: 'Perjalanan kredensial telah selesai. Di sinilah kredensial, pendampingan, jemaat, dan musim pertumbuhan Anda berikutnya kini berada.',
+      myCred: 'KREDENSIAL SAYA', ordained: 'Ditahbiskan', active: 'Aktif · dalam status baik', since: 'Sejak Juni 2019',
+      role: 'Pendeta utama, Iglesia Camino de Paz · Orlando, FL', report: 'Laporan pelayanan tahunan: jatuh tempo 31 Januari',
+      safeH: 'Gereja aman & perlindungan anak',
+      safeNote: 'Memperbarui hal-hal ini menjaga kredensial Anda tetap aktif. Pengingat dikirim 60, 30, dan 7 hari sebelumnya.',
+      items: [
+        ['Pelatihan perlindungan anak', 'Mengenali dan melaporkan kekerasan. Diperbarui setiap 2 tahun.'],
+        ['Pemeriksaan latar belakang', 'Pemeriksaan catatan kriminal untuk pelayanan dengan anak dan orang dewasa rentan.'],
+        ['Kebijakan kekerasan & pelanggaran', 'Baca dan tanda tangani kebijakan baru setelah disetujui dewan.'],
+        ['Kebijakan keamanan jemaat', 'Kebijakan gereja Anda sendiri yang tersimpan di konferensi.']
+      ],
+      dates: ['Diperbarui 24 Des 2026', 'Diperbarui 3 Mar 2027', 'Jatuh tempo awal 2027', 'Ditinjau Sep 2026'],
+      booked0: 'Terjadwal · 15 Des 2026', inProg: 'Sedang diproses',
+      actions: ['Jadwalkan pembaruan', 'Mulai pembaruan', 'Ingatkan saya', ''],
+      stCurrent: 'Berlaku', stDue: 'Jatuh tempo {n} hari lagi', stComing: 'Akan datang',
+      coachH: 'Pendamping saya', nextSession: 'Sesi berikutnya · Sel 15 Des, 11:00 ET',
+      agreedLabel: 'Disepakati terakhir kali:', agreedText: 'membagikan jadwal perintisan jemaat kepada para penatua.',
+      arrive: 'Bagaimana keadaan Anda menjelang sesi berikutnya?',
+      scale: '1 = kehabisan tenaga · 5 = penuh semangat. Hanya pendamping Anda yang melihat ini.', ariaEnergy: 'Energi',
+      growH: 'Terus bertumbuh', cohortB: 'Kelompok sejawat', cohortT: 'pendeta berbahasa Spanyol · bertemu tiap bulan, berikutnya 12 Jan',
+      sabB: 'Cuti sabat', sabT: 'berhak mulai 2027', sabLink: 'mulai merencanakan',
+      congH: 'Jemaat saya', dirEntry: 'Data direktori', dirVal: 'Terbaru · ubah', delegates: 'Delegasi Sidang', delegatesVal: '2 orang ditunjuk',
+      prayerDay: 'Hari dalam siklus doa', prayerDayVal: '14 Februari', prayerLabel: 'Pokok doa untuk konferensi',
+      payH: 'Teruskan berkat', payText: 'Dampingi seseorang yang lebih baru. Mosaic memasangkan mentor dengan kandidat sebahasa dan sewilayah.',
+      mentorOn: '✓ Bersedia menjadi mentor', mentorOff: 'Saya bersedia menjadi mentor', later: 'Nanti: ikuti pelatihan menjadi pendeta pembina kepemimpinan.',
+      aiNote: 'Terjemahan awal oleh AI · menunggu peninjauan', langNote: 'Email dan pengingat juga akan dikirim dalam bahasa ini.',
+      toasts: ['Pelatihan dijadwalkan 15 Des. Catatan Anda diperbarui otomatis setelah selesai.', 'Pembaruan dimulai. Anda akan menerima tautan aman untuk menyelesaikan pemeriksaan.', 'Kami akan mengingatkan Anda segera setelah kebijakan baru disetujui.'],
+      tPulse: 'Terima kasih. Pendamping Anda akan melihat ini sebelum sesi berikutnya.',
+      tMentor: 'Terima kasih. Tim kredensial akan menghubungi Anda bila ada pasangan yang cocok.'
+    };
+    const ht = {
+      reachH: "Kijan nou kontakte w", reachNote: "Rapèl yo, ansanm ak renouvèlman pwoteksyon timoun, ap vini pa wout sa a nan lang ou.", chEmail: "Imèl", chWhats: "WhatsApp", chSms: "SMS", tReach: "Dakò — rapèl yo ap vini pa {x} kounye a.",
+      navHome: 'Akèy', navCred: 'Kalifikasyon', navCong: 'Kongregasyon', navLearn: 'Aprantisaj', lang: 'Lang',
+      greet: 'BONJOU, PASTÈ ANA', sample: 'DONE EGZANP',
+      h1: 'Byenveni nan Ministry Hub ou.',
+      lead: 'Chemen kalifikasyon an fini. Se isit la kalifikasyon ou, akonpayman ou, kongregasyon ou ak pwochen sezon kwasans ou ap viv kounye a.',
+      myCred: 'KALIFIKASYON MWEN', ordained: 'Òdone', active: 'Aktif · an règ', since: 'Depi jen 2019',
+      role: 'Pastè prensipal, Iglesia Camino de Paz · Orlando, FL', report: 'Rapò ministè anyèl: delè 31 janvye',
+      safeH: 'Legliz an sekirite & pwoteksyon timoun',
+      safeNote: 'Lè w kenbe bagay sa yo ajou, kalifikasyon w rete aktif. Rapèl yo soti 60, 30 ak 7 jou davans.',
+      items: [
+        ['Fòmasyon pwoteksyon timoun', 'Rekonèt epi rapòte abi. Renouvle chak 2 an.'],
+        ['Verifikasyon dosye', 'Verifikasyon dosye kriminèl pou travay ak timoun ak granmoun ki vilnerab.'],
+        ['Politik sou abi & move konduit', 'Li epi siyen nouvo politik la lè konsèy la apwouve l.'],
+        ['Politik sekirite kongregasyon an', 'Pwòp politik legliz ou, ki anrejistre nan konferans lan.']
+      ],
+      dates: ['Renouvle 24 des 2026', 'Renouvle 3 mas 2027', 'Delè kòmansman 2027', 'Revize sept 2026'],
+      booked0: 'Rezève · 15 des 2026', inProg: 'Ap fèt',
+      actions: ['Rezève renouvèlman', 'Kòmanse renouvèlman', 'Raple m', ''],
+      stCurrent: 'Ajou', stDue: 'Rete {n} jou', stComing: 'K ap vini',
+      coachH: 'Akonpayatè mwen', nextSession: 'Pwochen sesyon · madi 15 des, 11:00 ET',
+      agreedLabel: 'Sa nou te dakò dènye fwa:', agreedText: 'pataje kalandriye nouvo legliz la ak ansyen yo.',
+      arrive: 'Kijan w ap vini nan pwochen sesyon an?',
+      scale: '1 = pa gen fòs ankò · 5 = plen enèji. Se sèlman akonpayatè w ki wè sa.', ariaEnergy: 'Enèji',
+      growH: 'Kontinye grandi', cohortB: 'Gwoup kòlèg', cohortT: 'pastè ki pale panyòl · rankontre chak mwa, pwochen 12 jan',
+      sabB: 'Sabatik', sabT: 'disponib apati 2027', sabLink: 'kòmanse planifye',
+      congH: 'Kongregasyon mwen', dirEntry: 'Enfòmasyon nan anyè a', dirVal: 'Ajou · modifye', delegates: 'Delege pou Asanble a', delegatesVal: '2 nonmen',
+      prayerDay: 'Jou nan sik lapriyè a', prayerDayVal: '14 fevriye', prayerLabel: 'Sijè lapriyè pou konferans lan',
+      payH: 'Pase benediksyon an bay lòt', payText: 'Mache ak yon moun ki pi nouvo. Mosaic konekte mantò ak kandida ki pale menm lang epi ki nan menm rejyon.',
+      mentorOn: '✓ Disponib pou m sèvi mantò', mentorOff: 'Mwen disponib pou m sèvi mantò', later: 'Pita: fòme pou w vin yon minis lidèchip.',
+      aiNote: 'Premye tradiksyon pa AI · ap tann revizyon', langNote: 'Imèl ak rapèl ou yo ap vini nan lang sa a tou.',
+      toasts: ['Fòmasyon an rezève pou 15 des. Dosye w ap mete ajou otomatikman lè w fini.', 'Renouvèlman an kòmanse. W ap resevwa yon lyen sekirize pou w konplete verifikasyon an.', 'N ap raple w depi nouvo politik la apwouve.'],
+      tPulse: 'Mèsi. Akonpayatè w ap wè sa anvan pwochen sesyon an.',
+      tMentor: 'Mèsi. Ekip kalifikasyon an ap kontakte w lè gen yon bon match.'
+    };
+    const zh = {
+      reachH: "我們如何聯絡您", reachNote: "各項提醒（包括兒童保護更新）都會以您的語言透過此管道寄送。", chEmail: "電子郵件", chWhats: "WhatsApp", chSms: "簡訊", tReach: "已設定，之後的提醒將透過{x}寄送。",
+      navHome: '首頁', navCred: '資格', navCong: '教會', navLearn: '學習', lang: '語言',
+      greet: '早安，ANA 牧師', sample: '範例資料',
+      h1: '歡迎來到您的 Ministry Hub。',
+      lead: '資格認證歷程已完成。從現在起，您的資格、輔導、教會與下一個成長季節都在這裡。',
+      myCred: '我的資格', ordained: '已按立', active: '有效 · 信譽良好', since: '自2019年6月起',
+      role: '主任牧師，Iglesia Camino de Paz · Orlando, FL', report: '年度事工報告：1月31日截止',
+      safeH: '安全教會與兒童保護',
+      safeNote: '保持這些項目有效，您的資格才能維持有效。系統會在到期前60、30及7天發送提醒。',
+      items: [
+        ['兒童保護培訓', '辨識並通報虐待事件。每2年更新一次。'],
+        ['背景審查', '與兒童及弱勢成人共事所需的刑事紀錄審查。'],
+        ['虐待與不當行為政策', '董事會核准後，請閱讀並簽署新政策。'],
+        ['教會安全政策', '貴教會自訂的政策，已存檔於聯會。']
+      ],
+      dates: ['2026年12月24日更新', '2027年3月3日更新', '2027年初到期', '2026年9月已審閱'],
+      booked0: '已預約 · 2026年12月15日', inProg: '處理中',
+      actions: ['預約更新', '開始更新', '提醒我', ''],
+      stCurrent: '有效', stDue: '{n}天後到期', stComing: '即將到期',
+      coachH: '我的輔導牧者', nextSession: '下次會談 · 12月15日（二）11:00 ET',
+      agreedLabel: '上次約定：', agreedText: '與長老們分享新植堂的時程。',
+      arrive: '您將以怎樣的狀態參加下次會談？',
+      scale: '1 = 精疲力盡 · 5 = 精力充沛。只有您的輔導牧者看得到。', ariaEnergy: '精力',
+      growH: '持續成長', cohortB: '同儕小組', cohortT: '西語牧者 · 每月聚會，下次1月12日',
+      sabB: '安息年', sabT: '2027年起符合資格', sabLink: '開始規劃',
+      congH: '我的教會', dirEntry: '名錄資料', dirVal: '已更新 · 編輯', delegates: '大會代表', delegatesVal: '已提名2位',
+      prayerDay: '代禱循環日', prayerDayVal: '2月14日', prayerLabel: '給聯會的代禱事項',
+      payH: '傳承下去', payText: '陪伴較新的同工。Mosaic 會依語言與地區為候選人配對導師。',
+      mentorOn: '✓ 願意擔任導師', mentorOff: '我願意擔任導師', later: '日後：您也可以受訓成為領導牧者。',
+      aiNote: 'AI 初稿翻譯 · 待審閱', langNote: '您的電子郵件與提醒也會以此語言寄送。',
+      toasts: ['已預約12月15日的培訓。完成後您的紀錄會自動更新。', '已開始更新。您將收到安全連結以完成審查。', '新政策一經核准，我們會立即提醒您。'],
+      tPulse: '謝謝。您的輔導牧者會在下次會談前看到。',
+      tMentor: '謝謝。若有合適配對，資格認證團隊會與您聯絡。'
+    };
+    const DB = {"en": {"dbLearn": "Learning this year", "dbOptional": "Optional — a personal record for continuing education, not a target.", "dbLog": "Log learning", "dbWhat": "What did you learn?", "dbHours": "Hours", "dbDate": "Date", "dbAdd": "Add", "dbCancel": "Cancel", "dbFromInst": "from Mosaic Institute", "dbTotal": "{n} hours this year", "dbLogged": "Added to your learning record.", "dbH": "Your year", "dbSample": "SAMPLE DATA", "dbNote": "Your own record — only you and your coach see it.", "dbCred": "Your credential", "dbOrd": "Ordained since June 2019 · active, in good standing", "dbRenewals": "Renewal dates", "dbCong": "Your congregation and Mosaic", "dbEvents": "Mosaic events attended this year", "dbDelegates": "Delegates sent to Assembly", "dbPrayerDay": "Prayer cycle day", "dbPrayerVal": "14 February"}, "es": {"dbLearn": "Aprendizaje este año", "dbOptional": "Opcional: un registro personal de formación continua, no una meta.", "dbLog": "Registrar aprendizaje", "dbWhat": "¿Qué aprendiste?", "dbHours": "Horas", "dbDate": "Fecha", "dbAdd": "Añadir", "dbCancel": "Cancelar", "dbFromInst": "del Instituto Mosaic", "dbTotal": "{n} horas este año", "dbLogged": "Añadido a tu registro de aprendizaje.", "dbH": "Tu año", "dbSample": "DATOS DE EJEMPLO", "dbNote": "Tu propio registro: solo tú y tu acompañante lo ven.", "dbCred": "Tu credencial", "dbOrd": "Ordenada desde junio de 2019 · activa y en regla", "dbRenewals": "Fechas de renovación", "dbCong": "Tu congregación y Mosaic", "dbEvents": "Eventos de Mosaic este año", "dbDelegates": "Delegados enviados a la Asamblea", "dbPrayerDay": "Día en el ciclo de oración", "dbPrayerVal": "14 de febrero"}, "vi": {"dbLearn": "Học tập năm nay", "dbOptional": "Không bắt buộc — hồ sơ cá nhân cho việc học liên tục, không phải chỉ tiêu.", "dbLog": "Ghi lại việc học", "dbWhat": "Bạn đã học gì?", "dbHours": "Số giờ", "dbDate": "Ngày", "dbAdd": "Thêm", "dbCancel": "Hủy", "dbFromInst": "từ Học viện Mosaic", "dbTotal": "{n} giờ trong năm nay", "dbLogged": "Đã thêm vào hồ sơ học tập của bạn.", "dbH": "Năm của bạn", "dbSample": "DỮ LIỆU MẪU", "dbNote": "Hồ sơ riêng của bạn — chỉ bạn và người đồng hành thấy.", "dbCred": "Chứng nhận của bạn", "dbOrd": "Được phong chức từ tháng 6/2019 · còn hiệu lực, tốt đẹp", "dbRenewals": "Ngày gia hạn", "dbCong": "Hội thánh của bạn và Mosaic", "dbEvents": "Sự kiện Mosaic đã tham dự năm nay", "dbDelegates": "Đại biểu gửi đến Đại hội", "dbPrayerDay": "Ngày trong chu kỳ cầu nguyện", "dbPrayerVal": "14 tháng 2"}, "id": {"dbLearn": "Pembelajaran tahun ini", "dbOptional": "Opsional — catatan pribadi untuk pendidikan berkelanjutan, bukan target.", "dbLog": "Catat pembelajaran", "dbWhat": "Apa yang Anda pelajari?", "dbHours": "Jam", "dbDate": "Tanggal", "dbAdd": "Tambah", "dbCancel": "Batal", "dbFromInst": "dari Institut Mosaic", "dbTotal": "{n} jam tahun ini", "dbLogged": "Ditambahkan ke catatan pembelajaran Anda.", "dbH": "Tahun Anda", "dbSample": "DATA CONTOH", "dbNote": "Catatan Anda sendiri — hanya Anda dan pendamping Anda yang melihatnya.", "dbCred": "Kredensial Anda", "dbOrd": "Ditahbiskan sejak Juni 2019 · aktif dan dalam status baik", "dbRenewals": "Tanggal pembaruan", "dbCong": "Jemaat Anda dan Mosaic", "dbEvents": "Acara Mosaic yang dihadiri tahun ini", "dbDelegates": "Utusan yang dikirim ke Sidang", "dbPrayerDay": "Hari dalam siklus doa", "dbPrayerVal": "14 Februari"}, "ht": {"dbLearn": "Aprantisaj ane sa a", "dbOptional": "Opsyonèl — yon dosye pèsonèl pou fòmasyon kontinyèl, pa yon objektif.", "dbLog": "Anrejistre aprantisaj", "dbWhat": "Kisa ou te aprann?", "dbHours": "Èdtan", "dbDate": "Dat", "dbAdd": "Ajoute", "dbCancel": "Anile", "dbFromInst": "nan Enstiti Mosaic", "dbTotal": "{n} èdtan ane sa a", "dbLogged": "Ajoute nan dosye aprantisaj ou.", "dbH": "Ane ou", "dbSample": "DONE EGZANP", "dbNote": "Pwòp dosye ou — se ou ak akonpayatè w sèlman ki wè l.", "dbCred": "Kalifikasyon ou", "dbOrd": "Òdone depi jen 2019 · aktif, an règ", "dbRenewals": "Dat renouvèlman", "dbCong": "Kongregasyon ou ak Mosaic", "dbEvents": "Evènman Mosaic ou patisipe ane sa a", "dbDelegates": "Delege voye nan Asanble a", "dbPrayerDay": "Jou nan sik lapriyè a", "dbPrayerVal": "14 fevriye"}, "zh": {"dbLearn": "今年的學習", "dbOptional": "選填——持續進修的個人紀錄，而非指標。", "dbLog": "記錄學習", "dbWhat": "您學了什麼？", "dbHours": "時數", "dbDate": "日期", "dbAdd": "新增", "dbCancel": "取消", "dbFromInst": "來自 Mosaic 學院", "dbTotal": "今年共 {n} 小時", "dbLogged": "已加入您的學習紀錄。", "dbH": "您的這一年", "dbSample": "範例資料", "dbNote": "您自己的紀錄——只有您與陪伴者能看到。", "dbCred": "您的資格", "dbOrd": "自 2019 年 6 月起按立 · 有效、資格良好", "dbRenewals": "更新日期", "dbCong": "您的教會與 Mosaic", "dbEvents": "今年參加的 Mosaic 活動", "dbDelegates": "派往大會的代表", "dbPrayerDay": "代禱循環日", "dbPrayerVal": "2 月 14 日"}};
+    [[en, 'en'], [es, 'es'], [vi, 'vi'], [id, 'id'], [ht, 'ht'], [zh, 'zh']].forEach(p => Object.assign(p[0], DB[p[1]]));
+    return { en: en, es: es, vi: vi, id: id, ht: ht, 'zh-Hant': zh };
+  }
+  flash(msg) { this.setState({ toast: msg }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 3400); }
+  componentWillUnmount() { clearTimeout(this._t); }
+  learnDash(t) {
+    const self = this;
+    const st = this.state;
+    const items = st.learn.map(l => ({
+      what: l.k ? (l.k === 'phil' ? t.phil : l.k) : l.what,
+      hoursLabel: l.h + ' h', date: l.d || '', inst: !!l.inst
+    }));
+    const total = st.learn.reduce((a, l) => a + (Number(l.h) || 0), 0);
+    return {
+      learn: items,
+      totalLabel: t.dbTotal.replace('{n}', String(Math.round(total * 10) / 10)),
+      logOpen: !!st.logOpen, logClosed: !st.logOpen,
+      lw: st.lw, lh: st.lh, ld: st.ld,
+      setLw: (e) => self.setState({ lw: e && e.target ? e.target.value : '' }),
+      setLh: (e) => self.setState({ lh: e && e.target ? e.target.value : '' }),
+      setLd: (e) => self.setState({ ld: e && e.target ? e.target.value : '' }),
+      openLog: () => self.setState({ logOpen: true }),
+      cancelLog: () => self.setState({ logOpen: false, lw: '', lh: '', ld: '' }),
+      addLog: () => {
+        const h = parseFloat(self.state.lh);
+        if (!self.state.lw || !(h > 0)) return;
+        self.setState({ learn: self.state.learn.concat([{ what: self.state.lw, h: h, d: self.state.ld || '', inst: false }]), logOpen: false, lw: '', lh: '', ld: '' });
+        self.flash(t.dbLogged);
+      }
+    };
+  }
+  dash(t) {
+    const L = this.learnDash(t);
+    L.ren = this.state.items.map((s, i) => ({ name: t.items[i][0], date: s.booked ? (i === 0 ? t.booked0 : t.inProg) : t.dates[i] }));
+    return L;
+  }
+  renderVals() {
+    const st = this.state;
+    const self = this;
+    const D = this.dict();
+    const t = Object.assign({}, D.en, D[st.lang] || {});
+    const safety = st.items.map((s, i) => {
+      const soon = !s.done && s.days <= 30;
+      const status = s.done ? t.stCurrent : soon ? t.stDue.replace('{n}', String(s.days)) : t.stComing;
+      const date = s.booked ? (i === 0 ? t.booked0 : t.inProg) : t.dates[i];
+      return {
+        name: t.items[i][0], detail: t.items[i][1], date: date, status: status, action: t.actions[i], canRenew: !s.done,
+        box: 'display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:14px;min-height:150px;box-sizing:border-box;background:' + (s.done ? '#F4FAF7' : soon ? '#FFF8E6' : '#F6F3EE') + ';border:1.5px solid ' + (s.done ? '#CFE6DA' : soon ? '#EBCB7A' : '#ECE6DA'),
+        pill: 'flex:0 0 auto;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;' + (s.done ? 'background:#E4F1EB;color:#1F4D3B' : soon ? 'background:#E5BB49;color:#213054' : 'background:#E6E9F2;color:#213054'),
+        renew: () => {
+          const items = st.items.map((x, j) => j === i ? Object.assign({}, x, { done: true, booked: true, days: 999 }) : x);
+          self.setState({ items: items });
+          self.flash(t.toasts[Math.min(i, 2)]);
+        }
+      };
+    });
+    const pulse = [1, 2, 3, 4, 5].map(n => ({
+      n: n, aria: st.energy === n ? 'true' : 'false',
+      style: st.energy === n ? 'background:#213054;color:#FFFFFF' : 'background:#F1ECE3;color:#213054',
+      pick: () => { self.setState({ energy: n }); self.flash(t.tPulse); }
+    }));
+    return {
+      t: t,
+      dash: this.dash(t),
+      langCode: st.lang,
+      langs: this.langs(),
+      notEnglish: st.lang !== 'en',
+      setLang: (e) => {
+        const v = e && e.target ? e.target.value : 'en';
+        try { window.localStorage.setItem('mosaic-portal-lang', v); } catch (err) {}
+        self.setState({ lang: v });
+        const nt = Object.assign({}, D.en, D[v] || {});
+        self.flash(nt.langNote);
+      },
+      channels: [['email', t.chEmail], ['whatsapp', t.chWhats], ['sms', t.chSms]].map(c => ({
+        label: c[1], aria: st.channel === c[0] ? 'true' : 'false',
+        style: st.channel === c[0] ? 'background:#213054;color:#FFFFFF;font-size:15px' : 'background:transparent;color:#213054;font-size:15px',
+        pick: () => { self.setState({ channel: c[0] }); self.flash(t.tReach.replace('{x}', c[1])); }
+      })),
+      safety: safety, pulse: pulse,
+      mentorAria: st.mentor ? 'true' : 'false',
+      mentorLabel: st.mentor ? t.mentorOn : t.mentorOff,
+      mentorStyle: st.mentor ? 'background:#E5BB49;color:#213054;align-self:flex-start' : 'background:#FFFFFF;color:#213054;align-self:flex-start',
+      toggleMentor: () => { const m = !st.mentor; self.setState({ mentor: m }); if (m) self.flash(t.tMentor); },
+      hasToast: !!st.toast, toast: st.toast
+    };
+  }
+}
+</script>
+<script src="assets/morphdom-umd.min.js"></script>
+<script src="assets/dc-lite.js"></script>
+</body>
+</html>

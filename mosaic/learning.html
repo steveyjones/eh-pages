@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mosaic Institute · Mosaic demo</title>
+<link rel="icon" type="image/svg+xml" href="assets/mosaic-favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&amp;family=Roboto:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;700&amp;family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F3EE}
+a{color:#213054}a:hover{color:#0F1A33}
+.lx-card{background:#FFFFFF;border-radius:18px;box-shadow:0 1px 2px rgba(33,48,84,.06),0 6px 20px rgba(33,48,84,.06)}
+.lx-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;border:0;font:600 15px Roboto,sans-serif;cursor:pointer}
+.lx-btn:focus-visible,.lx-tab:focus-visible,.lx-sw:focus-visible{outline:3px solid #E5BB49;outline-offset:2px}
+.lx-btn:disabled{opacity:.55;cursor:default}
+.lx-tab{all:unset;box-sizing:border-box;flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border-radius:10px;font:600 14px Roboto,sans-serif;cursor:pointer;text-align:center}
+.lx-area{width:100%;box-sizing:border-box;min-height:96px;padding:12px 14px;border:1.5px solid #D5CFC3;border-radius:12px;font:400 15px/1.5 Roboto,'Noto Sans TC',sans-serif;resize:vertical;background:#FFFFFF;color:#1B2333}
+.lx-area:focus{outline:3px solid #E5BB49;outline-offset:1px;border-color:#213054}
+.lx-lang{appearance:none;-webkit-appearance:none;min-height:44px;padding:0 40px 0 40px;border:1.5px solid #3B4A75;border-radius:999px;background:#2E4374;color:#FFFFFF;font:600 15px Roboto,sans-serif;cursor:pointer}
+.lx-lang:focus-visible{outline:3px solid #E5BB49;outline-offset:2px}
+.lx-sw{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px 0 6px;border-radius:999px;cursor:pointer;font:600 14px Roboto,sans-serif}
+@keyframes lx-up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.lx-anim{animation:lx-up .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes lx-toast{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+.lx-toast{animation:lx-toast .3s ease both}
+@keyframes lx-dots{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.lx-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#7A4E8A;margin-right:4px;animation:lx-dots 1.2s infinite both}
+</style>
+<style>
+.mdb{position:sticky;top:0;z-index:2147483000;display:flex;align-items:center;gap:14px;height:46px;padding:0 16px;
+background:#FFFFFF;border-bottom:1px solid #E2DCD0;box-shadow:0 1px 6px rgba(33,48,84,.06);
+font:500 14px/1 Roboto,system-ui,-apple-system,'Segoe UI',sans-serif;color:#213054;box-sizing:border-box}
+.mdb *{box-sizing:border-box}
+.mdb a{color:#213054;text-decoration:none}
+.mdb-brand{display:flex;align-items:center;gap:8px;font:700 13px 'Josefin Sans',sans-serif;letter-spacing:.18em}
+.mdb-brand img{width:24px;height:24px;display:block}
+.mdb-tag{padding:3px 8px;border-radius:999px;border:1.5px dashed #8C8473;color:#5A5446;font-size:11px;font-weight:700;letter-spacing:.08em}
+.mdb-title{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.mdb-sp{flex:1 1 auto}
+.mdb-menu{position:relative}
+.mdb-menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:8px;background:#F1ECE3;font-weight:700}
+.mdb-menu summary::-webkit-details-marker{display:none}
+.mdb-menu[open] summary{background:#213054;color:#FFFFFF}
+.mdb-panel{position:absolute;right:0;top:40px;width:300px;max-height:75vh;overflow:auto;background:#FFFFFF;border-radius:12px;
+box-shadow:0 18px 40px rgba(15,26,51,.25);padding:10px}
+.mdb-panel p{margin:8px 8px 4px;font:700 11px 'Josefin Sans',sans-serif;letter-spacing:.14em;color:#5A6378}
+.mdb-panel a{display:block;padding:9px 10px;border-radius:8px;font-weight:500}
+.mdb-panel a:hover,.mdb-panel a[aria-current]{background:#F6F3EE}
+.mdb-back{display:flex;align-items:center;height:34px;padding:0 12px;border-radius:8px;font-weight:700;border:1.5px solid #213054}
+.mdb a:focus-visible,.mdb summary:focus-visible{outline:3px solid #E5BB49;outline-offset:2px}
+@media (max-width:640px){.mdb-tag,.mdb-title{display:none}.mdb-back span{display:none}}
+</style>
+</head>
+<body>
+<div class="mdb" role="navigation" aria-label="Demo pages"><a class="mdb-brand" href="index.html"><img src="assets/mosaic-mark-color.svg" alt="">MOSAIC</a><span class="mdb-tag">DEMO · SAMPLE DATA</span><span class="mdb-title">Mosaic Institute</span><span class="mdb-sp"></span><details class="mdb-menu"><summary>All pages ▾</summary><div class="mdb-panel"><p>PORTALS</p><a href="credentialing.html">Credentialing manager</a><a href="candidate.html">Candidate portal</a><a href="coaching.html">Leadership minister</a><a href="ministry-hub.html">Ministry Hub</a><a href="oversight.html">Oversight (Marta)</a><p>LEARNING</p><a href="learning.html" aria-current="page">Mosaic Institute</a><p>TRUST &amp; SAFETY</p><a href="data-protection.html">How data is protected</a><p>WEBSITE CONCEPTS</p><a href="concept-a.html">Concept A — Gathered</a><a href="concept-b.html">Concept B — Many Voices</a><a href="concept-c.html">Concept C — Pathways</a><a href="living-mosaic.html">Living mosaic</a></div></details><a class="mdb-back" href="index.html">←<span>&nbsp;All demos</span></a></div>
+<div id="dc-root-wrap"><div id="dc-root"></div></div>
+<script type="text/x-dc-template" id="dc-tpl">
+<div lang="{{langCode}}" style="min-height:100vh;background:#F6F3EE;font-family:Roboto,'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;color:#1B2333;font-size:16px;line-height:1.55">
+
+<header style="background:#213054;color:#FFFFFF">
+<div style="max-width:1280px;margin:0 auto;padding:14px 24px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px">
+<div style="display:flex;align-items:center;gap:12px">
+<svg viewBox="0 0 1050 400" height="36" width="95" role="img" aria-label="Mosaic Mennonite Conference" style="display:block"><g><path fill="#B891C2" d="M100 0L100 95L195 95ZM300 0L300 95L205 95ZM0 100L95 100L95 195ZM0 300L95 300L95 205ZM400 100L305 100L305 195ZM400 300L305 300L305 205ZM100 400L100 305L195 305ZM300 400L300 305L205 305Z"/><path fill="#FFFFFF" d="M100 100L195 100L100 195ZM205 100L300 100L300 195ZM100 205L100 300L195 300ZM300 205L300 300L205 300Z"/><path fill="#E5BB49" d="M195 195L195 112L112 195ZM205 195L205 112L288 195ZM195 205L112 205L195 288ZM205 205L288 205L205 288Z"/></g><path fill="#FFFFFF" d="M450.0 241.0V159.0H450.10933324079815L492.24646661147 218.7835600763331L487.2607996946338 217.7339418792843L529.2885998245075 159.0H529.4635347448198V241.0H517.8521762736481V185.39341562619217L518.6175176344108 191.3630990605631L489.33815729532563 232.82215466399668H489.1194908137294L459.29345559547784 191.3630990605631L461.28335007360147 185.8744888258446V241.0Z M581.2569358982795 201.4223495782925Q581.2569358982795 193.177616184408 584.3838683201411 185.85228471334574Q587.5108007420026 178.52695324228347 593.0758653011799 172.8744212229501Q598.6409298603572 167.22188920361674 605.975070566786 164.00748932159914Q613.3092112732148 160.79308943958154 621.6972001362498 160.79308943958154Q630.0195873197706 160.79308943958154 637.360291675913 164.00932322578203Q644.7009960320555 167.22555701198252 650.3381551663088 172.876255127133Q655.9753143005619 178.52695324228347 659.1569133428225 185.85228471334574Q662.338512385083 193.177616184408 662.338512385083 201.43440168841482Q662.338512385083 209.8223905514497 659.1569133428225 217.15653125787853Q655.9753143005619 224.49067196430735 650.3446480618705 230.05573652348465Q644.7139818231792 235.62080108266196 637.3696161114142 238.74773350452347Q630.025250399649 241.874665926385 621.6912224408225 241.874665926385Q613.2915928024817 241.874665926385 605.9662613314194 238.79146506580756Q598.6409298603572 235.7082642052301 593.0758653011799 230.1869312073369Q587.5108007420026 224.66559820944371 584.3838683201411 217.320023506833Q581.2569358982795 209.97444880422228 581.2569358982795 201.4223495782925ZM593.2837658895895 201.46767378948053Q593.2837658895895 207.54397626471896 595.4898561110418 212.82231710607607Q597.6959463324941 218.10065794743318 601.6343530132635 222.1155991980376Q605.5727596940329 226.130540448642 610.7694008935373 228.3827939313548Q615.9660420930417 230.63504741406763 621.9791773970551 230.63504741406763Q627.9422297190788 230.63504741406763 633.0917967325902 228.3827939313548Q638.2413637461017 226.130540448642 642.084257079817 222.11306758571303Q645.9271504135322 218.09559472278406 648.1194164036526 212.8139056199654Q650.311682393773 207.53221651714676 650.311682393773 201.43892351581235Q650.311682393773 195.32057546461385 648.0922297508173 189.98513847167524Q645.8727771078615 184.64970147873663 641.9877225123225 180.61502849515043Q638.1026679167837 176.58035551156422 632.9209881475215 174.30653173173155Q627.7393083782591 172.03270795189889 621.7539925803972 172.03270795189889Q615.6978011996106 172.03270795189889 610.5248043951887 174.32058383221397Q605.3518075907667 176.60845971252905 601.4607069820928 180.6728121569169Q597.5696063734189 184.73716460130478 595.4266861315042 190.07235026343142Q593.2837658895895 195.40753592555808 593.2837658895895 201.46767378948053Z M755.4600347133986 176.8433792221922Q751.3490857740023 174.67856717410803 746.5274924573578 173.12603168470434Q741.7058991407132 171.57349619530066 737.2451150613958 171.57349619530066Q731.10062683435 171.57349619530066 727.4926559135394 174.3505327510104Q723.8846849927287 177.12756930672015 723.8846849927287 181.9382058763102Q723.8846849927287 185.39311199503865 726.2790768935845 187.89683279910474Q728.6734687944404 190.4005536031708 732.511054268726 192.25921435915103Q736.3486397430116 194.11787511513123 740.5688872225028 195.71413349064318Q744.198745611895 197.06986394150476 747.7739373808881 198.85199663403176Q751.3491291498814 200.6341293265588 754.2136548536868 203.24719638418674Q757.0781805574921 205.86026344181465 758.7837765113902 209.74159782773597Q760.4893724652882 213.62293221365732 760.4893724652882 219.28639929210567Q760.4893724652882 225.5402554606529 757.3624400434267 230.67892211575267Q754.2355076215651 235.81758877085244 748.3752355045747 238.84612734861872Q742.5149633875842 241.874665926385 734.2493426226833 241.874665926385Q729.1762993350371 241.874665926385 724.4203033603187 240.74854135382253Q719.6643073856003 239.62241678126009 715.487761104278 237.7090850672929Q711.3112148229555 235.79575335332572 707.9218496575104 233.49972927103767L713.1261830559428 224.33747703458792Q715.7939210715576 226.28361392590003 719.1723164771845 227.93454325939896Q722.5507118828115 229.5854725928979 726.2024317152578 230.59133320313515Q729.8541515477042 231.59719381337243 733.1778629825805 231.59719381337243Q736.7639637851612 231.59719381337243 740.2735365242887 230.36174467518765Q743.7831092634162 229.1262955370029 746.0900250289401 226.43672644144922Q748.3969407944641 223.74715734589554 748.3969407944641 219.33013085338973Q748.3969407944641 215.65658427859248 746.3524274094084 213.09820986689107Q744.3079140243526 210.53983545518966 740.9951419861793 208.68117903679735Q737.682369948006 206.82252261840503 733.8557325455992 205.40119916320523Q730.1384023584629 203.97986703282962 726.2898688122987 202.2305308424717Q722.4413352661343 200.4811946521138 719.1503986454877 197.9774564976961Q715.859462024841 195.4737183432784 713.8586585131299 191.8110417637775Q711.8578550014187 188.1483651842766 711.8578550014187 182.87848215738504Q711.8578550014187 176.4496650429982 714.8645234609551 171.70458677704312Q717.8711919204914 166.95950851108802 723.2285337323632 164.21523375684413Q728.585875544235 161.47095900260024 735.5394887443825 161.23042240277402Q743.5646162853362 161.23042240277402 749.4576849044959 163.17656796926195Q755.3507535236554 165.12271353574988 759.8990267510683 167.89979346733872Z M804.0172049049021 241.0 838.9164308887887 158.40962826025276H839.6161705700373L874.5153965539239 241.0H861.0890785249408L835.7675849728181 176.7122712900981L844.1426344054511 171.15805070068973L815.5410915783298 241.0ZM825.2498625407812 211.26138452843753H853.523275517871L857.4812030310641 221.27644124821816H821.7730082272404Z M923.0944542140089 161.6677553659665H934.7495442464647V241.0H923.0944542140089Z M1050.0 234.9429141692916Q1048.2069539362974 236.2111728224092 1044.7629525135685 237.89491167084097Q1041.3189510908398 239.57865051927274 1036.661335947453 240.7594590625859Q1032.003720804066 241.94026760589904 1026.4276994978343 241.874665926385Q1017.1780969161019 241.74346256735691 1009.7980988246406 238.56186352509633Q1002.4181007331792 235.38026448283574 997.2466375759104 229.86986654405752Q992.0751744186415 224.3594686052793 989.3199776180463 217.2090720545292Q986.5647808174512 210.05867550377909 986.5647808174512 201.94614556648793Q986.5647808174512 193.02454270714998 989.4183757997295 185.50241053513352Q992.2719707820078 177.98027836311707 997.5308970618448 172.44801464369678Q1002.7898233416819 166.9157509242765 1009.9620856730741 163.85442018192902Q1017.1343480044662 160.79308943958154 1025.7060810231799 160.79308943958154Q1033.0095727391274 160.79308943958154 1038.891714974348 162.76109644912358Q1044.7738572095684 164.72910345866563 1048.8847801234372 167.2874995583066L1044.227121604171 178.2428499095137Q1041.0564749713772 176.03432365049707 1036.4098165750447 174.03351580119798Q1031.7631581787125 172.03270795189889 1026.0778209820342 172.03270795189889Q1020.5674620815471 172.03270795189889 1015.5928299883478 174.25216059485467Q1010.6181978951485 176.47161323781046 1006.8243569949107 180.47318989811745Q1003.0305160946727 184.47476655842445 1000.8657300721161 189.79926849224807Q998.7009440495593 195.12377042607173 998.7009440495593 201.33386900780744Q998.7009440495593 207.60957794423302 1000.6579986496348 212.98875083604364Q1002.6150532497103 218.36792372785425 1006.2886301876229 222.31483376776217Q1009.9622071255354 226.2617438076701 1015.1117741390469 228.44839561086886Q1020.2613411525584 230.63504741406763 1026.6682360976604 230.63504741406763Q1032.8127763757611 230.63504741406763 1037.4703698312085 228.75450786468164Q1042.1279632866558 226.87396831529566 1045.0580733196236 224.53423869725097Z"/></svg>
+<span style="width:1px;height:24px;background:#3B4A75"></span>
+<span style="font-weight:600;font-size:16px;color:#D7DCE8">Mosaic Institute</span>
+</div>
+<nav aria-label="Institute" style="display:flex;flex-wrap:wrap;gap:6px;flex:1 1 auto">
+<a href="#" aria-current="page" style="padding:10px 14px;border-radius:8px;background:#2E4374;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:15px">{{t.navCourses}}</a>
+<a href="#" style="padding:10px 14px;border-radius:8px;color:#C9D0E0;text-decoration:none;font-weight:500;font-size:15px">{{t.navLibrary}}</a>
+<a href="#" style="padding:10px 14px;border-radius:8px;color:#C9D0E0;text-decoration:none;font-weight:500;font-size:15px">{{t.navCommunity}}</a>
+</nav>
+<div style="display:flex;align-items:center;gap:12px;margin-left:auto">
+<label style="position:relative;display:flex;align-items:center">
+<span style="position:absolute;left:-9999px">{{t.lang}}</span>
+<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#E5BB49" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute;left:14px;pointer-events:none"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"></path></svg>
+<select class="lx-lang" value="{{langCode}}" onChange="{{setLang}}">
+<sc-for list="{{langs}}" as="o" hint-placeholder-count="6"><option value="{{o.code}}">{{o.name}}</option></sc-for>
+</select>
+<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute;right:14px;pointer-events:none"><path d="M6 9l6 6 6-6"></path></svg>
+</label>
+<span aria-label="Steve Jones" style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#E5BB49;color:#213054;font-weight:700;font-size:14px">SJ</span>
+</div>
+</div>
+</header>
+
+<section style="background:#213054;color:#FFFFFF;position:relative;overflow:hidden">
+<div style="position:relative;max-width:1280px;margin:0 auto;padding:34px 24px 88px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between">
+<div style="flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:10px">
+<p style="margin:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+<span style="font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:14px;letter-spacing:.22em;color:#E5BB49">{{t.courseEyebrow}}</span>
+<span style="padding:3px 10px;border-radius:999px;border:1.5px dashed #8C97B3;color:#D7DCE8;font-size:12px;font-weight:700;letter-spacing:.08em">SAMPLE DATA</span>
+<sc-if value="{{notEnglish}}" hint-placeholder-val="{{false}}"><span style="padding:3px 10px;border-radius:999px;background:#2E4374;color:#D7DCE8;font-size:12px;font-weight:600">{{t.aiDraft}}</span></sc-if>
+</p>
+<h1 style="margin:0;font-family:Fraunces,'Noto Serif TC',serif;font-weight:400;font-size:46px;line-height:1.1">{{t.courseTitle}}</h1>
+<p style="margin:0;font-size:17px;color:#D7DCE8">{{t.taughtBy}}</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px">
+<a href="#lesson" class="lx-btn" style="background:#E5BB49;color:#213054;text-decoration:none">{{t.continue}}</a>
+<button type="button" class="lx-sw" role="switch" aria-checked="{{aiAria}}" onClick="{{toggleAi}}" style="background:#2E4374;color:#FFFFFF">
+<span style="{{swTrack}}"><span style="{{swKnob}}"></span></span>
+<span>{{aiLbl}}</span>
+</button>
+</div>
+<p style="margin:4px 0 0;max-width:640px;font-size:14px;color:#AEB7CC">{{t.aiNote}}</p>
+</div>
+<div style="flex:0 0 auto">
+<svg viewBox="0 0 120 120" width="150" height="150" role="img" aria-label="{{pct}} {{t.progressLbl}}">
+<circle cx="60" cy="60" r="50" fill="none" stroke="#2E4374" stroke-width="12"></circle>
+<circle cx="60" cy="60" r="50" fill="none" stroke="#E5BB49" stroke-width="12" stroke-linecap="round" stroke-dasharray="{{ring}}" transform="rotate(-90 60 60)"></circle>
+<text x="60" y="58" text-anchor="middle" font-family="Josefin Sans, sans-serif" font-size="26" font-weight="700" fill="#FFFFFF">{{pct}}</text>
+<text x="60" y="78" text-anchor="middle" font-size="10" fill="#C9D0E0">{{t.progressLbl}}</text>
+</svg>
+</div>
+</div>
+</section>
+
+<div style="max-width:1280px;margin:-56px auto 0;padding:0 24px 64px;box-sizing:border-box;position:relative;display:flex;flex-direction:column;gap:24px">
+
+<section class="lx-card lx-anim" aria-label="{{t.modulesH}}" style="padding:22px 24px">
+<h2 style="margin:0 0 14px;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:20px;color:#213054">{{t.modulesH}}</h2>
+<ol style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+<sc-for list="{{modules}}" as="m" hint-placeholder-count="5">
+<li style="{{m.box}}">
+<span style="{{m.num}}">{{m.n}}</span>
+<span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-weight:700;font-size:15px;color:#213054;line-height:1.3">{{m.name}}</span><span style="{{m.stStyle}}">{{m.st}}</span></span>
+</li>
+</sc-for>
+</ol>
+</section>
+
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+
+<section id="lesson" class="lx-card lx-anim" aria-label="{{t.lessonTitle}}" style="flex:999 1 600px;min-width:0;padding:24px;display:flex;flex-direction:column;gap:18px;animation-delay:80ms">
+<div>
+<p style="margin:0 0 4px;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:13px;letter-spacing:.18em;color:#7A4E8A">{{t.lessonEyebrow}}</p>
+<h2 style="margin:0;font-family:Fraunces,serif;font-weight:400;font-size:30px;line-height:1.2;color:#213054">{{t.lessonTitle}}</h2>
+</div>
+<div style="aspect-ratio:16/9;border-radius:14px;background:#213054;background-image:linear-gradient(135deg,transparent 0 70%,rgba(184,145,194,.22) 70% 100%);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:#D7DCE8">
+<span style="width:64px;height:64px;border-radius:50%;background:#E5BB49;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#213054"></path></svg></span>
+<span style="font-size:14px">{{t.videoLbl}}</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<h3 style="margin:0;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:15px;letter-spacing:.12em;color:#5A6378">{{t.readingH}}</h3>
+<p style="margin:0;font-family:Fraunces,'Noto Serif TC',serif;font-size:18px;line-height:1.6;color:#2A3247;padding:16px 18px;border-radius:14px;background:#FBF8F2;border-left:4px solid #B891C2">{{t.reading}}</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:16px;background:#F6F3EE">
+<h3 style="margin:0;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:15px;letter-spacing:.12em;color:#5A6378">{{t.reflectH}}</h3>
+<p style="margin:0;font-weight:600;color:#213054">{{t.reflectPrompt}}</p>
+<label style="position:relative"><span style="position:absolute;left:-9999px">{{t.reflectPrompt}}</span><textarea class="lx-area" value="{{reflection}}" onChange="{{setReflection}}" placeholder="{{t.reflectPh}}"></textarea></label>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<sc-if value="{{aiOn}}" hint-placeholder-val="{{true}}"><button type="button" class="lx-btn" onClick="{{getReflection}}" style="background:#213054;color:#FFFFFF">{{t.getResponse}}</button></sc-if>
+<button type="button" class="lx-btn" onClick="{{sendToTutor}}" style="background:#FFFFFF;color:#213054;box-shadow:inset 0 0 0 1.5px #D5CFC3">{{t.sendTutor}}</button>
+</div>
+<sc-if value="{{refBusy}}" hint-placeholder-val="{{false}}"><p style="margin:0;font-size:14px;color:#5E3A6E"><span class="lx-dot"></span><span class="lx-dot" style="animation-delay:.2s"></span><span class="lx-dot" style="animation-delay:.4s"></span>{{t.thinking}}</p></sc-if>
+<sc-if value="{{hasRefReply}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:14px;background:#F1E8F4;color:#3D2A46">
+<span style="align-self:flex-start;padding:2px 10px;border-radius:999px;background:#7A4E8A;color:#FFFFFF;font-size:12px;font-weight:700">{{t.aiLabel}}</span>
+<span style="font-size:15px;white-space:pre-line">{{refReply}}</span>
+</div>
+</sc-if>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:6px;border-top:1px solid #EFEBE3">
+<span style="font-size:14px;color:#5A6378">{{t.demoNote}}</span>
+<button type="button" class="lx-btn" onClick="{{markDone}}" style="{{doneStyle}}">{{doneLabel}}</button>
+</div>
+</section>
+
+<aside style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<sc-if value="{{aiOn}}" hint-placeholder-val="{{true}}">
+<section class="lx-card lx-anim" aria-label="AI" style="padding:20px;display:flex;flex-direction:column;gap:14px;animation-delay:140ms">
+<div role="tablist" style="display:flex;gap:4px;padding:4px;border-radius:12px;background:#F1ECE3">
+<button type="button" role="tab" class="lx-tab" aria-selected="{{tutorAria}}" onClick="{{showTutor}}" style="{{tutorTab}}">{{t.tabTutor}}</button>
+<button type="button" role="tab" class="lx-tab" aria-selected="{{roleAria}}" onClick="{{showRole}}" style="{{roleTab}}">{{t.tabRole}}</button>
+</div>
+
+<sc-if value="{{isTutor}}" hint-placeholder-val="{{true}}">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="margin:0;font-size:14px;color:#5A6378">{{t.tutorIntro}}</p>
+<div style="display:flex;flex-direction:column;gap:10px;max-height:360px;overflow-y:auto">
+<sc-for list="{{tutorMsgs}}" as="m" hint-placeholder-count="2">
+<div style="{{m.style}}"><span style="font-size:12px;font-weight:700;opacity:.8">{{m.label}}</span><span style="white-space:pre-line">{{m.text}}</span></div>
+</sc-for>
+<sc-if value="{{tutorBusy}}" hint-placeholder-val="{{false}}"><p style="margin:0;font-size:14px;color:#5E3A6E"><span class="lx-dot"></span><span class="lx-dot" style="animation-delay:.2s"></span><span class="lx-dot" style="animation-delay:.4s"></span>{{t.thinking}}</p></sc-if>
+</div>
+<label style="position:relative"><span style="position:absolute;left:-9999px">{{t.askPh}}</span><textarea class="lx-area" style="min-height:70px" value="{{tutorInput}}" onChange="{{setTutorInput}}" placeholder="{{t.askPh}}"></textarea></label>
+<button type="button" class="lx-btn" onClick="{{askTutor}}" style="background:#213054;color:#FFFFFF;align-self:flex-end">{{t.send}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isRole}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="margin:0;font-size:14px;color:#5A6378">{{t.roleIntro}}</p>
+<div role="group" aria-label="{{t.tabRole}}" style="display:flex;flex-direction:column;gap:6px">
+<sc-for list="{{scenarios}}" as="s" hint-placeholder-count="3">
+<button type="button" class="lx-btn" aria-pressed="{{s.aria}}" onClick="{{s.pick}}" style="{{s.style}}">{{s.label}}</button>
+</sc-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px;max-height:380px;overflow-y:auto">
+<sc-for list="{{roleMsgs}}" as="m" hint-placeholder-count="2">
+<div style="{{m.style}}"><span style="font-size:12px;font-weight:700;opacity:.8">{{m.label}}</span><span style="white-space:pre-line">{{m.text}}</span></div>
+</sc-for>
+<sc-if value="{{roleBusy}}" hint-placeholder-val="{{false}}"><p style="margin:0;font-size:14px;color:#5E3A6E"><span class="lx-dot"></span><span class="lx-dot" style="animation-delay:.2s"></span><span class="lx-dot" style="animation-delay:.4s"></span>{{t.thinking}}</p></sc-if>
+<sc-if value="{{hasFeedback}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:14px;background:#FBF4DE;color:#3D3420">
+<span style="font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:13px;letter-spacing:.12em;color:#6E4F0B">{{t.feedbackH}} · AI</span>
+<span style="font-size:15px;white-space:pre-line">{{feedback}}</span>
+</div>
+</sc-if>
+</div>
+<label style="position:relative"><span style="position:absolute;left:-9999px">{{t.rolePh}}</span><textarea class="lx-area" style="min-height:70px" value="{{roleInput}}" onChange="{{setRoleInput}}" placeholder="{{t.rolePh}}"></textarea></label>
+<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">
+<button type="button" class="lx-btn" onClick="{{restartRole}}" style="background:#F1ECE3;color:#213054">{{t.restart}}</button>
+<button type="button" class="lx-btn" onClick="{{finishRole}}" style="background:#E5BB49;color:#213054">{{t.finish}}</button>
+<button type="button" class="lx-btn" onClick="{{sendRole}}" style="background:#213054;color:#FFFFFF">{{t.send}}</button>
+</div>
+</div>
+</sc-if>
+<p style="margin:0;font-size:12px;color:#7A8194">{{modeNote}}</p>
+</section>
+</sc-if>
+
+<sc-if value="{{aiOff}}" hint-placeholder-val="{{false}}">
+<section class="lx-card lx-anim" aria-label="{{t.humanH}}" style="padding:22px;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:20px;color:#213054">{{t.humanH}}</h2>
+<p style="margin:0;font-size:14px;color:#5A6378">{{t.aiNote}}</p>
+<button type="button" class="lx-btn" onClick="{{sendToTutor}}" style="background:#213054;color:#FFFFFF;justify-content:flex-start">{{t.humanTutor}}</button>
+<button type="button" class="lx-btn" onClick="{{askPeer}}" style="background:#F1ECE3;color:#213054;justify-content:flex-start">{{t.humanPeer}}</button>
+</section>
+</sc-if>
+</aside>
+</div>
+</div>
+
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{false}}">
+<div class="lx-toast" role="status" style="position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:12px;max-width:min(620px,calc(100% - 32px));padding:14px 20px;border-radius:14px;background:#213054;color:#FFFFFF;font-size:15px;box-shadow:0 16px 40px rgba(15,26,51,.35)">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#E5BB49" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+<span>{{toast}}</span>
+</div>
+</sc-if>
+
+</div>
+</script>
+<script type="text/x-dc" id="dc-logic" data-props='{"$preview":{"width":1440,"height":1600}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      lang: this.initialLang(), ai: true, tab: 'tutor', lessonDone: false,
+      reflection: '', refReply: '', refBusy: false,
+      tutorInput: '', tutorMsgs: [], tutorBusy: false,
+      scenario: 'grief', roleInput: '', roleMsgs: null, roleBusy: false, feedback: '',
+      mode: 'unknown', toast: ''
+    };
+  }
+  componentDidMount() { this._m = true; }
+  componentWillUnmount() { this._m = false; clearTimeout(this._t); }
+  safeSet(s) { if (this._m !== false) this.setState(s); }
+  initialLang() {
+    try { const v = window.localStorage.getItem('mosaic-portal-lang'); if (v) return v; } catch (e) {}
+    return 'es';
+  }
+  langs() {
+    return [{ code: 'en', name: 'English' }, { code: 'es', name: 'Español' }, { code: 'vi', name: 'Tiếng Việt' }, { code: 'id', name: 'Bahasa Indonesia' }, { code: 'ht', name: 'Kreyòl ayisyen' }, { code: 'zh-Hant', name: '繁體中文' }];
+  }
+  langName(c) { return { en: 'English', es: 'Spanish', vi: 'Vietnamese', id: 'Indonesian', ht: 'Haitian Creole', 'zh-Hant': 'Traditional Chinese' }[c] || 'English'; }
+  dict() {
+    const en = {
+      navCourses: 'My courses', navLibrary: 'Library', navCommunity: 'Community', lang: 'Language', aiDraft: 'AI draft translation · review pending',
+      courseEyebrow: 'MOSAIC INSTITUTE · COURSE', courseTitle: 'Formed by Scripture', taughtBy: 'Taught by [instructor] · Reading the Bible as Anabaptists',
+      progressLbl: 'complete', continue: 'Continue lesson', modulesH: 'Modules',
+      m: ['Why we read together', 'Jesus at the centre', 'The community as interpreter', 'Scripture and peace', 'Living what we read'],
+      stDone: 'Done', stNow: 'In progress', stNext: 'Up next',
+      aiOn: 'AI helpers on', aiOff: 'AI helpers off',
+      aiNote: 'AI is optional and always labelled. Some people prefer not to use it, for environmental or theological reasons, so every activity has a human route.',
+      lessonEyebrow: 'MODULE 3 · LESSON 2', lessonTitle: 'Reading together: the community as interpreter', videoLbl: 'Video · 8 min · [lesson video]',
+      readingH: 'READING',
+      reading: 'Anabaptists have long read the Bible as a gathered people. Rather than leaving interpretation to experts alone, the community listens together: each person shares what they hear, the group tests it against the life of Jesus, and together they ask what faithful obedience looks like this week. Reading this way is slower, and sometimes harder. It also means no one carries the text alone.',
+      reflectH: 'REFLECT', reflectPrompt: 'Where have you heard Scripture differently because you read it with others?', reflectPh: 'Write a few lines…',
+      getResponse: 'Get a response', sendTutor: 'Send to my tutor', aiLabel: 'AI response', thinking: 'Thinking…',
+      tabTutor: 'Ask the tutor', tabRole: 'Role-play practice', tutorIntro: 'Ask anything about this lesson. Answers draw on the course material and are labelled as AI.', askPh: 'Type your question…', send: 'Send',
+      roleIntro: 'Practise a pastoral conversation. The AI plays the other person; finish for gentle feedback.',
+      sc1: 'Pastoral visit after a death', sc2: 'Conflict between two members', sc3: 'A newcomer asks about peace',
+      rolePh: 'What do you say?', finish: 'Finish and get feedback', restart: 'Start again', feedbackH: 'GENTLE FEEDBACK',
+      humanH: 'Human routes', humanTutor: 'Send my reflection to a human tutor', humanPeer: 'Practise with a peer from my cohort',
+      humanTutorToast: 'Sent to your tutor. They usually reply within a few days.', humanPeerToast: 'Request sent to your cohort. Someone will pick it up.',
+      markDone: 'Mark lesson complete', markedDone: 'Lesson complete ✓', doneToast: 'Logged to your learning — it now shows in your portal and Ministry Hub.',
+      langToast: 'Language changed. Course emails will come in this language too.',
+      demoNote: 'Demo: sample course content.', you: 'You', tutor: 'Tutor · AI', liveNote: 'Live AI replies.', scriptedNote: 'Scripted demo replies (live AI not available here). Scripted replies are in English and Spanish only.', aiOffToast: 'AI helpers turned off. Human routes are shown instead.', emptyRef: 'Write a few lines first.'
+    };
+    const es = {
+      navCourses: 'Mis cursos', navLibrary: 'Biblioteca', navCommunity: 'Comunidad', lang: 'Idioma', aiDraft: 'Traducción preliminar con IA · pendiente de revisión',
+      courseEyebrow: 'INSTITUTO MOSAIC · CURSO', courseTitle: 'Formados por la Escritura', taughtBy: 'Imparte [instructor] · Leer la Biblia como anabautistas',
+      progressLbl: 'completado', continue: 'Continuar la lección', modulesH: 'Módulos',
+      m: ['Por qué leemos juntos', 'Jesús en el centro', 'La comunidad como intérprete', 'La Escritura y la paz', 'Vivir lo que leemos'],
+      stDone: 'Hecho', stNow: 'En curso', stNext: 'A continuación',
+      aiOn: 'Ayudas de IA activadas', aiOff: 'Ayudas de IA desactivadas',
+      aiNote: 'La IA es opcional y siempre está identificada. Algunas personas prefieren no usarla por razones ambientales o teológicas, por eso cada actividad tiene una alternativa humana.',
+      lessonEyebrow: 'MÓDULO 3 · LECCIÓN 2', lessonTitle: 'Leer juntos: la comunidad como intérprete', videoLbl: 'Video · 8 min · [video de la lección]',
+      readingH: 'LECTURA',
+      reading: 'Los anabautistas han leído la Biblia desde hace mucho como un pueblo reunido. En lugar de dejar la interpretación solo a los expertos, la comunidad escucha unida: cada persona comparte lo que oye, el grupo lo contrasta con la vida de Jesús y juntos se preguntan cómo es la obediencia fiel esta semana. Leer así es más lento y a veces más difícil. También significa que nadie carga solo con el texto.',
+      reflectH: 'REFLEXIONA', reflectPrompt: '¿Dónde has escuchado la Escritura de otra manera por leerla con otras personas?', reflectPh: 'Escribe unas líneas…',
+      getResponse: 'Recibir una respuesta', sendTutor: 'Enviar a mi tutor', aiLabel: 'Respuesta de IA', thinking: 'Pensando…',
+      tabTutor: 'Pregunta al tutor', tabRole: 'Práctica de rol', tutorIntro: 'Pregunta lo que quieras sobre esta lección. Las respuestas se basan en el material del curso y están identificadas como IA.', askPh: 'Escribe tu pregunta…', send: 'Enviar',
+      roleIntro: 'Practica una conversación pastoral. La IA hace de la otra persona; al terminar recibes una retroalimentación amable.',
+      sc1: 'Visita pastoral tras una muerte', sc2: 'Conflicto entre dos miembros', sc3: 'Una persona nueva pregunta por la paz',
+      rolePh: '¿Qué dices?', finish: 'Terminar y recibir comentarios', restart: 'Empezar de nuevo', feedbackH: 'COMENTARIOS AMABLES',
+      humanH: 'Alternativas humanas', humanTutor: 'Enviar mi reflexión a un tutor humano', humanPeer: 'Practicar con alguien de mi grupo',
+      humanTutorToast: 'Enviado a tu tutor. Suele responder en pocos días.', humanPeerToast: 'Solicitud enviada a tu grupo. Alguien la tomará.',
+      markDone: 'Marcar lección como completada', markedDone: 'Lección completada ✓', doneToast: 'Registrado en tu aprendizaje: ya aparece en tu portal y en Ministry Hub.',
+      langToast: 'Idioma cambiado. Los correos del curso también llegarán en este idioma.',
+      demoNote: 'Demo: contenido de curso de ejemplo.', you: 'Tú', tutor: 'Tutor · IA', liveNote: 'Respuestas de IA en vivo.', scriptedNote: 'Respuestas de demostración guionizadas (la IA en vivo no está disponible aquí). Solo en inglés y español.', aiOffToast: 'Ayudas de IA desactivadas. Se muestran las alternativas humanas.', emptyRef: 'Escribe unas líneas primero.'
+    };
+    const vi = {
+      navCourses: 'Khóa học của tôi', navLibrary: 'Thư viện', navCommunity: 'Cộng đồng', lang: 'Ngôn ngữ', aiDraft: 'Bản dịch nháp bằng AI · đang chờ kiểm duyệt',
+      courseEyebrow: 'HỌC VIỆN MOSAIC · KHÓA HỌC', courseTitle: 'Được Kinh Thánh hình thành', taughtBy: 'Giảng dạy: [instructor] · Đọc Kinh Thánh theo truyền thống Anabaptist',
+      progressLbl: 'hoàn thành', continue: 'Tiếp tục bài học', modulesH: 'Các học phần',
+      m: ['Vì sao chúng ta đọc cùng nhau', 'Chúa Giê-xu là trung tâm', 'Cộng đồng là người giải nghĩa', 'Kinh Thánh và hòa bình', 'Sống điều chúng ta đọc'],
+      stDone: 'Xong', stNow: 'Đang học', stNext: 'Tiếp theo',
+      aiOn: 'Đang bật trợ giúp AI', aiOff: 'Đã tắt trợ giúp AI',
+      aiNote: 'AI là tùy chọn và luôn được ghi rõ. Một số người không muốn dùng vì lý do môi trường hoặc thần học, nên mỗi hoạt động đều có lựa chọn với con người.',
+      lessonEyebrow: 'HỌC PHẦN 3 · BÀI 2', lessonTitle: 'Đọc cùng nhau: cộng đồng là người giải nghĩa', videoLbl: 'Video · 8 phút · [video bài học]',
+      readingH: 'BÀI ĐỌC',
+      reading: 'Từ lâu, người Anabaptist đã đọc Kinh Thánh như một dân sự quy tụ. Thay vì để việc giải nghĩa chỉ cho các chuyên gia, cộng đồng cùng nhau lắng nghe: mỗi người chia sẻ điều mình nghe được, cả nhóm đối chiếu với đời sống của Chúa Giê-xu, và cùng hỏi sự vâng phục trung tín trong tuần này trông như thế nào. Đọc như vậy chậm hơn, đôi khi khó hơn. Nhưng điều đó cũng có nghĩa là không ai phải gánh bản văn một mình.',
+      reflectH: 'SUY NGẪM', reflectPrompt: 'Bạn đã nghe Kinh Thánh khác đi ở đâu nhờ đọc cùng người khác?', reflectPh: 'Viết vài dòng…',
+      getResponse: 'Nhận phản hồi', sendTutor: 'Gửi cho người hướng dẫn', aiLabel: 'Phản hồi AI', thinking: 'Đang suy nghĩ…',
+      tabTutor: 'Hỏi người hướng dẫn', tabRole: 'Thực hành nhập vai', tutorIntro: 'Hỏi bất cứ điều gì về bài học. Câu trả lời dựa trên tài liệu khóa học và được ghi là AI.', askPh: 'Nhập câu hỏi…', send: 'Gửi',
+      roleIntro: 'Thực hành một cuộc trò chuyện mục vụ. AI đóng vai người kia; kết thúc để nhận góp ý nhẹ nhàng.',
+      sc1: 'Thăm viếng sau một tang lễ', sc2: 'Mâu thuẫn giữa hai tín hữu', sc3: 'Người mới hỏi về hòa bình',
+      rolePh: 'Bạn sẽ nói gì?', finish: 'Kết thúc và nhận góp ý', restart: 'Bắt đầu lại', feedbackH: 'GÓP Ý NHẸ NHÀNG',
+      humanH: 'Lựa chọn với con người', humanTutor: 'Gửi suy ngẫm cho người hướng dẫn', humanPeer: 'Thực hành với bạn cùng nhóm',
+      humanTutorToast: 'Đã gửi cho người hướng dẫn. Họ thường trả lời trong vài ngày.', humanPeerToast: 'Đã gửi yêu cầu đến nhóm. Sẽ có người nhận.',
+      markDone: 'Đánh dấu hoàn thành bài học', markedDone: 'Đã hoàn thành ✓', doneToast: 'Đã ghi vào quá trình học — hiển thị trong cổng thông tin và Ministry Hub.',
+      langToast: 'Đã đổi ngôn ngữ. Email khóa học cũng sẽ dùng ngôn ngữ này.',
+      demoNote: 'Demo: nội dung khóa học mẫu.', you: 'Bạn', tutor: 'Người hướng dẫn · AI', liveNote: 'Phản hồi AI trực tiếp.', scriptedNote: 'Phản hồi mẫu soạn sẵn (AI trực tiếp không khả dụng ở đây). Chỉ có tiếng Anh và tiếng Tây Ban Nha.', aiOffToast: 'Đã tắt trợ giúp AI. Hiển thị lựa chọn với con người.', emptyRef: 'Hãy viết vài dòng trước.'
+    };
+    const id = {
+      navCourses: 'Kursus saya', navLibrary: 'Perpustakaan', navCommunity: 'Komunitas', lang: 'Bahasa', aiDraft: 'Terjemahan awal oleh AI · menunggu peninjauan',
+      courseEyebrow: 'INSTITUT MOSAIC · KURSUS', courseTitle: 'Dibentuk oleh Firman', taughtBy: 'Pengajar: [instructor] · Membaca Alkitab sebagai Anabaptis',
+      progressLbl: 'selesai', continue: 'Lanjutkan pelajaran', modulesH: 'Modul',
+      m: ['Mengapa kita membaca bersama', 'Yesus sebagai pusat', 'Komunitas sebagai penafsir', 'Firman dan perdamaian', 'Menghidupi yang kita baca'],
+      stDone: 'Selesai', stNow: 'Sedang berjalan', stNext: 'Berikutnya',
+      aiOn: 'Bantuan AI aktif', aiOff: 'Bantuan AI nonaktif',
+      aiNote: 'AI bersifat opsional dan selalu diberi label. Sebagian orang memilih tidak memakainya karena alasan lingkungan atau teologis, jadi setiap kegiatan punya jalur dengan manusia.',
+      lessonEyebrow: 'MODUL 3 · PELAJARAN 2', lessonTitle: 'Membaca bersama: komunitas sebagai penafsir', videoLbl: 'Video · 8 menit · [video pelajaran]',
+      readingH: 'BACAAN',
+      reading: 'Sejak lama kaum Anabaptis membaca Alkitab sebagai umat yang berkumpul. Alih-alih menyerahkan tafsir hanya kepada para ahli, komunitas mendengarkan bersama: setiap orang membagikan apa yang ia dengar, kelompok mengujinya dengan kehidupan Yesus, dan bersama-sama bertanya seperti apa ketaatan yang setia minggu ini. Membaca dengan cara ini lebih lambat, dan kadang lebih sulit. Namun itu juga berarti tidak ada yang memikul teks sendirian.',
+      reflectH: 'RENUNGKAN', reflectPrompt: 'Di mana Anda mendengar Firman secara berbeda karena membacanya bersama orang lain?', reflectPh: 'Tulis beberapa baris…',
+      getResponse: 'Dapatkan tanggapan', sendTutor: 'Kirim ke tutor saya', aiLabel: 'Tanggapan AI', thinking: 'Sedang berpikir…',
+      tabTutor: 'Tanya tutor', tabRole: 'Latihan bermain peran', tutorIntro: 'Tanyakan apa saja tentang pelajaran ini. Jawaban berdasarkan materi kursus dan diberi label AI.', askPh: 'Ketik pertanyaan Anda…', send: 'Kirim',
+      roleIntro: 'Latih percakapan pastoral. AI memerankan orang lain; selesaikan untuk umpan balik yang lembut.',
+      sc1: 'Kunjungan pastoral setelah kematian', sc2: 'Konflik antara dua anggota', sc3: 'Orang baru bertanya tentang perdamaian',
+      rolePh: 'Apa yang Anda katakan?', finish: 'Selesai dan dapatkan umpan balik', restart: 'Mulai lagi', feedbackH: 'UMPAN BALIK LEMBUT',
+      humanH: 'Jalur dengan manusia', humanTutor: 'Kirim renungan saya ke tutor', humanPeer: 'Berlatih dengan teman satu kelompok',
+      humanTutorToast: 'Terkirim ke tutor Anda. Biasanya dibalas dalam beberapa hari.', humanPeerToast: 'Permintaan terkirim ke kelompok Anda. Seseorang akan menanggapinya.',
+      markDone: 'Tandai pelajaran selesai', markedDone: 'Pelajaran selesai ✓', doneToast: 'Tercatat di pembelajaran Anda — kini tampil di portal dan Ministry Hub.',
+      langToast: 'Bahasa diganti. Email kursus juga akan memakai bahasa ini.',
+      demoNote: 'Demo: konten kursus contoh.', you: 'Anda', tutor: 'Tutor · AI', liveNote: 'Balasan AI langsung.', scriptedNote: 'Balasan contoh yang sudah ditulis (AI langsung tidak tersedia di sini). Hanya dalam bahasa Inggris dan Spanyol.', aiOffToast: 'Bantuan AI dimatikan. Jalur dengan manusia ditampilkan.', emptyRef: 'Tulis beberapa baris dulu.'
+    };
+    const ht = {
+      navCourses: 'Kou mwen yo', navLibrary: 'Bibliyotèk', navCommunity: 'Kominote', lang: 'Lang', aiDraft: 'Premye tradiksyon pa AI · ap tann revizyon',
+      courseEyebrow: 'ENSTITI MOSAIC · KOU', courseTitle: 'Fòme pa Ekriti a', taughtBy: 'Pwofesè: [instructor] · Li Bib la tankou anabatis',
+      progressLbl: 'fini', continue: 'Kontinye leson an', modulesH: 'Modil yo',
+      m: ['Poukisa nou li ansanm', 'Jezi nan sant la', 'Kominote a kòm entèprèt', 'Ekriti a ak lapè', 'Viv sa nou li'],
+      stDone: 'Fini', stNow: 'Ap fèt', stNext: 'Pwochen',
+      aiOn: 'Èd AI limen', aiOff: 'Èd AI etenn',
+      aiNote: 'AI se yon opsyon epi li toujou make. Gen moun ki pito pa sèvi avè l pou rezon anviwònman oswa teyolojik, kidonk chak aktivite gen yon chemen ak moun.',
+      lessonEyebrow: 'MODIL 3 · LESON 2', lessonTitle: 'Li ansanm: kominote a kòm entèprèt', videoLbl: 'Videyo · 8 min · [videyo leson an]',
+      readingH: 'LEKTI',
+      reading: 'Depi lontan anabatis yo li Bib la tankou yon pèp ki rasanble. Olye pou yo kite entèpretasyon an pou ekspè sèlman, kominote a koute ansanm: chak moun pataje sa li tande, gwoup la teste l ak lavi Jezi, epi ansanm yo mande kijan obeyisans fidèl sanble semèn sa a. Li konsa pi dousman, epi pafwa pi difisil. Men sa vle di tou pèsonn pa pote tèks la pou kont li.',
+      reflectH: 'REFLECHI', reflectPrompt: 'Ki kote ou te tande Ekriti a yon lòt jan paske ou te li l ak lòt moun?', reflectPh: 'Ekri kèk liy…',
+      getResponse: 'Resevwa yon repons', sendTutor: 'Voye bay pwofesè mwen', aiLabel: 'Repons AI', thinking: 'Ap reflechi…',
+      tabTutor: 'Mande pwofesè a', tabRole: 'Pratik jwe wòl', tutorIntro: 'Mande nenpòt bagay sou leson sa a. Repons yo baze sou materyèl kou a epi yo make kòm AI.', askPh: 'Ekri kesyon ou…', send: 'Voye',
+      roleIntro: 'Pratike yon konvèsasyon pastoral. AI jwe lòt moun nan; fini pou resevwa yon kòmantè dous.',
+      sc1: 'Vizit pastoral apre yon lanmò', sc2: 'Konfli ant de manm', sc3: 'Yon nouvo moun poze kesyon sou lapè',
+      rolePh: 'Kisa w ap di?', finish: 'Fini epi resevwa kòmantè', restart: 'Rekòmanse', feedbackH: 'KÒMANTÈ DOUS',
+      humanH: 'Chemen ak moun', humanTutor: 'Voye refleksyon mwen bay yon pwofesè', humanPeer: 'Pratike ak yon moun nan gwoup mwen',
+      humanTutorToast: 'Voye bay pwofesè w. Anjeneral li reponn nan kèk jou.', humanPeerToast: 'Demann voye bay gwoup ou. Yon moun ap pran l.',
+      markDone: 'Make leson an fini', markedDone: 'Leson fini ✓', doneToast: 'Anrejistre nan aprantisaj ou — li parèt kounye a nan pòtay ou ak Ministry Hub.',
+      langToast: 'Lang chanje. Imèl kou yo ap vini nan lang sa a tou.',
+      demoNote: 'Demo: kontni kou egzanp.', you: 'Ou', tutor: 'Pwofesè · AI', liveNote: 'Repons AI an dirèk.', scriptedNote: 'Repons demo ki ekri davans (AI an dirèk pa disponib isit la). An angle ak panyòl sèlman.', aiOffToast: 'Èd AI etenn. Chemen ak moun yo parèt.', emptyRef: 'Ekri kèk liy anvan.'
+    };
+    const zh = {
+      navCourses: '我的課程', navLibrary: '資源庫', navCommunity: '社群', lang: '語言', aiDraft: 'AI 初稿翻譯 · 待審閱',
+      courseEyebrow: 'MOSAIC 學院 · 課程', courseTitle: '被聖經塑造', taughtBy: '授課：[instructor] · 以重洗派角度讀聖經',
+      progressLbl: '已完成', continue: '繼續課程', modulesH: '單元',
+      m: ['我們為何一同閱讀', '以耶穌為中心', '群體作為詮釋者', '聖經與和平', '活出所讀'],
+      stDone: '已完成', stNow: '進行中', stNext: '下一個',
+      aiOn: 'AI 輔助已開啟', aiOff: 'AI 輔助已關閉',
+      aiNote: 'AI 為選用功能，並且一律標示。有些人基於環境或神學考量不願使用，因此每項活動都有真人的替代方式。',
+      lessonEyebrow: '單元 3 · 第 2 課', lessonTitle: '一同閱讀：群體作為詮釋者', videoLbl: '影片 · 8 分鐘 · [課程影片]',
+      readingH: '閱讀',
+      reading: '重洗派一向以聚集的群體來讀聖經。他們不把詮釋只交給專家，而是一同聆聽：每個人分享自己聽見的，群體以耶穌的生命來檢驗，並一起思考這週忠心的順服是什麼樣子。這樣讀比較慢，有時也比較難。但這也表示沒有人需要獨自承擔經文。',
+      reflectH: '反思', reflectPrompt: '你曾在哪裡因為與他人一同閱讀，而以不同方式聽見經文？', reflectPh: '寫下幾句話…',
+      getResponse: '取得回應', sendTutor: '傳送給我的導師', aiLabel: 'AI 回應', thinking: '思考中…',
+      tabTutor: '詢問導師', tabRole: '角色扮演練習', tutorIntro: '可詢問本課任何問題。回答依據課程內容，並標示為 AI。', askPh: '輸入你的問題…', send: '傳送',
+      roleIntro: '練習一段牧養對話。AI 扮演對方；結束後會得到溫和的回饋。',
+      sc1: '喪事後的牧養探訪', sc2: '兩位會友之間的衝突', sc3: '新朋友詢問和平信念',
+      rolePh: '你會說什麼？', finish: '結束並取得回饋', restart: '重新開始', feedbackH: '溫和的回饋',
+      humanH: '真人替代方式', humanTutor: '把我的反思傳給真人導師', humanPeer: '與小組同伴練習',
+      humanTutorToast: '已傳送給導師，通常會在幾天內回覆。', humanPeerToast: '已向小組送出請求，會有人回應。',
+      markDone: '標記本課完成', markedDone: '本課已完成 ✓', doneToast: '已記錄到你的學習——現在會顯示在你的平台與 Ministry Hub。',
+      langToast: '語言已變更。課程電子郵件也會使用此語言。',
+      demoNote: '示範：範例課程內容。', you: '你', tutor: '導師 · AI', liveNote: 'AI 即時回覆。', scriptedNote: '預先撰寫的示範回覆（此處無法使用即時 AI），僅提供英文與西班牙文。', aiOffToast: 'AI 輔助已關閉，改為顯示真人替代方式。', emptyRef: '請先寫下幾句話。'
+    };
+    return { en: en, es: es, vi: vi, id: id, ht: ht, 'zh-Hant': zh };
+  }
+  scenarios() {
+    return {
+      grief: {
+        person: 'Ruth', desc: 'a church member in her seventies whose husband Harold died three weeks ago; the pastor is visiting her at home',
+        en: { open: 'Thank you for coming, Pastor. The house is so quiet since Harold died. I keep making two cups of tea.', replies: ["I know people mean well. They keep saying he's in a better place. I just want him here.", 'Some days I feel angry at God. Is it wrong to say that?', 'Thank you for just sitting with me. That helps more than you know.'] },
+        es: { open: 'Gracias por venir, pastor. La casa está tan silenciosa desde que murió Harold. Sigo preparando dos tazas de té.', replies: ['Sé que la gente tiene buena intención. Me dicen que está en un lugar mejor. Yo solo lo quiero aquí.', 'Algunos días me siento enojada con Dios. ¿Está mal decirlo?', 'Gracias por quedarse conmigo. Eso me ayuda más de lo que imagina.'] }
+      },
+      conflict: {
+        person: 'Daniel', desc: 'a long-standing church member upset that another member, Maria, changed the worship music without consulting anyone',
+        en: { open: "I'll be honest, Pastor. If Maria leads worship again, I'm not sure I can stay at this church.", replies: ["It's not just the music. She changed things without asking anyone.", "Maybe I could talk to her. But I don't want it to turn into a fight.", 'Would you be there if we met? I think that would help.'] },
+        es: { open: 'Le seré sincero, pastor. Si María vuelve a dirigir la alabanza, no sé si puedo quedarme en esta iglesia.', replies: ['No es solo la música. Cambió cosas sin preguntar a nadie.', 'Quizás podría hablar con ella. Pero no quiero que se convierta en una pelea.', '¿Estaría usted presente si nos reunimos? Creo que eso ayudaría.'] }
+      },
+      newcomer: {
+        person: 'Sam', desc: 'a curious newcomer in their thirties who likes the church but is puzzled by Anabaptist peace convictions',
+        en: { open: "I like it here, but I don't get the peace thing. If someone attacked my family, are you saying I'd just do nothing?", replies: ["So it's not about being passive? That's different from what I assumed.", 'Where does that come from in the Bible?', "I'd like to read more. Is there somewhere to start?"] },
+        es: { open: 'Me gusta este lugar, pero no entiendo lo de la paz. Si alguien atacara a mi familia, ¿me dice que no haría nada?', replies: ['¿Entonces no se trata de ser pasivo? Es diferente de lo que pensaba.', '¿De dónde viene eso en la Biblia?', 'Me gustaría leer más. ¿Por dónde puedo empezar?'] }
+      }
+    };
+  }
+  flash(msg) {
+    this.safeSet({ toast: msg });
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.safeSet({ toast: '' }), 3400);
+  }
+  async live(input) {
+    try {
+      if (!(window.claude && typeof window.claude.use === 'function')) return null;
+      if (this._sample === undefined) {
+        this._sample = await Promise.race([
+          window.claude.use('sample').catch(() => null),
+          new Promise(r => setTimeout(() => r(null), 4000))
+        ]);
+      }
+      if (!this._sample) return null;
+      const res = await this._sample(input, { cache: false });
+      const text = res && typeof res.text === 'string' ? res.text.trim() : '';
+      return text || null;
+    } catch (e) {
+      if (e && e.code === 'not_granted') this._sample = null;
+      return null;
+    }
+  }
+  sl() { return this.state.lang === 'es' ? 'es' : 'en'; }
+  scriptReflection(text) {
+    if (this.sl() === 'es') return 'Gracias por compartirlo. Notaste cómo leer con otras personas cambió lo que escuchaste, y eso está en el corazón de esta lección. ¿Qué podrías hacer distinto la próxima vez que tu grupo abra la Biblia?';
+    return 'Thank you for sharing that. You noticed how reading with others changed what you heard, and that is at the heart of this lesson. What might you do differently next time your small group opens the Bible?';
+  }
+  scriptTutor(q) {
+    const s = (q || '').toLowerCase(); const es = this.sl() === 'es';
+    if (/anabapt/.test(s)) return es ? 'Los primeros anabautistas se reunían en casas para leer juntos la Escritura, convencidos de que el Espíritu habla a través de toda la comunidad y no solo de líderes formados. A eso a veces se le llama la "comunidad hermenéutica".' : "Early Anabaptists met in homes to read Scripture together, convinced the Spirit speaks through the whole community, not only trained leaders. That's sometimes called the \"hermeneutic community\".";
+    if (/jes[uú]s/.test(s)) return es ? 'Los anabautistas leen toda la Biblia a través de Jesús: su vida, enseñanza, muerte y resurrección son el lente para todo lo demás.' : 'Anabaptists read the whole Bible through Jesus. His life, teaching, death and resurrection are the lens for everything else.';
+    if (/disagree|desacuerdo|conflict|conflicto/.test(s)) return es ? 'El desacuerdo forma parte de la lectura en comunidad. La práctica es seguir escuchando, contrastar las opiniones con Jesús y permanecer en relación mientras se discierne.' : 'Disagreement is part of reading in community. The practice is to keep listening, test views against Jesus, and stay in relationship while you discern together.';
+    return es ? 'Buena pregunta. La idea clave de esta lección es que la comunidad reunida es donde la Escritura se escucha, se prueba y se vive. Pregúntate: ¿qué otras voces me ayudarían a escuchar este texto más plenamente?' : 'Good question. The key idea in this lesson is that the gathered community is where Scripture is heard, tested and lived. Try asking: whose voice would help me hear this text more fully?';
+  }
+  scriptFeedback(msgs) {
+    const mine = msgs.filter(m => m.who === 'you').map(m => m.text).join(' ');
+    const n = msgs.filter(m => m.who === 'you').length;
+    const empathy = /(sorry|hear you|feel|must be|that sounds|lo siento|siento|te escucho|debe ser|suena)/i.test(mine);
+    const q = (mine.match(/\?/g) || []).length;
+    const es = this.sl() === 'es';
+    if (n === 0) return es ? 'Todavía no has dicho nada. Prueba con una o dos respuestas y luego termina.' : "You haven't said anything yet. Try one or two responses, then finish.";
+    const a = es
+      ? ['• Escucha: ' + (q > 0 ? 'hiciste preguntas abiertas que dieron espacio a la otra persona.' : 'intenta una pregunta abierta, como "¿cómo ha sido para ti?".'),
+         '• Empatía: ' + (empathy ? 'nombraste lo que la persona siente, y eso genera confianza.' : 'prueba a reflejar el sentimiento antes de ofrecer respuestas.'),
+         '• Presencia pastoral: ' + (n >= 3 ? 'te quedaste en la conversación con paciencia.' : 'no tengas prisa; quedarse un poco más suele ser el mayor regalo.')]
+      : ['• Listening: ' + (q > 0 ? 'you asked open questions that gave the other person room.' : 'try an open question, such as "what has this been like for you?"'),
+         '• Empathy: ' + (empathy ? 'you named what they were feeling, which builds trust.' : 'try reflecting their feeling back before offering answers.'),
+         '• Pastoral presence: ' + (n >= 3 ? 'you stayed in the conversation patiently.' : "don't rush; staying a little longer is often the greatest gift.")];
+    return a.join('\n');
+  }
+  roleStart(key) {
+    const sc = this.scenarios()[key];
+    const L = sc[this.sl()];
+    return [{ who: 'them', text: L.open }];
+  }
+  async afterAi(kind, usedLive) {
+    this.safeSet({ mode: usedLive ? 'live' : 'scripted' });
+  }
+  renderVals() {
+    const st = this.state;
+    const self = this;
+    const D = this.dict();
+    const t = Object.assign({}, D.en, D[st.lang] || {});
+    const lname = this.langName(st.lang);
+    const SC = this.scenarios();
+    const roleMsgs = st.roleMsgs || this.roleStart(st.scenario);
+    const person = SC[st.scenario].person;
+
+    const frac = st.lessonDone ? 0.55 : 0.45;
+    const states = [2, 2, 1, 0, 0];
+    const modules = t.m.map((name, i) => {
+      const s = (i === 2 && st.lessonDone) ? 1 : states[i];
+      return {
+        n: i + 1, name: name, st: s === 2 ? t.stDone : s === 1 ? t.stNow : t.stNext,
+        box: 'display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;' + (s === 1 ? 'background:#FBF4DE;box-shadow:inset 0 0 0 2px #E5BB49' : s === 2 ? 'background:#F4FAF7' : 'background:#F6F3EE'),
+        num: 'flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;' + (s === 2 ? 'background:#2F7A5E;color:#FFFFFF' : s === 1 ? 'background:#E5BB49;color:#213054' : 'background:#FFFFFF;color:#5A6378;box-shadow:inset 0 0 0 2px #DCD6CA'),
+        stStyle: 'font-size:13px;font-weight:600;color:' + (s === 2 ? '#1F4D3B' : s === 1 ? '#6E4F0B' : '#7A8194')
+      };
+    });
+
+    const bubble = (who, label, text) => ({
+      label: label, text: text,
+      style: 'display:flex;flex-direction:column;gap:2px;max-width:88%;padding:10px 14px;border-radius:14px;font-size:15px;line-height:1.45;' +
+        (who === 'you' ? 'align-self:flex-end;background:#213054;color:#FFFFFF;border-bottom-right-radius:4px' : who === 'them' ? 'align-self:flex-start;background:#F1E8F4;color:#3D2A46;border-bottom-left-radius:4px' : 'align-self:flex-start;background:#E8F3F2;color:#1F4D4A;border-bottom-left-radius:4px')
+    });
+
+    const scen = [['grief', t.sc1], ['conflict', t.sc2], ['newcomer', t.sc3]].map(x => ({
+      label: x[1], aria: st.scenario === x[0] ? 'true' : 'false',
+      style: 'justify-content:flex-start;min-height:42px;font-size:14px;' + (st.scenario === x[0] ? 'background:#7A4E8A;color:#FFFFFF' : 'background:#FFFFFF;color:#213054;box-shadow:inset 0 0 0 1.5px #D5CFC3'),
+      pick: () => self.setState({ scenario: x[0], roleMsgs: null, feedback: '', roleInput: '' })
+    }));
+
+    const tabOn = 'background:#FFFFFF;color:#213054;box-shadow:0 1px 3px rgba(33,48,84,.15)';
+    const tabOff = 'color:#4A5266';
+
+    return {
+      t: t, langCode: st.lang, langs: this.langs(), notEnglish: st.lang !== 'en',
+      setLang: (e) => {
+        const v = e && e.target ? e.target.value : 'en';
+        try { window.localStorage.setItem('mosaic-portal-lang', v); } catch (err) {}
+        self.setState({ lang: v, roleMsgs: null, feedback: '' });
+        self.flash(Object.assign({}, D.en, D[v] || {}).langToast);
+      },
+      pct: Math.round(frac * 100) + '%', ring: (frac * 314.16).toFixed(1) + ' 314.16',
+      modules: modules,
+      aiOn: st.ai, aiOff: !st.ai, aiAria: st.ai ? 'true' : 'false', aiLbl: st.ai ? t.aiOn : t.aiOff,
+      swTrack: 'position:relative;width:46px;height:26px;border-radius:999px;background:' + (st.ai ? '#E5BB49' : '#5B6890') + ';transition:background .2s',
+      swKnob: 'position:absolute;top:3px;left:' + (st.ai ? '23px' : '3px') + ';width:20px;height:20px;border-radius:50%;background:#FFFFFF;transition:left .2s',
+      toggleAi: () => { const v = !st.ai; self.setState({ ai: v }); if (!v) self.flash(t.aiOffToast); },
+      reflection: st.reflection,
+      setReflection: (e) => self.setState({ reflection: e && e.target ? e.target.value : '' }),
+      refBusy: st.refBusy, hasRefReply: !!st.refReply && !st.refBusy, refReply: st.refReply,
+      getReflection: async () => {
+        const text = (st.reflection || '').trim();
+        if (!text) { self.flash(t.emptyRef); return; }
+        self.setState({ refBusy: true, refReply: '' });
+        const out = await self.live('You are a gentle tutor for the Mosaic Institute course "Formed by Scripture" (Anabaptist). The learner was asked: "' + D.en.reflectPrompt + '". Respond in ' + lname + ' in 2–3 short sentences: affirm something specific they wrote, then offer one open question for further reflection. No headings.\n\nLearner reflection:\n' + text);
+        self.safeSet({ refBusy: false, refReply: out || self.scriptReflection(text), mode: out ? 'live' : 'scripted' });
+      },
+      sendToTutor: () => self.flash(t.humanTutorToast),
+      askPeer: () => self.flash(t.humanPeerToast),
+      isTutor: st.tab === 'tutor', isRole: st.tab === 'role',
+      tutorAria: st.tab === 'tutor' ? 'true' : 'false', roleAria: st.tab === 'role' ? 'true' : 'false',
+      tutorTab: st.tab === 'tutor' ? tabOn : tabOff, roleTab: st.tab === 'role' ? tabOn : tabOff,
+      showTutor: () => self.setState({ tab: 'tutor' }), showRole: () => self.setState({ tab: 'role' }),
+      tutorMsgs: st.tutorMsgs.map(m => bubble(m.who === 'you' ? 'you' : 'tutor', m.who === 'you' ? t.you : t.tutor, m.text)),
+      tutorBusy: st.tutorBusy, tutorInput: st.tutorInput,
+      setTutorInput: (e) => self.setState({ tutorInput: e && e.target ? e.target.value : '' }),
+      askTutor: async () => {
+        const q = (st.tutorInput || '').trim();
+        if (!q || st.tutorBusy) return;
+        const msgs = st.tutorMsgs.concat([{ who: 'you', text: q }]);
+        self.setState({ tutorMsgs: msgs, tutorInput: '', tutorBusy: true });
+        const hist = msgs.slice(-6).map(m => (m.who === 'you' ? 'Learner: ' : 'Tutor: ') + m.text).join('\n');
+        const out = await self.live('You are the AI tutor for the Mosaic Institute course "Formed by Scripture" (Mosaic Mennonite Conference, Anabaptist). Ground answers in this lesson text and in Anabaptist tradition, be humble and brief (2–4 sentences), and answer in ' + lname + '.\n\nLesson text:\n' + D.en.reading + '\n\nConversation:\n' + hist + '\n\nReply to the learner\'s last message.');
+        self.safeSet({ tutorBusy: false, tutorMsgs: self.state.tutorMsgs.concat([{ who: 'tutor', text: out || self.scriptTutor(q) }]), mode: out ? 'live' : 'scripted' });
+      },
+      scenarios: scen,
+      roleMsgs: roleMsgs.map(m => bubble(m.who, m.who === 'you' ? t.you : person + ' · AI', m.text)),
+      roleBusy: st.roleBusy, roleInput: st.roleInput,
+      setRoleInput: (e) => self.setState({ roleInput: e && e.target ? e.target.value : '' }),
+      sendRole: async () => {
+        const say = (st.roleInput || '').trim();
+        if (!say || st.roleBusy) return;
+        const msgs = roleMsgs.concat([{ who: 'you', text: say }]);
+        self.setState({ roleMsgs: msgs, roleInput: '', roleBusy: true, feedback: '' });
+        const sc = SC[st.scenario];
+        const hist = msgs.map(m => (m.who === 'you' ? 'Pastor: ' : sc.person + ': ') + m.text).join('\n');
+        const out = await self.live('Role-play for pastoral training. You are ' + sc.person + ', ' + sc.desc + '. Stay fully in character as ' + sc.person + ' (never as a pastor, counsellor or AI). Reply in ' + lname + ' with 1–3 short, warm, realistic sentences, as a real person would in this moment. Do not give the pastor advice.\n\nConversation so far:\n' + hist + '\n\nReply as ' + sc.person + ' to the pastor\'s last message.');
+        let text = out;
+        if (!text) {
+          const L = sc[self.sl()];
+          const k = msgs.filter(m => m.who === 'you').length - 1;
+          text = L.replies[Math.min(k, L.replies.length - 1)];
+        }
+        self.safeSet({ roleBusy: false, roleMsgs: (self.state.roleMsgs || msgs).concat([{ who: 'them', text: text }]), mode: out ? 'live' : 'scripted' });
+      },
+      finishRole: async () => {
+        if (st.roleBusy) return;
+        self.setState({ roleBusy: true, feedback: '' });
+        const sc = SC[st.scenario];
+        const hist = roleMsgs.map(m => (m.who === 'you' ? 'Pastor (learner): ' : sc.person + ': ') + m.text).join('\n');
+        const out = roleMsgs.some(m => m.who === 'you') ? await self.live('You are a kind, experienced pastoral supervisor in an Anabaptist conference. Give brief feedback on the learner\'s part of this practice conversation, in ' + lname + ', as exactly three short bullet lines starting with "• ": listening, empathy, pastoral presence. Be encouraging and specific; one gentle suggestion is enough.\n\nScenario: ' + sc.person + ', ' + sc.desc + '.\n\nTranscript:\n' + hist) : null;
+        self.safeSet({ roleBusy: false, feedback: out || self.scriptFeedback(roleMsgs), mode: out ? 'live' : (roleMsgs.some(m => m.who === 'you') ? 'scripted' : self.state.mode) });
+      },
+      restartRole: () => self.setState({ roleMsgs: null, feedback: '', roleInput: '' }),
+      hasFeedback: !!st.feedback && !st.roleBusy, feedback: st.feedback,
+      modeNote: st.mode === 'live' ? t.liveNote : st.mode === 'scripted' ? t.scriptedNote : '',
+      markDone: () => { if (!st.lessonDone) { self.setState({ lessonDone: true }); self.flash(t.doneToast); } },
+      doneLabel: st.lessonDone ? t.markedDone : t.markDone,
+      doneStyle: st.lessonDone ? 'background:#E4F1EB;color:#1F4D3B' : 'background:#2F7A5E;color:#FFFFFF',
+      hasToast: !!st.toast, toast: st.toast
+    };
+  }
+}
+</script>
+<script src="assets/morphdom-umd.min.js"></script>
+<script src="assets/dc-lite.js"></script>
+</body>
+</html>

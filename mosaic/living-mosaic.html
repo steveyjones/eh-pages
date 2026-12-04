@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Living mosaic · Mosaic demo</title>
+<link rel="icon" type="image/svg+xml" href="assets/mosaic-favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&amp;family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F3EE}
+a{color:#213054}a:hover{color:#0F1A33}
+@keyframes mt-pop{from{opacity:0;transform:scale(.3) rotate(-12deg)}to{opacity:1;transform:none}}
+.mt-tile{position:relative;width:52px;height:52px;animation:mt-pop .6s cubic-bezier(.2,.8,.2,1) both}
+.mt-tile:hover,.mt-tile:focus-within{z-index:40}
+.mt-panel{position:absolute;inset:0;overflow:hidden;border-radius:2px;transition:inset .38s cubic-bezier(.2,.8,.2,1),border-radius .38s,box-shadow .38s}
+.mt-tile:hover .mt-panel,.mt-tile:focus-within .mt-panel{inset:-100px;border-radius:12px;box-shadow:0 22px 60px rgba(15,26,51,.45)}
+.mt-face{position:absolute;inset:0;width:100%;height:100%;display:block;transition:opacity .3s}
+.mt-tile:hover .mt-face,.mt-tile:focus-within .mt-face{opacity:0}
+.mt-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:3px;padding:3px;box-sizing:border-box;background:#213054;opacity:0;pointer-events:none;transition:opacity .25s}
+.mt-tile:hover .mt-grid,.mt-tile:focus-within .mt-grid{opacity:1;pointer-events:auto}
+.mt-sub{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:6px;text-decoration:none;text-align:center;font:600 11px/1.2 'Instrument Sans',sans-serif;color:#213054;opacity:0;transform:scale(.5);transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+.mt-tile:hover .mt-sub,.mt-tile:focus-within .mt-sub{opacity:1;transform:none}
+.mt-sub:hover,.mt-sub:focus-visible{box-shadow:0 0 0 2px #E5BB49;outline:none}
+.mt-ctr{background:#213054;color:#FFFFFF}
+.mt-ctr:hover{color:#E5BB49}
+</style>
+<style>
+.mdb{position:sticky;top:0;z-index:2147483000;display:flex;align-items:center;gap:14px;height:46px;padding:0 16px;
+background:#FFFFFF;border-bottom:1px solid #E2DCD0;box-shadow:0 1px 6px rgba(33,48,84,.06);
+font:500 14px/1 Roboto,system-ui,-apple-system,'Segoe UI',sans-serif;color:#213054;box-sizing:border-box}
+.mdb *{box-sizing:border-box}
+.mdb a{color:#213054;text-decoration:none}
+.mdb-brand{display:flex;align-items:center;gap:8px;font:700 13px 'Josefin Sans',sans-serif;letter-spacing:.18em}
+.mdb-brand img{width:24px;height:24px;display:block}
+.mdb-tag{padding:3px 8px;border-radius:999px;border:1.5px dashed #8C8473;color:#5A5446;font-size:11px;font-weight:700;letter-spacing:.08em}
+.mdb-title{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.mdb-sp{flex:1 1 auto}
+.mdb-menu{position:relative}
+.mdb-menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:8px;background:#F1ECE3;font-weight:700}
+.mdb-menu summary::-webkit-details-marker{display:none}
+.mdb-menu[open] summary{background:#213054;color:#FFFFFF}
+.mdb-panel{position:absolute;right:0;top:40px;width:300px;max-height:75vh;overflow:auto;background:#FFFFFF;border-radius:12px;
+box-shadow:0 18px 40px rgba(15,26,51,.25);padding:10px}
+.mdb-panel p{margin:8px 8px 4px;font:700 11px 'Josefin Sans',sans-serif;letter-spacing:.14em;color:#5A6378}
+.mdb-panel a{display:block;padding:9px 10px;border-radius:8px;font-weight:500}
+.mdb-panel a:hover,.mdb-panel a[aria-current]{background:#F6F3EE}
+.mdb-back{display:flex;align-items:center;height:34px;padding:0 12px;border-radius:8px;font-weight:700;border:1.5px solid #213054}
+.mdb a:focus-visible,.mdb summary:focus-visible{outline:3px solid #E5BB49;outline-offset:2px}
+@media (max-width:640px){.mdb-tag,.mdb-title{display:none}.mdb-back span{display:none}}
+</style>
+</head>
+<body>
+<div class="mdb" role="navigation" aria-label="Demo pages"><a class="mdb-brand" href="index.html"><img src="assets/mosaic-mark-color.svg" alt="">MOSAIC</a><span class="mdb-tag">DEMO · SAMPLE DATA</span><span class="mdb-title">Living mosaic</span><span class="mdb-sp"></span><details class="mdb-menu"><summary>All pages ▾</summary><div class="mdb-panel"><p>PORTALS</p><a href="credentialing.html">Credentialing manager</a><a href="candidate.html">Candidate portal</a><a href="coaching.html">Leadership minister</a><a href="ministry-hub.html">Ministry Hub</a><a href="oversight.html">Oversight (Marta)</a><p>LEARNING</p><a href="learning.html">Mosaic Institute</a><p>TRUST &amp; SAFETY</p><a href="data-protection.html">How data is protected</a><p>WEBSITE CONCEPTS</p><a href="concept-a.html">Concept A — Gathered</a><a href="concept-b.html">Concept B — Many Voices</a><a href="concept-c.html">Concept C — Pathways</a><a href="living-mosaic.html" aria-current="page">Living mosaic</a></div></details><a class="mdb-back" href="index.html">←<span>&nbsp;All demos</span></a></div>
+<div id="dc-root-wrap"><div id="dc-root"></div></div>
+<script type="text/x-dc-template" id="dc-tpl">
+<div style="min-height:100vh;background:#F6F3EE;font-family:'Instrument Sans',sans-serif;color:#1B2333">
+
+<header style="background:#213054;color:#FFFFFF">
+<div style="max-width:1200px;margin:0 auto;padding:18px 24px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+<a href="#" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#FFFFFF">
+<svg viewBox="0 0 400 400" width="40" height="40" role="img" aria-label="Mosaic Mennonite Conference">
+<path fill="#B891C2" d="M100 0L100 95L195 95ZM300 0L300 95L205 95ZM0 100L95 100L95 195ZM0 300L95 300L95 205ZM400 100L305 100L305 195ZM400 300L305 300L305 205ZM100 400L100 305L195 305ZM300 400L300 305L205 305Z"></path>
+<path fill="#FFFFFF" d="M100 100L195 100L100 195ZM205 100L300 100L300 195ZM100 205L100 300L195 300ZM300 205L300 300L205 300Z"></path>
+<path fill="#E5BB49" d="M195 195L195 112L112 195ZM205 195L205 112L288 195ZM195 205L112 205L195 288ZM205 205L288 205L205 288Z"></path>
+</svg>
+<span style="font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:21px;letter-spacing:.32em">MOSAIC</span>
+</a>
+<p style="margin:0;font-size:16px;color:#D7DCE8">Every tile is a person or a congregation. Hover to step inside.</p>
+</div>
+</header>
+
+<div style="overflow-x:auto">
+<div style="width:max-content;margin:0 auto;padding:110px">
+<div style="display:grid;grid-template-columns:repeat(12,52px);gap:3px;background:#F6F3EE">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="144">
+<div class="mt-tile" style="animation-delay:{{t.delay}}">
+<div class="mt-panel">
+<svg class="mt-face" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+<rect width="100" height="100" fill="{{t.tint}}"></rect>
+<path d="{{t.glyph}}" fill="{{t.shade}}"></path>
+<rect width="100" height="100" fill="{{t.color}}" opacity="0.8"></rect>
+</svg>
+<div class="mt-grid">
+<sc-for list="{{t.subs}}" as="s" hint-placeholder-count="9">
+<sc-if value="{{s.center}}" hint-placeholder-val="{{false}}">
+<a href="#" class="mt-sub mt-ctr" style="transition-delay:{{s.delay}}">
+<span style="font-size:10px;letter-spacing:.08em;color:#E5BB49">{{t.kindLabel}}</span>
+<span>{{t.name}}</span>
+<span style="font-size:10px;color:#D7DCE8">Open page →</span>
+</a>
+</sc-if>
+<sc-if value="{{s.photo}}" hint-placeholder-val="{{true}}">
+<a href="#" class="mt-sub" aria-label="{{s.label}}: {{t.name}}" style="background:{{t.tint}};transition-delay:{{s.delay}}">
+<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#213054" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M21 16l-5-5-8 8"></path></svg>
+<span>{{s.label}}</span>
+</a>
+</sc-if>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+
+</div>
+</script>
+<script type="text/x-dc" id="dc-logic" data-props='{"$preview":{"width":1280,"height":1060}}'>
+class Component extends DCLogic {
+  build() {
+    if (this._tiles) return this._tiles;
+    var LIL = [[[100,0],[100,95],[195,95]],[[300,0],[300,95],[205,95]],[[0,100],[95,100],[95,195]],[[0,300],[95,300],[95,205]],[[400,100],[305,100],[305,195]],[[400,300],[305,300],[305,205]],[[100,400],[100,305],[195,305]],[[300,400],[300,305],[205,305]]];
+    var NAV = [[[100,100],[195,100],[100,195]],[[205,100],[300,100],[300,195]],[[100,205],[100,300],[195,300]],[[300,205],[300,300],[205,300]]];
+    var GLD = [[[195,195],[195,112],[112,195]],[[205,195],[205,112],[288,195]],[[195,205],[112,205],[195,288]],[[205,205],[288,205],[205,288]]];
+    function side(p, a, b) { return (p[0]-b[0])*(a[1]-b[1]) - (a[0]-b[0])*(p[1]-b[1]); }
+    function inTri(p, t) {
+      var d1 = side(p, t[0], t[1]), d2 = side(p, t[1], t[2]), d3 = side(p, t[2], t[0]);
+      var neg = d1 < 0 || d2 < 0 || d3 < 0, pos = d1 > 0 || d2 > 0 || d3 > 0;
+      return !(neg && pos);
+    }
+    function hit(p, set) { for (var i = 0; i < set.length; i++) { if (inTri(p, set[i])) return true; } return false; }
+    var PAL = {
+      lil: { color: '#B891C2', tint: '#EADFEE', shade: '#7A4E8A' },
+      nav: { color: '#213054', tint: '#C9D0E0', shade: '#213054' },
+      gld: { color: '#E5BB49', tint: '#F6E7BE', shade: '#8A6410' }
+    };
+    var FIELD = ['#EFEAE1', '#E7E0D2', '#F3EFE8'];
+    var CHURCH = 'M26 96V58L50 40L74 58V96Z M47 40V16h6v24Z M41 22h18v5H41Z';
+    var PERSON = 'M50 22a16 16 0 1 0 0.01 0Z M18 98c0-21 14-32 32-32s32 11 32 32Z';
+    var CH_SUBS = ['Sunday worship', 'Our building', 'Shared meal', 'Youth', 'Prayer', 'Neighbourhood', 'Children', 'Baptism'];
+    var PE_SUBS = ['Portrait', 'Preaching', 'Family', 'At work', 'Serving', 'Teaching', 'Worship', 'Their story'];
+    var N = 12, out = [], n = 0;
+    for (var r = 0; r < N; r++) {
+      for (var c = 0; c < N; c++) {
+        var counts = { lil: 0, nav: 0, gld: 0, fld: 0 };
+        for (var sy = 0; sy < 5; sy++) {
+          for (var sx = 0; sx < 5; sx++) {
+            var p = [-40 + c * 40 + (sx + 0.5) * 8, -40 + r * 40 + (sy + 0.5) * 8];
+            if (hit(p, LIL)) counts.lil++; else if (hit(p, NAV)) counts.nav++; else if (hit(p, GLD)) counts.gld++; else counts.fld++;
+          }
+        }
+        var best = 'fld', bestN = counts.fld - 4;
+        ['lil', 'nav', 'gld'].forEach(function (k) { if (counts[k] > bestN) { best = k; bestN = counts[k]; } });
+        var pal = best === 'fld'
+          ? { color: FIELD[(r * 31 + c * 17) % 3], tint: '#F1ECE3', shade: '#8C8473' }
+          : PAL[best];
+        n++;
+        var church = ((r * 5 + c * 3) % 3) === 0;
+        var labels = church ? CH_SUBS : PE_SUBS;
+        var subs = [], li = 0;
+        for (var i = 0; i < 9; i++) {
+          var isC = i === 4;
+          subs.push({ center: isC, photo: !isC, label: isC ? '' : labels[li++], delay: (60 + i * 35) + 'ms' });
+        }
+        var dist = Math.sqrt(Math.pow(r - 5.5, 2) + Math.pow(c - 5.5, 2));
+        out.push({
+          color: pal.color, tint: pal.tint, shade: pal.shade,
+          glyph: church ? CHURCH : PERSON,
+          kindLabel: church ? 'CONGREGATION' : 'PERSON',
+          name: church ? '[Congregation ' + n + ']' : '[Person ' + n + ']',
+          delay: Math.round(dist * 55) + 'ms',
+          subs: subs
+        });
+      }
+    }
+    this._tiles = out;
+    return out;
+  }
+  renderVals() {
+    return { tiles: this.build() };
+  }
+}
+</script>
+<script src="assets/morphdom-umd.min.js"></script>
+<script src="assets/dc-lite.js"></script>
+</body>
+</html>

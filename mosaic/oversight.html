@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oversight (Marta) · Mosaic demo</title>
+<link rel="icon" type="image/svg+xml" href="assets/mosaic-favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&amp;family=Roboto:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;700&amp;family=Fraunces:opsz,wght@9..144,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F3EE}
+a{color:#213054}a:hover{color:#0F1A33}
+.ov-card{background:#FFFFFF;border-radius:18px;box-shadow:0 1px 2px rgba(33,48,84,.06),0 6px 20px rgba(33,48,84,.06);padding:24px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.ov-h{margin:0;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:22px;color:#213054}
+.ov-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:0;font:600 15px Roboto,'Noto Sans TC',sans-serif;cursor:pointer;white-space:nowrap}
+.ov-chip{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid #213054;font:600 14px Roboto,'Noto Sans TC',sans-serif;cursor:pointer}
+.ov-btn:focus-visible,.ov-chip:focus-visible,.ov-lang:focus-visible{outline:3px solid #E5BB49;outline-offset:2px}
+.ov-lang{appearance:none;-webkit-appearance:none;min-height:44px;padding:0 40px 0 40px;border:1.5px solid #3B4A75;border-radius:999px;background:#2E4374;color:#FFFFFF;font:600 15px Roboto,'Noto Sans TC',sans-serif;cursor:pointer}
+.ov-t{width:100%;border-collapse:separate;border-spacing:0;font-size:15px}
+.ov-t th,.ov-t td{padding:12px 14px;text-align:left;border-bottom:1px solid #EFEBE3;vertical-align:middle}
+.ov-t th{font:700 13px 'Josefin Sans',sans-serif;letter-spacing:.08em;color:#5A6378;background:#F6F3EE;text-transform:uppercase}
+@keyframes ov-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ov-anim{animation:ov-in .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ov-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.ov-bar{transform-origin:left center;animation:ov-grow .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ov-rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.ov-col{transform-origin:bottom center;animation:ov-rise .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ov-toast{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+.ov-toast{animation:ov-toast .3s ease both}
+</style>
+<style>
+.mdb{position:sticky;top:0;z-index:2147483000;display:flex;align-items:center;gap:14px;height:46px;padding:0 16px;
+background:#FFFFFF;border-bottom:1px solid #E2DCD0;box-shadow:0 1px 6px rgba(33,48,84,.06);
+font:500 14px/1 Roboto,system-ui,-apple-system,'Segoe UI',sans-serif;color:#213054;box-sizing:border-box}
+.mdb *{box-sizing:border-box}
+.mdb a{color:#213054;text-decoration:none}
+.mdb-brand{display:flex;align-items:center;gap:8px;font:700 13px 'Josefin Sans',sans-serif;letter-spacing:.18em}
+.mdb-brand img{width:24px;height:24px;display:block}
+.mdb-tag{padding:3px 8px;border-radius:999px;border:1.5px dashed #8C8473;color:#5A5446;font-size:11px;font-weight:700;letter-spacing:.08em}
+.mdb-title{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.mdb-sp{flex:1 1 auto}
+.mdb-menu{position:relative}
+.mdb-menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:8px;background:#F1ECE3;font-weight:700}
+.mdb-menu summary::-webkit-details-marker{display:none}
+.mdb-menu[open] summary{background:#213054;color:#FFFFFF}
+.mdb-panel{position:absolute;right:0;top:40px;width:300px;max-height:75vh;overflow:auto;background:#FFFFFF;border-radius:12px;
+box-shadow:0 18px 40px rgba(15,26,51,.25);padding:10px}
+.mdb-panel p{margin:8px 8px 4px;font:700 11px 'Josefin Sans',sans-serif;letter-spacing:.14em;color:#5A6378}
+.mdb-panel a{display:block;padding:9px 10px;border-radius:8px;font-weight:500}
+.mdb-panel a:hover,.mdb-panel a[aria-current]{background:#F6F3EE}
+.mdb-back{display:flex;align-items:center;height:34px;padding:0 12px;border-radius:8px;font-weight:700;border:1.5px solid #213054}
+.mdb a:focus-visible,.mdb summary:focus-visible{outline:3px solid #E5BB49;outline-offset:2px}
+@media (max-width:640px){.mdb-tag,.mdb-title{display:none}.mdb-back span{display:none}}
+</style>
+</head>
+<body>
+<div class="mdb" role="navigation" aria-label="Demo pages"><a class="mdb-brand" href="index.html"><img src="assets/mosaic-mark-color.svg" alt="">MOSAIC</a><span class="mdb-tag">DEMO · SAMPLE DATA</span><span class="mdb-title">Oversight (Marta)</span><span class="mdb-sp"></span><details class="mdb-menu"><summary>All pages ▾</summary><div class="mdb-panel"><p>PORTALS</p><a href="credentialing.html">Credentialing manager</a><a href="candidate.html">Candidate portal</a><a href="coaching.html">Leadership minister</a><a href="ministry-hub.html">Ministry Hub</a><a href="oversight.html" aria-current="page">Oversight (Marta)</a><p>LEARNING</p><a href="learning.html">Mosaic Institute</a><p>TRUST &amp; SAFETY</p><a href="data-protection.html">How data is protected</a><p>WEBSITE CONCEPTS</p><a href="concept-a.html">Concept A — Gathered</a><a href="concept-b.html">Concept B — Many Voices</a><a href="concept-c.html">Concept C — Pathways</a><a href="living-mosaic.html">Living mosaic</a></div></details><a class="mdb-back" href="index.html">←<span>&nbsp;All demos</span></a></div>
+<div id="dc-root-wrap"><div id="dc-root"></div></div>
+<script type="text/x-dc-template" id="dc-tpl">
+<div lang="{{langCode}}" style="min-height:100vh;background:#F6F3EE;font-family:Roboto,'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;color:#1B2333;font-size:16px;line-height:1.5">
+
+<header style="background:#213054;color:#FFFFFF">
+<div style="max-width:1280px;margin:0 auto;padding:14px 24px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px">
+<div style="display:flex;align-items:center;gap:12px">
+<svg viewBox="0 0 1050 400" height="36" width="95" role="img" aria-label="Mosaic Mennonite Conference" style="display:block"><g><path fill="#B891C2" d="M100 0L100 95L195 95ZM300 0L300 95L205 95ZM0 100L95 100L95 195ZM0 300L95 300L95 205ZM400 100L305 100L305 195ZM400 300L305 300L305 205ZM100 400L100 305L195 305ZM300 400L300 305L205 305Z"/><path fill="#FFFFFF" d="M100 100L195 100L100 195ZM205 100L300 100L300 195ZM100 205L100 300L195 300ZM300 205L300 300L205 300Z"/><path fill="#E5BB49" d="M195 195L195 112L112 195ZM205 195L205 112L288 195ZM195 205L112 205L195 288ZM205 205L288 205L205 288Z"/></g><path fill="#FFFFFF" d="M450.0 241.0V159.0H450.10933324079815L492.24646661147 218.7835600763331L487.2607996946338 217.7339418792843L529.2885998245075 159.0H529.4635347448198V241.0H517.8521762736481V185.39341562619217L518.6175176344108 191.3630990605631L489.33815729532563 232.82215466399668H489.1194908137294L459.29345559547784 191.3630990605631L461.28335007360147 185.8744888258446V241.0Z M581.2569358982795 201.4223495782925Q581.2569358982795 193.177616184408 584.3838683201411 185.85228471334574Q587.5108007420026 178.52695324228347 593.0758653011799 172.8744212229501Q598.6409298603572 167.22188920361674 605.975070566786 164.00748932159914Q613.3092112732148 160.79308943958154 621.6972001362498 160.79308943958154Q630.0195873197706 160.79308943958154 637.360291675913 164.00932322578203Q644.7009960320555 167.22555701198252 650.3381551663088 172.876255127133Q655.9753143005619 178.52695324228347 659.1569133428225 185.85228471334574Q662.338512385083 193.177616184408 662.338512385083 201.43440168841482Q662.338512385083 209.8223905514497 659.1569133428225 217.15653125787853Q655.9753143005619 224.49067196430735 650.3446480618705 230.05573652348465Q644.7139818231792 235.62080108266196 637.3696161114142 238.74773350452347Q630.025250399649 241.874665926385 621.6912224408225 241.874665926385Q613.2915928024817 241.874665926385 605.9662613314194 238.79146506580756Q598.6409298603572 235.7082642052301 593.0758653011799 230.1869312073369Q587.5108007420026 224.66559820944371 584.3838683201411 217.320023506833Q581.2569358982795 209.97444880422228 581.2569358982795 201.4223495782925ZM593.2837658895895 201.46767378948053Q593.2837658895895 207.54397626471896 595.4898561110418 212.82231710607607Q597.6959463324941 218.10065794743318 601.6343530132635 222.1155991980376Q605.5727596940329 226.130540448642 610.7694008935373 228.3827939313548Q615.9660420930417 230.63504741406763 621.9791773970551 230.63504741406763Q627.9422297190788 230.63504741406763 633.0917967325902 228.3827939313548Q638.2413637461017 226.130540448642 642.084257079817 222.11306758571303Q645.9271504135322 218.09559472278406 648.1194164036526 212.8139056199654Q650.311682393773 207.53221651714676 650.311682393773 201.43892351581235Q650.311682393773 195.32057546461385 648.0922297508173 189.98513847167524Q645.8727771078615 184.64970147873663 641.9877225123225 180.61502849515043Q638.1026679167837 176.58035551156422 632.9209881475215 174.30653173173155Q627.7393083782591 172.03270795189889 621.7539925803972 172.03270795189889Q615.6978011996106 172.03270795189889 610.5248043951887 174.32058383221397Q605.3518075907667 176.60845971252905 601.4607069820928 180.6728121569169Q597.5696063734189 184.73716460130478 595.4266861315042 190.07235026343142Q593.2837658895895 195.40753592555808 593.2837658895895 201.46767378948053Z M755.4600347133986 176.8433792221922Q751.3490857740023 174.67856717410803 746.5274924573578 173.12603168470434Q741.7058991407132 171.57349619530066 737.2451150613958 171.57349619530066Q731.10062683435 171.57349619530066 727.4926559135394 174.3505327510104Q723.8846849927287 177.12756930672015 723.8846849927287 181.9382058763102Q723.8846849927287 185.39311199503865 726.2790768935845 187.89683279910474Q728.6734687944404 190.4005536031708 732.511054268726 192.25921435915103Q736.3486397430116 194.11787511513123 740.5688872225028 195.71413349064318Q744.198745611895 197.06986394150476 747.7739373808881 198.85199663403176Q751.3491291498814 200.6341293265588 754.2136548536868 203.24719638418674Q757.0781805574921 205.86026344181465 758.7837765113902 209.74159782773597Q760.4893724652882 213.62293221365732 760.4893724652882 219.28639929210567Q760.4893724652882 225.5402554606529 757.3624400434267 230.67892211575267Q754.2355076215651 235.81758877085244 748.3752355045747 238.84612734861872Q742.5149633875842 241.874665926385 734.2493426226833 241.874665926385Q729.1762993350371 241.874665926385 724.4203033603187 240.74854135382253Q719.6643073856003 239.62241678126009 715.487761104278 237.7090850672929Q711.3112148229555 235.79575335332572 707.9218496575104 233.49972927103767L713.1261830559428 224.33747703458792Q715.7939210715576 226.28361392590003 719.1723164771845 227.93454325939896Q722.5507118828115 229.5854725928979 726.2024317152578 230.59133320313515Q729.8541515477042 231.59719381337243 733.1778629825805 231.59719381337243Q736.7639637851612 231.59719381337243 740.2735365242887 230.36174467518765Q743.7831092634162 229.1262955370029 746.0900250289401 226.43672644144922Q748.3969407944641 223.74715734589554 748.3969407944641 219.33013085338973Q748.3969407944641 215.65658427859248 746.3524274094084 213.09820986689107Q744.3079140243526 210.53983545518966 740.9951419861793 208.68117903679735Q737.682369948006 206.82252261840503 733.8557325455992 205.40119916320523Q730.1384023584629 203.97986703282962 726.2898688122987 202.2305308424717Q722.4413352661343 200.4811946521138 719.1503986454877 197.9774564976961Q715.859462024841 195.4737183432784 713.8586585131299 191.8110417637775Q711.8578550014187 188.1483651842766 711.8578550014187 182.87848215738504Q711.8578550014187 176.4496650429982 714.8645234609551 171.70458677704312Q717.8711919204914 166.95950851108802 723.2285337323632 164.21523375684413Q728.585875544235 161.47095900260024 735.5394887443825 161.23042240277402Q743.5646162853362 161.23042240277402 749.4576849044959 163.17656796926195Q755.3507535236554 165.12271353574988 759.8990267510683 167.89979346733872Z M804.0172049049021 241.0 838.9164308887887 158.40962826025276H839.6161705700373L874.5153965539239 241.0H861.0890785249408L835.7675849728181 176.7122712900981L844.1426344054511 171.15805070068973L815.5410915783298 241.0ZM825.2498625407812 211.26138452843753H853.523275517871L857.4812030310641 221.27644124821816H821.7730082272404Z M923.0944542140089 161.6677553659665H934.7495442464647V241.0H923.0944542140089Z M1050.0 234.9429141692916Q1048.2069539362974 236.2111728224092 1044.7629525135685 237.89491167084097Q1041.3189510908398 239.57865051927274 1036.661335947453 240.7594590625859Q1032.003720804066 241.94026760589904 1026.4276994978343 241.874665926385Q1017.1780969161019 241.74346256735691 1009.7980988246406 238.56186352509633Q1002.4181007331792 235.38026448283574 997.2466375759104 229.86986654405752Q992.0751744186415 224.3594686052793 989.3199776180463 217.2090720545292Q986.5647808174512 210.05867550377909 986.5647808174512 201.94614556648793Q986.5647808174512 193.02454270714998 989.4183757997295 185.50241053513352Q992.2719707820078 177.98027836311707 997.5308970618448 172.44801464369678Q1002.7898233416819 166.9157509242765 1009.9620856730741 163.85442018192902Q1017.1343480044662 160.79308943958154 1025.7060810231799 160.79308943958154Q1033.0095727391274 160.79308943958154 1038.891714974348 162.76109644912358Q1044.7738572095684 164.72910345866563 1048.8847801234372 167.2874995583066L1044.227121604171 178.2428499095137Q1041.0564749713772 176.03432365049707 1036.4098165750447 174.03351580119798Q1031.7631581787125 172.03270795189889 1026.0778209820342 172.03270795189889Q1020.5674620815471 172.03270795189889 1015.5928299883478 174.25216059485467Q1010.6181978951485 176.47161323781046 1006.8243569949107 180.47318989811745Q1003.0305160946727 184.47476655842445 1000.8657300721161 189.79926849224807Q998.7009440495593 195.12377042607173 998.7009440495593 201.33386900780744Q998.7009440495593 207.60957794423302 1000.6579986496348 212.98875083604364Q1002.6150532497103 218.36792372785425 1006.2886301876229 222.31483376776217Q1009.9622071255354 226.2617438076701 1015.1117741390469 228.44839561086886Q1020.2613411525584 230.63504741406763 1026.6682360976604 230.63504741406763Q1032.8127763757611 230.63504741406763 1037.4703698312085 228.75450786468164Q1042.1279632866558 226.87396831529566 1045.0580733196236 224.53423869725097Z"/></svg>
+<span style="width:1px;height:24px;background:#3B4A75"></span>
+<span style="font-weight:600;font-size:16px;color:#D7DCE8">{{t.portal}}</span>
+</div>
+<nav aria-label="Portal" style="display:flex;flex-wrap:wrap;gap:6px;flex:1 1 auto">
+<a href="#" aria-current="page" style="padding:10px 14px;border-radius:8px;background:#2E4374;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:15px">{{t.navOverview}}</a>
+<a href="#" style="padding:10px 14px;border-radius:8px;color:#C9D0E0;text-decoration:none;font-weight:500;font-size:15px">{{t.navPeople}}</a>
+<a href="#" style="padding:10px 14px;border-radius:8px;color:#C9D0E0;text-decoration:none;font-weight:500;font-size:15px">{{t.navSafe}}</a>
+<a href="#" style="padding:10px 14px;border-radius:8px;color:#C9D0E0;text-decoration:none;font-weight:500;font-size:15px">{{t.navReports}}</a>
+</nav>
+<div style="display:flex;align-items:center;gap:12px;margin-left:auto">
+<label style="position:relative;display:flex;align-items:center">
+<span style="position:absolute;left:-9999px">{{t.lang}}</span>
+<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#E5BB49" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute;left:14px;pointer-events:none"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"></path></svg>
+<select class="ov-lang" value="{{langCode}}" onChange="{{setLang}}">
+<sc-for list="{{langs}}" as="o" hint-placeholder-count="6"><option value="{{o.code}}">{{o.name}}</option></sc-for>
+</select>
+<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute;right:14px;pointer-events:none"><path d="M6 9l6 6 6-6"></path></svg>
+</label>
+<span aria-label="Marta Castillo" style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#B891C2;color:#213054;font-weight:700;font-size:14px">MC</span>
+</div>
+</div>
+</header>
+
+<section style="background:#213054;color:#FFFFFF;position:relative;overflow:hidden">
+<svg viewBox="0 0 400 400" aria-hidden="true" style="position:absolute;right:-80px;top:-70px;width:400px;height:400px;opacity:.12">
+<path fill="#B891C2" d="M100 0L100 95L195 95ZM300 0L300 95L205 95ZM0 100L95 100L95 195ZM0 300L95 300L95 205ZM400 100L305 100L305 195ZM400 300L305 300L305 205ZM100 400L100 305L195 305ZM300 400L300 305L205 305Z"></path>
+<path fill="#FFFFFF" d="M100 100L195 100L100 195ZM205 100L300 100L300 195ZM100 205L100 300L195 300ZM300 205L300 300L205 300Z"></path>
+<path fill="#E5BB49" d="M195 195L195 112L112 195ZM205 195L205 112L288 195ZM195 205L112 205L195 288ZM205 205L288 205L205 288Z"></path>
+</svg>
+<div style="position:relative;max-width:1280px;margin:0 auto;padding:36px 24px 92px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px">
+<p style="margin:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+<span style="font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:14px;letter-spacing:.22em;color:#E5BB49">{{t.greet}}</span>
+<span style="padding:3px 10px;border-radius:999px;border:1.5px dashed #8C97B3;color:#D7DCE8;font-size:12px;font-weight:700;letter-spacing:.08em">SAMPLE DATA</span>
+<sc-if value="{{notEnglish}}" hint-placeholder-val="{{false}}"><span style="padding:3px 10px;border-radius:999px;background:#2E4374;color:#D7DCE8;font-size:12px;font-weight:600">{{t.aiNote}}</span></sc-if>
+</p>
+<h1 style="margin:0;font-family:Fraunces,'Noto Sans TC',serif;font-weight:400;font-size:44px;line-height:1.12">{{t.h1}}</h1>
+<p style="margin:0;max-width:720px;font-size:18px;color:#D7DCE8">{{t.lead}}</p>
+</div>
+</section>
+
+<div style="max-width:1280px;margin:-60px auto 0;padding:0 24px 64px;box-sizing:border-box;position:relative;display:flex;flex-direction:column;gap:24px">
+
+<section class="ov-card ov-anim" aria-label="{{t.exH}}">
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline">
+<h2 class="ov-h">{{t.exH}}</h2>
+<span style="font-size:14px;color:#5A6378">{{t.exNote}}</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{exceptions}}" as="x" hint-placeholder-count="6">
+<div style="{{x.rowStyle}}">
+<span style="{{x.dot}}"></span>
+<span style="display:flex;flex-direction:column;gap:2px;flex:1 1 280px;min-width:0"><span style="font-weight:700;font-size:16px;color:#213054">{{x.title}}</span><span style="font-size:14px;color:#4A5266">{{x.who}}</span></span>
+<span style="{{x.pill}}">{{x.tag}}</span>
+<sc-if value="{{x.open}}" hint-placeholder-val="{{true}}"><button type="button" class="ov-btn" onClick="{{x.act}}" style="background:#213054;color:#FFFFFF">{{x.btn}}</button></sc-if>
+<sc-if value="{{x.done}}" hint-placeholder-val="{{false}}"><span style="font-size:14px;font-weight:700;color:#1F4D3B">✓ {{t.handled}}</span></sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section class="ov-card ov-anim" aria-label="{{t.wholeH}}" style="animation-delay:80ms">
+<h2 class="ov-h">{{t.wholeH}}</h2>
+<div role="group" aria-label="{{t.colCountry}}" style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{countryChips}}" as="c" hint-placeholder-count="4"><button type="button" class="ov-chip" aria-pressed="{{c.aria}}" onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button></sc-for>
+</div>
+<div role="group" aria-label="{{t.colStage}}" style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{stageChips}}" as="c" hint-placeholder-count="4"><button type="button" class="ov-chip" aria-pressed="{{c.aria}}" onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button></sc-for>
+</div>
+<div style="overflow-x:auto">
+<table class="ov-t">
+<thead><tr><th scope="col">{{t.colName}}</th><th scope="col">{{t.colCountry}}</th><th scope="col">{{t.colLang}}</th><th scope="col">{{t.colStage}}</th><th scope="col">{{t.colSafe}}</th><th scope="col">{{t.colCoach}}</th></tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="10">
+<tr>
+<td style="font-weight:700;color:#213054">{{r.name}}</td>
+<td>{{r.country}}</td>
+<td>{{r.lang}}</td>
+<td><span style="{{r.stagePill}}">{{r.stage}}</span></td>
+<td><span style="{{r.safePill}}">{{r.safe}}</span></td>
+<td style="{{r.coachStyle}}">{{r.coach}}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<p style="margin:0;font-size:14px;color:#5A6378">{{shownLine}}</p>
+</section>
+
+<section class="ov-card ov-anim" aria-label="{{t.sgH}}" style="animation-delay:140ms">
+<h2 class="ov-h">{{t.sgH}}</h2>
+<p style="margin:0;color:#4A5266;font-size:15px">{{t.sgNote}}</p>
+<div style="padding:16px 18px;border-radius:14px;background:#213054;color:#FFFFFF;display:flex;flex-direction:column;gap:8px">
+<span style="font:700 13px 'Josefin Sans',sans-serif;letter-spacing:.14em;color:#E5BB49">{{t.baseH}}</span>
+<span style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{baseline}}" as="b" hint-placeholder-count="4"><span style="padding:6px 12px;border-radius:999px;background:#2E4374;font-size:14px">✓ {{b.t}}</span></sc-for>
+</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px">
+<sc-for list="{{countryRules}}" as="c" hint-placeholder-count="3">
+<div style="{{c.box}}">
+<span style="display:flex;align-items:center;gap:10px"><span style="{{c.flag}}">{{c.code}}</span><span style="font:700 18px 'Josefin Sans',sans-serif;color:#213054">{{c.name}}</span></span>
+<span style="font-size:14px;color:#5A6378">{{t.lblCheck}}</span>
+<span style="font-weight:600;color:#213054;margin-top:-8px">{{c.check}}</span>
+<span style="font-size:14px;color:#5A6378">{{t.lblTraining}}</span>
+<span style="font-weight:600;color:#213054;margin-top:-8px">{{c.training}}</span>
+<sc-if value="{{c.hasEquiv}}" hint-placeholder-val="{{false}}"><span style="padding:8px 12px;border-radius:10px;background:#E4F1EB;color:#1F4D3B;font-size:14px;font-weight:600">{{c.equiv}}</span></sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section class="ov-card ov-anim" aria-label="{{t.docsH}}" style="animation-delay:200ms">
+<h2 class="ov-h">{{t.docsH}}</h2>
+<p style="margin:0;color:#4A5266;font-size:15px">{{t.docsNote}}</p>
+<div style="display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{docs}}" as="d" hint-placeholder-count="3">
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;border:1.5px solid #ECE6DA">
+<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#7A4E8A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"></path><path d="M14 3v5h5"></path><rect x="9" y="13" width="6" height="5" rx="1"></rect><path d="M10.5 13v-1.5a1.5 1.5 0 0 1 3 0V13"></path></svg>
+<span style="display:flex;flex-direction:column;flex:1 1 260px;min-width:0"><span style="font-weight:700;color:#213054">{{d.name}} · {{d.check}}</span><span style="font-size:14px;color:#5A6378">{{d.detail}}</span></span>
+<span style="{{d.pill}}">{{d.status}}</span>
+<button type="button" class="ov-btn" onClick="{{d.open}}" style="background:#F1ECE3;color:#213054">{{t.btnView}}</button>
+</div>
+</sc-for>
+</div>
+<p style="margin:0;display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:#FBF4DE;color:#3D3420;font-size:15px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8A6410" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:3px"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h.01"></path></svg>{{t.paperNote}}</p>
+</section>
+
+<section class="ov-card ov-anim" aria-label="{{t.anH}}" style="animation-delay:260ms">
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline">
+<h2 class="ov-h">{{t.anH}}</h2>
+<span style="font-size:14px;color:#5A6378">{{t.anNote}}</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px">
+
+<div style="display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:14px;background:#F6F3EE">
+<h3 style="margin:0;font-size:16px;color:#213054">{{t.an1}}</h3>
+<sc-for list="{{safeBars}}" as="b" hint-placeholder-count="3">
+<div style="display:flex;flex-direction:column;gap:4px">
+<span style="display:flex;justify-content:space-between;font-size:14px"><span style="color:#3D4659">{{b.label}}</span><span style="font-weight:700;color:#213054">{{b.value}}</span></span>
+<span style="height:12px;border-radius:999px;background:#E6E1D6;overflow:hidden;display:block"><span class="ov-bar" style="{{b.style}}"></span></span>
+</div>
+</sc-for>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:14px;background:#F6F3EE">
+<h3 style="margin:0;font-size:16px;color:#213054">{{t.an4}}</h3>
+<div style="display:flex;align-items:center;gap:18px">
+<svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="{{coverPct}}">
+<circle cx="60" cy="60" r="48" fill="none" stroke="#E6E1D6" stroke-width="14"></circle>
+<circle cx="60" cy="60" r="48" fill="none" stroke="#68B0AB" stroke-width="14" stroke-linecap="round" stroke-dasharray="{{coverRing}}" transform="rotate(-90 60 60)"></circle>
+<text x="60" y="67" text-anchor="middle" font-family="Josefin Sans, sans-serif" font-size="24" font-weight="700" fill="#213054">{{coverPct}}</text>
+</svg>
+<span style="font-size:15px;color:#3D4659">{{coverLine}}</span>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:14px;background:#F6F3EE">
+<h3 style="margin:0;font-size:16px;color:#213054">{{t.an2}}</h3>
+<sc-for list="{{credBars}}" as="b" hint-placeholder-count="4">
+<div style="display:flex;flex-direction:column;gap:4px">
+<span style="display:flex;justify-content:space-between;font-size:14px"><span style="color:#3D4659">{{b.label}}</span><span style="font-weight:700;color:#213054">{{b.value}}</span></span>
+<span style="height:12px;border-radius:999px;background:#E6E1D6;overflow:hidden;display:block"><span class="ov-bar" style="{{b.style}}"></span></span>
+</div>
+</sc-for>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:14px;background:#F6F3EE">
+<h3 style="margin:0;font-size:16px;color:#213054">{{t.an3}}</h3>
+<sc-for list="{{langBars}}" as="b" hint-placeholder-count="6">
+<div style="display:flex;flex-direction:column;gap:4px">
+<span style="display:flex;justify-content:space-between;font-size:14px"><span style="color:#3D4659">{{b.label}}</span><span style="font-weight:700;color:#213054">{{b.value}}</span></span>
+<span style="height:12px;border-radius:999px;background:#E6E1D6;overflow:hidden;display:block"><span class="ov-bar" style="{{b.style}}"></span></span>
+</div>
+</sc-for>
+</div>
+
+<div style="grid-column:1/-1;display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:14px;background:#F6F3EE">
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+<h3 style="margin:0;font-size:16px;color:#213054">{{t.an5}}</h3>
+<span style="display:flex;gap:16px;font-size:14px;color:#3D4659"><span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:3px;background:#213054"></span>{{t.legLic}}</span><span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:3px;background:#E5BB49"></span>{{t.legOrd}}</span></span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:end;height:180px;padding-top:8px;border-bottom:1.5px solid #D5CFC3">
+<sc-for list="{{years}}" as="y" hint-placeholder-count="5">
+<div style="display:flex;justify-content:center;align-items:flex-end;gap:6px;height:100%">
+<span style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px"><span style="font-size:13px;font-weight:700;color:#213054">{{y.lic}}</span><span class="ov-col" style="{{y.licStyle}}"></span></span>
+<span style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px"><span style="font-size:13px;font-weight:700;color:#6E4F0B">{{y.ord}}</span><span class="ov-col" style="{{y.ordStyle}}"></span></span>
+</div>
+</sc-for>
+</div>
+<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;text-align:center;font-size:14px;color:#5A6378">
+<sc-for list="{{years}}" as="y" hint-placeholder-count="5"><span>{{y.year}}</span></sc-for>
+</div>
+</div>
+</div>
+<p style="margin:0;display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:12px;background:#F1E8F4;color:#3D2A46;font-size:15px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#7A4E8A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><path d="M3 3l18 18"></path></svg>{{t.notesNote}}</p>
+</section>
+</div>
+
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{false}}">
+<div class="ov-toast" role="status" style="position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:12px;max-width:min(620px,calc(100% - 32px));padding:14px 20px;border-radius:14px;background:#213054;color:#FFFFFF;font-size:15px;box-shadow:0 16px 40px rgba(15,26,51,.35)">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#E5BB49" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+<span>{{toast}}</span>
+</div>
+</sc-if>
+
+</div>
+</script>
+<script type="text/x-dc" id="dc-logic" data-props='{"$preview":{"width":1440,"height":1700}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { lang: this.initialLang(), country: 'all', group: 'all', handled: [], toast: '' };
+  }
+  initialLang() {
+    let saved = null;
+    try { saved = window.localStorage.getItem('mosaic-portal-lang'); } catch (e) {}
+    return saved || 'es';
+  }
+  langs() {
+    return [
+      { code: 'en', name: 'English' }, { code: 'es', name: 'Español' }, { code: 'vi', name: 'Tiếng Việt' },
+      { code: 'id', name: 'Bahasa Indonesia' }, { code: 'ht', name: 'Kreyòl ayisyen' }, { code: 'zh-Hant', name: '繁體中文' }
+    ];
+  }
+  people() {
+    // stage keys: 0 enquiry,1 application,2 institute,3 inperson,4 assessment,5 credcomm,6 mincomm,7 licensed,8 specific,9 ordained
+    return [
+      { name: 'María Gómez', c: 'US', lang: 'es', stage: 7, safe: 'due', coach: true },
+      { name: 'Thanh Nguyen', c: 'US', lang: 'vi', stage: 9, safe: 'ok', coach: true },
+      { name: 'Ruth Hershberger', c: 'US', lang: 'en', stage: 9, safe: 'due', coach: true },
+      { name: 'Budi Santoso', c: 'US', lang: 'id', stage: 7, safe: 'due', coach: true },
+      { name: 'Jean-Baptiste Louis', c: 'US', lang: 'ht', stage: 8, safe: 'ok', coach: true },
+      { name: 'David Lin', c: 'US', lang: 'zh-Hant', stage: 9, safe: 'lapsed', coach: true },
+      { name: 'Kevin Brubaker', c: 'US', lang: 'en', stage: 7, safe: 'ok', coach: true },
+      { name: 'Ana Torres', c: 'US', lang: 'es', stage: 9, safe: 'ok', coach: true },
+      { name: 'Grace Kim', c: 'US', lang: 'en', stage: 9, safe: 'due', coach: true },
+      { name: 'Samuel Mast', c: 'US', lang: 'en', stage: 7, safe: 'ok', coach: false },
+      { name: 'Steve Jones', c: 'UK', lang: 'en', stage: 6, safe: 'ok', coach: true },
+      { name: 'Joy Nyambura', c: 'KE', lang: 'en', stage: 5, safe: 'due', coach: false },
+      { name: 'Rachel Moyer', c: 'US', lang: 'en', stage: 4, safe: 'ok', coach: false },
+      { name: 'Wei Chen', c: 'US', lang: 'zh-Hant', stage: 3, safe: 'ok', coach: false },
+      { name: 'Minh Tran', c: 'US', lang: 'vi', stage: 1, safe: 'ok', coach: false },
+      { name: 'Ana Lucía Rivera', c: 'US', lang: 'es', stage: 0, safe: 'na', coach: false }
+    ];
+  }
+  dict() {
+    const en = {
+      portal: 'Oversight', navOverview: 'Overview', navPeople: 'People', navSafe: 'Safeguarding', navReports: 'Reports', lang: 'Language',
+      greet: 'GOOD EVENING, MARTA', h1: 'The whole conference, held with care.',
+      lead: 'Credentialing, safeguarding and coaching coverage in one place. Exceptions first, nothing ranked, every document view logged.',
+      aiNote: 'AI draft translation · review pending', langNote: 'Emails and reminders from this portal will also use this language.',
+      exH: 'Needs attention', exNote: 'Most urgent first.',
+      exLapsed: 'Child protection training lapsed {n} days ago', exDue: 'Child protection training renews in {n} days', exRef: 'Third reference overdue',
+      exQ: 'Assessment questionnaires overdue', exNoCoach: 'Licensed, but no leadership minister matched yet', exConcern: 'Concern raised by [Leadership minister] · confidential · open',
+      tagLapsed: 'Lapsed', tagSoon: 'Due soon', tagOverdue: 'Overdue', tagCoach: 'Coaching', tagConcern: 'Confidential',
+      btnRemind: 'Send reminder', btnOpen: 'Open', btnMatch: 'Match a coach', handled: 'Done',
+      toastRemind: 'Reminder sent to {name} by their preferred channel, in their language.', toastOpen: 'Opened — this view is logged.', toastMatch: 'Matching request sent to the leadership ministers for {name}.',
+      wholeH: 'Whole picture', all: 'All', gProc: 'In process', gLic: 'Licensed', gOrd: 'Ordained',
+      US: 'United States', UK: 'United Kingdom', KE: 'Kenya',
+      colName: 'Name', colCountry: 'Country', colLang: 'Language', colStage: 'Stage', colSafe: 'Safeguarding', colCoach: 'Coach',
+      sOk: 'Up to date', sDue: 'Due soon', sLapsed: 'Lapsed', sNa: 'Not yet required', yes: 'Yes', no: 'Not yet', notNeeded: '—',
+      shown: 'Showing {a} of {b} people.',
+      stages: ['Enquiry', 'Application', 'Mosaic Institute', 'In person', 'Assessment', 'Credentials Committee', 'Ministerial Committee', 'Licensed', 'Licensed (specific ministry)', 'Ordained'],
+      sgH: 'Safeguarding by country', sgNote: "Each country's own check and training, with Mosaic's baseline on top. Sample rules, to be confirmed with Mosaic's safeguarding lead and legal advice.",
+      baseH: 'MOSAIC BASELINE · EVERYONE', base: ['Child protection training', 'Code of conduct signed', 'Abuse & misconduct policy signed', 'Knows how to report a concern'],
+      lblCheck: 'Check', lblTraining: 'Training',
+      usCheck: 'Background check (rules vary by state)', usTrain: 'Child protection training, every 2 years',
+      ukCheck: 'Enhanced DBS check', ukTrain: 'UK safeguarding training, every 3 years', ukEquiv: 'Recognised as meeting the background-check requirement',
+      keCheck: 'Certificate of Good Conduct (police clearance)', keTrain: 'Child protection training, every 2 years', keEquiv: 'Recognised as meeting the background-check requirement',
+      docsH: 'Documents on demand',
+      docsNote: 'We record the check, not the certificate: date, reference, who saw it and the decision. A copy is kept only when needed, in private encrypted storage, and deleted automatically after the retention period.',
+      paperNote: 'Keeping paper copies in a locked cabinet instead will be raised with Mosaic in the follow-up email.',
+      dCleared: 'Cleared', dAwaiting: 'Awaiting', dNoCopy: 'Seen {d} · no copy kept', dCopy: 'Seen {d} · copy deletes {x}', dWait: 'Requested {d}', btnView: 'Open record',
+      chkUS: 'US background check', chkUK: 'UK DBS check', chkKE: 'Certificate of Good Conduct',
+      anH: 'Care at a glance', anNote: 'Sample figures. For seeing where support is needed, never for ranking pastors. No wellbeing scores.',
+      an1: 'Safeguarding up to date, by country', an2: 'People by credential', an3: 'People by language', an4: 'Coaching coverage',
+      cover: '{a} of {b} licensed and ordained pastors have a leadership minister.', an5: 'New licences and ordinations per year (sample)', legLic: 'Licences', legOrd: 'Ordinations',
+      ctProc: 'In process', ctLto: 'License Toward Ordination', ctSpec: 'Licensed for specific ministry', ctOrd: 'Ordained',
+      notesNote: 'Coaching notes stay with each coach and never appear in this portal.'
+    };
+    const es = {
+      portal: 'Supervisión', navOverview: 'Resumen', navPeople: 'Personas', navSafe: 'Protección', navReports: 'Informes', lang: 'Idioma',
+      greet: 'BUENAS NOCHES, MARTA', h1: 'Toda la conferencia, cuidada con esmero.',
+      lead: 'Acreditación, protección y cobertura de acompañamiento en un solo lugar. Primero las excepciones, sin clasificaciones y con registro de cada documento consultado.',
+      aiNote: 'Traducción preliminar con IA · pendiente de revisión', langNote: 'Los correos y recordatorios de este portal también usarán este idioma.',
+      exH: 'Requiere atención', exNote: 'Lo más urgente primero.',
+      exLapsed: 'La capacitación en protección infantil venció hace {n} días', exDue: 'La capacitación en protección infantil vence en {n} días', exRef: 'Tercera referencia atrasada',
+      exQ: 'Cuestionarios de evaluación atrasados', exNoCoach: 'Con licencia, pero aún sin ministro de liderazgo asignado', exConcern: 'Inquietud planteada por [Leadership minister] · confidencial · abierta',
+      tagLapsed: 'Vencido', tagSoon: 'Vence pronto', tagOverdue: 'Atrasado', tagCoach: 'Acompañamiento', tagConcern: 'Confidencial',
+      btnRemind: 'Enviar recordatorio', btnOpen: 'Abrir', btnMatch: 'Asignar acompañante', handled: 'Hecho',
+      toastRemind: 'Recordatorio enviado a {name} por su canal preferido y en su idioma.', toastOpen: 'Abierto: esta consulta queda registrada.', toastMatch: 'Solicitud de asignación enviada a los ministros de liderazgo para {name}.',
+      wholeH: 'Panorama completo', all: 'Todos', gProc: 'En proceso', gLic: 'Con licencia', gOrd: 'Ordenados',
+      US: 'Estados Unidos', UK: 'Reino Unido', KE: 'Kenia',
+      colName: 'Nombre', colCountry: 'País', colLang: 'Idioma', colStage: 'Etapa', colSafe: 'Protección', colCoach: 'Acompañante',
+      sOk: 'Al día', sDue: 'Vence pronto', sLapsed: 'Vencido', sNa: 'Aún no requerido', yes: 'Sí', no: 'Aún no', notNeeded: '—',
+      shown: 'Mostrando {a} de {b} personas.',
+      stages: ['Consulta', 'Solicitud', 'Instituto Mosaic', 'Presencial', 'Evaluación', 'Comité de Credenciales', 'Comité Ministerial', 'Con licencia', 'Licencia para ministerio específico', 'Ordenado/a'],
+      sgH: 'Protección por país', sgNote: 'La verificación y la capacitación propias de cada país, con el estándar mínimo de Mosaic encima. Reglas de ejemplo, a confirmar con la responsable de protección de Mosaic y asesoría legal.',
+      baseH: 'ESTÁNDAR MOSAIC · PARA TODOS', base: ['Capacitación en protección infantil', 'Código de conducta firmado', 'Política sobre abuso y conducta indebida firmada', 'Sabe cómo reportar una inquietud'],
+      lblCheck: 'Verificación', lblTraining: 'Capacitación',
+      usCheck: 'Verificación de antecedentes (varía según el estado)', usTrain: 'Capacitación en protección infantil, cada 2 años',
+      ukCheck: 'Verificación DBS ampliada', ukTrain: 'Capacitación de protección del Reino Unido, cada 3 años', ukEquiv: 'Reconocida como equivalente a la verificación de antecedentes',
+      keCheck: 'Certificado de Buena Conducta (antecedentes policiales)', keTrain: 'Capacitación en protección infantil, cada 2 años', keEquiv: 'Reconocido como equivalente a la verificación de antecedentes',
+      docsH: 'Documentos a demanda',
+      docsNote: 'Registramos la verificación, no el certificado: fecha, referencia, quién lo vio y la decisión. Solo se guarda una copia si es necesario, en almacenamiento privado y cifrado, y se borra automáticamente al terminar el plazo de conservación.',
+      paperNote: 'En el correo de seguimiento se planteará a Mosaic la opción de guardar copias en papel bajo llave.',
+      dCleared: 'Aprobado', dAwaiting: 'Pendiente', dNoCopy: 'Visto {d} · sin copia guardada', dCopy: 'Visto {d} · la copia se borra {x}', dWait: 'Solicitado {d}', btnView: 'Abrir registro',
+      chkUS: 'Verificación de antecedentes (EE. UU.)', chkUK: 'Verificación DBS (Reino Unido)', chkKE: 'Certificado de Buena Conducta',
+      anH: 'El cuidado de un vistazo', anNote: 'Cifras de ejemplo. Para ver dónde hace falta apoyo, nunca para clasificar a pastores. Sin puntuaciones de bienestar.',
+      an1: 'Protección al día, por país', an2: 'Personas por credencial', an3: 'Personas por idioma', an4: 'Cobertura de acompañamiento',
+      cover: '{a} de {b} pastores con licencia u ordenados tienen ministro de liderazgo.', an5: 'Nuevas licencias y ordenaciones por año (ejemplo)', legLic: 'Licencias', legOrd: 'Ordenaciones',
+      ctProc: 'En proceso', ctLto: 'Licencia hacia la Ordenación', ctSpec: 'Licencia para ministerio específico', ctOrd: 'Ordenados',
+      notesNote: 'Las notas de acompañamiento quedan con cada acompañante y nunca aparecen en este portal.'
+    };
+    const vi = {
+      portal: 'Giám sát', navOverview: 'Tổng quan', navPeople: 'Con người', navSafe: 'Bảo vệ', navReports: 'Báo cáo', lang: 'Ngôn ngữ',
+      greet: 'CHÀO BUỔI TỐI, MARTA', h1: 'Toàn thể hội nghị, được chăm sóc chu đáo.',
+      lead: 'Chứng nhận, bảo vệ và mức độ đồng hành ở một nơi. Ưu tiên các trường hợp ngoại lệ, không xếp hạng, mọi lần xem tài liệu đều được ghi lại.',
+      aiNote: 'Bản dịch nháp bằng AI · đang chờ kiểm duyệt', langNote: 'Email và lời nhắc từ cổng thông tin này cũng sẽ dùng ngôn ngữ này.',
+      exH: 'Cần chú ý', exNote: 'Khẩn cấp nhất trước.',
+      exLapsed: 'Khóa đào tạo bảo vệ trẻ em đã hết hạn {n} ngày trước', exDue: 'Khóa đào tạo bảo vệ trẻ em cần gia hạn trong {n} ngày', exRef: 'Thư giới thiệu thứ ba bị trễ',
+      exQ: 'Bảng câu hỏi đánh giá bị trễ', exNoCoach: 'Đã được cấp phép nhưng chưa có mục sư lãnh đạo đồng hành', exConcern: 'Mối quan ngại do [Leadership minister] nêu · bảo mật · đang mở',
+      tagLapsed: 'Hết hạn', tagSoon: 'Sắp đến hạn', tagOverdue: 'Bị trễ', tagCoach: 'Đồng hành', tagConcern: 'Bảo mật',
+      btnRemind: 'Gửi lời nhắc', btnOpen: 'Mở', btnMatch: 'Ghép người đồng hành', handled: 'Xong',
+      toastRemind: 'Đã gửi lời nhắc đến {name} qua kênh họ chọn, bằng ngôn ngữ của họ.', toastOpen: 'Đã mở — lần xem này được ghi lại.', toastMatch: 'Đã gửi yêu cầu ghép người đồng hành cho {name} đến các mục sư lãnh đạo.',
+      wholeH: 'Toàn cảnh', all: 'Tất cả', gProc: 'Đang tiến hành', gLic: 'Được cấp phép', gOrd: 'Đã phong chức',
+      US: 'Hoa Kỳ', UK: 'Vương quốc Anh', KE: 'Kenya',
+      colName: 'Tên', colCountry: 'Quốc gia', colLang: 'Ngôn ngữ', colStage: 'Giai đoạn', colSafe: 'Bảo vệ', colCoach: 'Người đồng hành',
+      sOk: 'Đã cập nhật', sDue: 'Sắp đến hạn', sLapsed: 'Hết hạn', sNa: 'Chưa yêu cầu', yes: 'Có', no: 'Chưa', notNeeded: '—',
+      shown: 'Đang hiển thị {a} trên {b} người.',
+      stages: ['Tìm hiểu', 'Đơn đăng ký', 'Học viện Mosaic', 'Học trực tiếp', 'Đánh giá', 'Ủy ban Chứng nhận', 'Ủy ban Mục vụ', 'Được cấp phép', 'Giấy phép mục vụ chuyên biệt', 'Đã phong chức'],
+      sgH: 'Bảo vệ theo quốc gia', sgNote: 'Mỗi quốc gia có thủ tục kiểm tra và đào tạo riêng, cộng thêm chuẩn tối thiểu của Mosaic. Quy định mẫu, cần xác nhận với người phụ trách bảo vệ của Mosaic và tư vấn pháp lý.',
+      baseH: 'CHUẨN MOSAIC · CHO MỌI NGƯỜI', base: ['Đào tạo bảo vệ trẻ em', 'Đã ký quy tắc ứng xử', 'Đã ký chính sách về lạm dụng và hành vi sai trái', 'Biết cách báo cáo mối quan ngại'],
+      lblCheck: 'Kiểm tra', lblTraining: 'Đào tạo',
+      usCheck: 'Kiểm tra lý lịch (khác nhau theo bang)', usTrain: 'Đào tạo bảo vệ trẻ em, mỗi 2 năm',
+      ukCheck: 'Kiểm tra DBS nâng cao', ukTrain: 'Đào tạo bảo vệ của Anh, mỗi 3 năm', ukEquiv: 'Được công nhận tương đương kiểm tra lý lịch',
+      keCheck: 'Giấy chứng nhận Hạnh kiểm Tốt (lý lịch tư pháp)', keTrain: 'Đào tạo bảo vệ trẻ em, mỗi 2 năm', keEquiv: 'Được công nhận tương đương kiểm tra lý lịch',
+      docsH: 'Tài liệu khi cần',
+      docsNote: 'Chúng tôi ghi lại việc kiểm tra, không lưu giấy chứng nhận: ngày, số tham chiếu, người đã xem và quyết định. Chỉ lưu bản sao khi cần, trong kho lưu trữ riêng tư được mã hóa, và tự động xóa sau thời hạn lưu giữ.',
+      paperNote: 'Phương án lưu bản giấy trong tủ có khóa sẽ được nêu với Mosaic trong email tiếp theo.',
+      dCleared: 'Đạt', dAwaiting: 'Đang chờ', dNoCopy: 'Đã xem {d} · không lưu bản sao', dCopy: 'Đã xem {d} · bản sao xóa {x}', dWait: 'Đã yêu cầu {d}', btnView: 'Mở hồ sơ',
+      chkUS: 'Kiểm tra lý lịch (Hoa Kỳ)', chkUK: 'Kiểm tra DBS (Anh)', chkKE: 'Giấy chứng nhận Hạnh kiểm Tốt',
+      anH: 'Chăm sóc trong nháy mắt', anNote: 'Số liệu mẫu. Để thấy nơi cần hỗ trợ, không bao giờ để xếp hạng mục sư. Không có điểm sức khỏe tinh thần.',
+      an1: 'Bảo vệ đã cập nhật, theo quốc gia', an2: 'Số người theo chứng nhận', an3: 'Số người theo ngôn ngữ', an4: 'Mức độ đồng hành',
+      cover: '{a} trên {b} mục sư được cấp phép và phong chức có mục sư lãnh đạo đồng hành.', an5: 'Giấy phép và lễ phong chức mới mỗi năm (mẫu)', legLic: 'Giấy phép', legOrd: 'Phong chức',
+      ctProc: 'Đang tiến hành', ctLto: 'Giấy phép Hướng đến Phong chức', ctSpec: 'Giấy phép mục vụ chuyên biệt', ctOrd: 'Đã phong chức',
+      notesNote: 'Ghi chú đồng hành thuộc về từng người đồng hành và không bao giờ xuất hiện trong cổng thông tin này.'
+    };
+    const id = {
+      portal: 'Pengawasan', navOverview: 'Ringkasan', navPeople: 'Orang', navSafe: 'Perlindungan', navReports: 'Laporan', lang: 'Bahasa',
+      greet: 'SELAMAT MALAM, MARTA', h1: 'Seluruh konferensi, dijaga dengan penuh kepedulian.',
+      lead: 'Kredensial, perlindungan, dan cakupan pendampingan di satu tempat. Pengecualian lebih dulu, tanpa peringkat, setiap dokumen yang dibuka tercatat.',
+      aiNote: 'Terjemahan awal oleh AI · menunggu peninjauan', langNote: 'Email dan pengingat dari portal ini juga akan memakai bahasa ini.',
+      exH: 'Perlu perhatian', exNote: 'Yang paling mendesak lebih dulu.',
+      exLapsed: 'Pelatihan perlindungan anak kedaluwarsa {n} hari lalu', exDue: 'Pelatihan perlindungan anak perlu diperbarui dalam {n} hari', exRef: 'Referensi ketiga terlambat',
+      exQ: 'Kuesioner asesmen terlambat', exNoCoach: 'Berlisensi, tetapi belum dipasangkan dengan pendeta pemimpin', exConcern: 'Kekhawatiran diajukan oleh [Leadership minister] · rahasia · terbuka',
+      tagLapsed: 'Kedaluwarsa', tagSoon: 'Segera jatuh tempo', tagOverdue: 'Terlambat', tagCoach: 'Pendampingan', tagConcern: 'Rahasia',
+      btnRemind: 'Kirim pengingat', btnOpen: 'Buka', btnMatch: 'Pasangkan pendamping', handled: 'Selesai',
+      toastRemind: 'Pengingat dikirim ke {name} lewat saluran pilihannya, dalam bahasanya.', toastOpen: 'Dibuka — tampilan ini tercatat.', toastMatch: 'Permintaan pendampingan untuk {name} dikirim ke para pendeta pemimpin.',
+      wholeH: 'Gambaran lengkap', all: 'Semua', gProc: 'Dalam proses', gLic: 'Berlisensi', gOrd: 'Ditahbiskan',
+      US: 'Amerika Serikat', UK: 'Inggris', KE: 'Kenya',
+      colName: 'Nama', colCountry: 'Negara', colLang: 'Bahasa', colStage: 'Tahap', colSafe: 'Perlindungan', colCoach: 'Pendamping',
+      sOk: 'Terbaru', sDue: 'Segera jatuh tempo', sLapsed: 'Kedaluwarsa', sNa: 'Belum diperlukan', yes: 'Ya', no: 'Belum', notNeeded: '—',
+      shown: 'Menampilkan {a} dari {b} orang.',
+      stages: ['Pertanyaan awal', 'Pendaftaran', 'Institut Mosaic', 'Tatap muka', 'Asesmen', 'Komite Kredensial', 'Komite Pelayanan', 'Berlisensi', 'Lisensi pelayanan khusus', 'Ditahbiskan'],
+      sgH: 'Perlindungan per negara', sgNote: 'Pemeriksaan dan pelatihan khas tiap negara, ditambah standar dasar Mosaic. Aturan contoh, perlu dikonfirmasi dengan penanggung jawab perlindungan Mosaic dan nasihat hukum.',
+      baseH: 'STANDAR MOSAIC · UNTUK SEMUA', base: ['Pelatihan perlindungan anak', 'Kode etik ditandatangani', 'Kebijakan pelecehan & pelanggaran ditandatangani', 'Tahu cara melaporkan kekhawatiran'],
+      lblCheck: 'Pemeriksaan', lblTraining: 'Pelatihan',
+      usCheck: 'Pemeriksaan latar belakang (berbeda tiap negara bagian)', usTrain: 'Pelatihan perlindungan anak, setiap 2 tahun',
+      ukCheck: 'Pemeriksaan DBS lengkap', ukTrain: 'Pelatihan perlindungan Inggris, setiap 3 tahun', ukEquiv: 'Diakui setara dengan pemeriksaan latar belakang',
+      keCheck: 'Surat Keterangan Berkelakuan Baik (catatan kepolisian)', keTrain: 'Pelatihan perlindungan anak, setiap 2 tahun', keEquiv: 'Diakui setara dengan pemeriksaan latar belakang',
+      docsH: 'Dokumen sesuai kebutuhan',
+      docsNote: 'Kami mencatat pemeriksaannya, bukan sertifikatnya: tanggal, nomor referensi, siapa yang melihat, dan keputusannya. Salinan hanya disimpan bila perlu, di penyimpanan pribadi terenkripsi, dan dihapus otomatis setelah masa penyimpanan berakhir.',
+      paperNote: 'Pilihan menyimpan salinan kertas di lemari terkunci akan diangkat kepada Mosaic dalam email lanjutan.',
+      dCleared: 'Lolos', dAwaiting: 'Menunggu', dNoCopy: 'Dilihat {d} · tanpa salinan', dCopy: 'Dilihat {d} · salinan dihapus {x}', dWait: 'Diminta {d}', btnView: 'Buka catatan',
+      chkUS: 'Pemeriksaan latar belakang AS', chkUK: 'Pemeriksaan DBS Inggris', chkKE: 'Surat Keterangan Berkelakuan Baik',
+      anH: 'Kepedulian sekilas', anNote: 'Angka contoh. Untuk melihat di mana dukungan dibutuhkan, bukan untuk memeringkat pendeta. Tanpa skor kesejahteraan.',
+      an1: 'Perlindungan terbaru, per negara', an2: 'Orang menurut kredensial', an3: 'Orang menurut bahasa', an4: 'Cakupan pendampingan',
+      cover: '{a} dari {b} pendeta berlisensi dan tertahbis memiliki pendeta pemimpin.', an5: 'Lisensi dan penahbisan baru per tahun (contoh)', legLic: 'Lisensi', legOrd: 'Penahbisan',
+      ctProc: 'Dalam proses', ctLto: 'Lisensi Menuju Penahbisan', ctSpec: 'Lisensi pelayanan khusus', ctOrd: 'Ditahbiskan',
+      notesNote: 'Catatan pendampingan tetap pada masing-masing pendamping dan tidak pernah muncul di portal ini.'
+    };
+    const ht = {
+      portal: 'Sipèvizyon', navOverview: 'Apèsi', navPeople: 'Moun', navSafe: 'Pwoteksyon', navReports: 'Rapò', lang: 'Lang',
+      greet: 'BONSWA, MARTA', h1: 'Tout konferans lan, ak anpil swen.',
+      lead: 'Kalifikasyon, pwoteksyon ak akonpayman nan yon sèl kote. Eksepsyon yo an premye, pa gen klasman, chak dokiman yo louvri anrejistre.',
+      aiNote: 'Premye tradiksyon pa AI · ap tann revizyon', langNote: 'Imèl ak rapèl ki soti nan pòtay sa a ap itilize lang sa a tou.',
+      exH: 'Bezwen atansyon', exNote: 'Sa ki pi ijan an premye.',
+      exLapsed: 'Fòmasyon pwoteksyon timoun ekspire depi {n} jou', exDue: 'Fòmasyon pwoteksyon timoun dwe renouvle nan {n} jou', exRef: 'Twazyèm referans an reta',
+      exQ: 'Kesyonè evalyasyon an reta', exNoCoach: 'Gen lisans, men pa gen minis lidèchip ki asiyen ankò', exConcern: 'Enkyetid [Leadership minister] leve · konfidansyèl · louvri',
+      tagLapsed: 'Ekspire', tagSoon: 'Prèske rive', tagOverdue: 'An reta', tagCoach: 'Akonpayman', tagConcern: 'Konfidansyèl',
+      btnRemind: 'Voye rapèl', btnOpen: 'Louvri', btnMatch: 'Asiyen yon akonpayatè', handled: 'Fini',
+      toastRemind: 'Rapèl voye bay {name} pa chanèl li prefere, nan lang li.', toastOpen: 'Louvri — konsiltasyon sa a anrejistre.', toastMatch: 'Demann asiyasyon pou {name} voye bay minis lidèchip yo.',
+      wholeH: 'Tout tablo a', all: 'Tout', gProc: 'Ap pwogrese', gLic: 'Gen lisans', gOrd: 'Òdone',
+      US: 'Etazini', UK: 'Wayòm Ini', KE: 'Kenya',
+      colName: 'Non', colCountry: 'Peyi', colLang: 'Lang', colStage: 'Etap', colSafe: 'Pwoteksyon', colCoach: 'Akonpayatè',
+      sOk: 'Ajou', sDue: 'Prèske rive', sLapsed: 'Ekspire', sNa: 'Pa obligatwa ankò', yes: 'Wi', no: 'Poko', notNeeded: '—',
+      shown: 'N ap montre {a} sou {b} moun.',
+      stages: ['Demann', 'Aplikasyon', 'Enstiti Mosaic', 'An pèsòn', 'Evalyasyon', 'Komite Kalifikasyon', 'Komite Ministè', 'Gen lisans', 'Lisans pou yon ministè espesifik', 'Òdone'],
+      sgH: 'Pwoteksyon pa peyi', sgNote: 'Chak peyi gen pwòp verifikasyon ak fòmasyon li, plis estanda minimòm Mosaic. Règ egzanp, pou konfime ak responsab pwoteksyon Mosaic ak yon konsèy legal.',
+      baseH: 'ESTANDA MOSAIC · POU TOUT MOUN', base: ['Fòmasyon pwoteksyon timoun', 'Kòd konduit siyen', 'Politik sou abi ak move konduit siyen', 'Konnen kijan pou rapòte yon enkyetid'],
+      lblCheck: 'Verifikasyon', lblTraining: 'Fòmasyon',
+      usCheck: 'Verifikasyon dosye (règ yo chanje selon eta a)', usTrain: 'Fòmasyon pwoteksyon timoun, chak 2 an',
+      ukCheck: 'Verifikasyon DBS avanse', ukTrain: 'Fòmasyon pwoteksyon Wayòm Ini, chak 3 an', ukEquiv: 'Rekonèt kòm ekivalan verifikasyon dosye',
+      keCheck: 'Sètifika Bon Konduit (dosye polis)', keTrain: 'Fòmasyon pwoteksyon timoun, chak 2 an', keEquiv: 'Rekonèt kòm ekivalan verifikasyon dosye',
+      docsH: 'Dokiman sou demann',
+      docsNote: 'Nou anrejistre verifikasyon an, pa sètifika a: dat, referans, ki moun ki wè l ak desizyon an. Nou kenbe yon kopi sèlman si sa nesesè, nan yon depo prive ki chifre, epi li efase otomatikman lè delè konsèvasyon an fini.',
+      paperNote: 'Opsyon pou kenbe kopi papye nan yon kabinè fèmen ak kle pral leve ak Mosaic nan imèl swivi a.',
+      dCleared: 'Pase', dAwaiting: 'Ap tann', dNoCopy: 'Wè {d} · pa gen kopi', dCopy: 'Wè {d} · kopi efase {x}', dWait: 'Mande {d}', btnView: 'Louvri dosye',
+      chkUS: 'Verifikasyon dosye Etazini', chkUK: 'Verifikasyon DBS Wayòm Ini', chkKE: 'Sètifika Bon Konduit',
+      anH: 'Swen an yon kout je', anNote: 'Chif egzanp. Pou wè kote sipò bezwen, janm pou klase pastè. Pa gen nòt sou byennèt.',
+      an1: 'Pwoteksyon ajou, pa peyi', an2: 'Moun pa kalifikasyon', an3: 'Moun pa lang', an4: 'Akonpayman',
+      cover: '{a} sou {b} pastè ki gen lisans oswa ki òdone gen yon minis lidèchip.', an5: 'Nouvo lisans ak òdinasyon chak ane (egzanp)', legLic: 'Lisans', legOrd: 'Òdinasyon',
+      ctProc: 'Ap pwogrese', ctLto: 'Lisans pou Òdinasyon', ctSpec: 'Lisans pou yon ministè espesifik', ctOrd: 'Òdone',
+      notesNote: 'Nòt akonpayman yo rete ak chak akonpayatè epi yo pa janm parèt nan pòtay sa a.'
+    };
+    const zh = {
+      portal: '監督', navOverview: '總覽', navPeople: '人員', navSafe: '保護', navReports: '報告', lang: '語言',
+      greet: '晚安，MARTA', h1: '以關懷守護整個聯會。',
+      lead: '資格認證、保護與陪伴涵蓋集中一處。例外優先、不排名，每次查看文件皆有紀錄。',
+      aiNote: 'AI 初稿翻譯 · 待審閱', langNote: '此平台寄出的電子郵件與提醒也會使用此語言。',
+      exH: '需要關注', exNote: '最緊急的優先。',
+      exLapsed: '兒童保護訓練已過期 {n} 天', exDue: '兒童保護訓練將於 {n} 天內到期', exRef: '第三封推薦信逾期',
+      exQ: '評估問卷逾期', exNoCoach: '已獲執照，但尚未配對領導牧者', exConcern: '[Leadership minister] 提出的關切 · 保密 · 處理中',
+      tagLapsed: '已過期', tagSoon: '即將到期', tagOverdue: '逾期', tagCoach: '陪伴', tagConcern: '保密',
+      btnRemind: '寄送提醒', btnOpen: '開啟', btnMatch: '配對陪伴者', handled: '已完成',
+      toastRemind: '已透過 {name} 偏好的管道，以其語言寄送提醒。', toastOpen: '已開啟——此次查看已記錄。', toastMatch: '已向領導牧者們送出為 {name} 配對的請求。',
+      wholeH: '全貌', all: '全部', gProc: '進行中', gLic: '已獲執照', gOrd: '已按立',
+      US: '美國', UK: '英國', KE: '肯亞',
+      colName: '姓名', colCountry: '國家', colLang: '語言', colStage: '階段', colSafe: '保護', colCoach: '陪伴者',
+      sOk: '最新', sDue: '即將到期', sLapsed: '已過期', sNa: '尚不需要', yes: '有', no: '尚未', notNeeded: '—',
+      shown: '顯示 {b} 人中的 {a} 人。',
+      stages: ['詢問', '申請', 'Mosaic 學院', '實體課程', '評估', '資格審查委員會', '事工委員會', '已獲執照', '特定事工執照', '已按立'],
+      sgH: '各國保護規定', sgNote: '各國有各自的審查與訓練，並加上 Mosaic 的基本標準。此為範例規定，須與 Mosaic 保護負責人及法律顧問確認。',
+      baseH: 'MOSAIC 基本標準 · 全體適用', base: ['兒童保護訓練', '已簽署行為守則', '已簽署虐待與不當行為政策', '知道如何通報關切'],
+      lblCheck: '審查', lblTraining: '訓練',
+      usCheck: '背景審查（各州規定不同）', usTrain: '兒童保護訓練，每 2 年一次',
+      ukCheck: '加強版 DBS 審查', ukTrain: '英國保護訓練，每 3 年一次', ukEquiv: '視同符合背景審查要求',
+      keCheck: '良民證（警察紀錄證明）', keTrain: '兒童保護訓練，每 2 年一次', keEquiv: '視同符合背景審查要求',
+      docsH: '依需求調閱文件',
+      docsNote: '我們記錄審查結果，而非證書本身：日期、參考編號、查看者及決定。僅在必要時保留副本，存放於私密加密空間，並於保存期限屆滿後自動刪除。',
+      paperNote: '改以上鎖文件櫃保存紙本的做法，將在後續電子郵件中向 Mosaic 提出。',
+      dCleared: '通過', dAwaiting: '等待中', dNoCopy: '{d} 已查看 · 未保留副本', dCopy: '{d} 已查看 · 副本於 {x} 刪除', dWait: '{d} 已申請', btnView: '開啟紀錄',
+      chkUS: '美國背景審查', chkUK: '英國 DBS 審查', chkKE: '良民證',
+      anH: '關懷一覽', anNote: '範例數據。用於看出哪裡需要支持，絕不用於排名牧者。沒有身心健康評分。',
+      an1: '各國保護資料最新比例', an2: '依資格分類人數', an3: '依語言分類人數', an4: '陪伴涵蓋率',
+      cover: '{b} 位已獲執照與已按立的牧者中，有 {a} 位有領導牧者陪伴。', an5: '每年新執照與按立人數（範例）', legLic: '執照', legOrd: '按立',
+      ctProc: '進行中', ctLto: '邁向按立執照', ctSpec: '特定事工執照', ctOrd: '已按立',
+      notesNote: '陪伴紀錄只由各陪伴者保存，絕不會出現在此平台。'
+    };
+    return { en: en, es: es, vi: vi, id: id, ht: ht, 'zh-Hant': zh };
+  }
+  flash(msg) {
+    this.setState({ toast: msg });
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ toast: '' }), 3400);
+  }
+  componentWillUnmount() { clearTimeout(this._t); }
+  renderVals() {
+    const st = this.state;
+    const self = this;
+    const D = this.dict();
+    const t = Object.assign({}, D.en, D[st.lang] || {});
+    const L = this.langs();
+    const langName = (c) => { const f = L.find(x => x.code === c); return f ? f.name : c; };
+    const P = this.people();
+    const group = (s) => s <= 6 ? 'proc' : s === 9 ? 'ord' : 'lic';
+    const pill = (bg, fg) => 'display:inline-flex;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap;background:' + bg + ';color:' + fg;
+    const SAFE = { ok: ['#E4F1EB', '#1F4D3B', t.sOk], due: ['#FFF1C9', '#5A410A', t.sDue], lapsed: ['#FCE8E6', '#8E1B13', t.sLapsed], na: ['#EEEAE2', '#5A5446', t.sNa] };
+    const STAGEC = ['#F4EEF6', '#E8F3F2', '#FBF4DE', '#E4F1EB', '#F1E8F4', '#E7EBF5', '#E2F0EE', '#E6E9F2', '#E6E9F2', '#FFF6DD'];
+
+    // Exceptions
+    const EX = [
+      { kind: 'lapsed', who: 'David Lin', n: 5, act: 'remind' },
+      { kind: 'concern', who: '', act: 'open' },
+      { kind: 'due', who: 'Ruth Hershberger', n: 9, act: 'remind' },
+      { kind: 'overdueRef', who: 'Minh Tran', act: 'remind' },
+      { kind: 'overdueQ', who: 'Rachel Moyer', act: 'remind' },
+      { kind: 'nocoach', who: 'Samuel Mast', act: 'match' }
+    ];
+    const exceptions = EX.map((x, i) => {
+      const done = st.handled.indexOf(i) > -1;
+      const map = {
+        lapsed: [t.exLapsed.replace('{n}', x.n), t.tagLapsed, '#FCE8E6', '#8E1B13', '#C0392B'],
+        concern: [t.exConcern, t.tagConcern, '#F1E8F4', '#5E3A6E', '#7A4E8A'],
+        due: [t.exDue.replace('{n}', x.n), t.tagSoon, '#FFF1C9', '#5A410A', '#E5BB49'],
+        overdueRef: [t.exRef, t.tagOverdue, '#FFF1C9', '#5A410A', '#E5BB49'],
+        overdueQ: [t.exQ, t.tagOverdue, '#FFF1C9', '#5A410A', '#E5BB49'],
+        nocoach: [t.exNoCoach, t.tagCoach, '#E8F3F2', '#1F5C57', '#68B0AB']
+      }[x.kind];
+      const btn = x.act === 'open' ? t.btnOpen : x.act === 'match' ? t.btnMatch : t.btnRemind;
+      return {
+        title: map[0], who: x.who, tag: map[1], btn: btn, open: !done, done: done,
+        pill: pill(map[2], map[3]),
+        dot: 'flex:0 0 auto;width:12px;height:12px;border-radius:50%;background:' + map[4],
+        rowStyle: 'display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;padding:14px 16px;border-radius:14px;border:1.5px solid #ECE6DA;opacity:' + (done ? '.6' : '1'),
+        act: () => {
+          self.setState({ handled: st.handled.concat([i]) });
+          const msg = x.act === 'open' ? t.toastOpen : x.act === 'match' ? t.toastMatch.replace('{name}', x.who) : t.toastRemind.replace('{name}', x.who);
+          self.flash(msg);
+        }
+      };
+    });
+
+    // Whole picture
+    const shown = P.filter(p => (st.country === 'all' || p.c === st.country) && (st.group === 'all' || group(p.stage) === st.group));
+    const rows = shown.map(p => {
+      const s = SAFE[p.safe];
+      const eligible = p.stage >= 7;
+      return {
+        name: p.name, country: t[p.c], lang: langName(p.lang), stage: t.stages[p.stage],
+        stagePill: pill(STAGEC[p.stage], '#213054'),
+        safe: s[2], safePill: pill(s[0], s[1]),
+        coach: p.coach ? t.yes : (eligible ? t.no : t.notNeeded),
+        coachStyle: 'font-weight:600;color:' + (p.coach ? '#1F4D3B' : eligible ? '#7A4E8A' : '#8A8F9E')
+      };
+    });
+    const chip = (active) => active ? 'background:#213054;color:#FFFFFF' : 'background:#FFFFFF;color:#213054';
+    const countryChips = [['all', t.all], ['US', t.US], ['UK', t.UK], ['KE', t.KE]].map(c => ({
+      label: c[1], aria: st.country === c[0] ? 'true' : 'false', style: chip(st.country === c[0]), pick: () => self.setState({ country: c[0] })
+    }));
+    const stageChips = [['all', t.all], ['proc', t.gProc], ['lic', t.gLic], ['ord', t.gOrd]].map(c => ({
+      label: c[1], aria: st.group === c[0] ? 'true' : 'false', style: chip(st.group === c[0]), pick: () => self.setState({ group: c[0] })
+    }));
+
+    // Country rules
+    const box = 'display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:14px;background:#F6F3EE;border:1.5px solid #ECE6DA';
+    const flag = (bg, fg) => 'display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:30px;padding:0 8px;border-radius:8px;font:700 13px Roboto,sans-serif;letter-spacing:.06em;background:' + bg + ';color:' + fg;
+    const countryRules = [
+      { code: 'US', name: t.US, check: t.usCheck, training: t.usTrain, hasEquiv: false, equiv: '', box: box, flag: flag('#213054', '#FFFFFF') },
+      { code: 'UK', name: t.UK, check: t.ukCheck, training: t.ukTrain, hasEquiv: true, equiv: t.ukEquiv, box: box, flag: flag('#B891C2', '#213054') },
+      { code: 'KE', name: t.KE, check: t.keCheck, training: t.keTrain, hasEquiv: true, equiv: t.keEquiv, box: box, flag: flag('#68B0AB', '#213054') }
+    ];
+
+    // Documents
+    const docs = [
+      { name: 'Steve Jones', check: t.chkUK, detail: t.dNoCopy.replace('{d}', '12 Oct 2026') + ' · ref ••••4821', status: t.dCleared, pill: pill('#E4F1EB', '#1F4D3B') },
+      { name: 'María Gómez', check: t.chkUS, detail: t.dCopy.replace('{d}', '3 Mar 2025').replace('{x}', '3 Sep 2025'), status: t.dCleared, pill: pill('#E4F1EB', '#1F4D3B') },
+      { name: 'Joy Nyambura', check: t.chkKE, detail: t.dWait.replace('{d}', '20 Nov 2026'), status: t.dAwaiting, pill: pill('#FFF1C9', '#5A410A') }
+    ].map(d => Object.assign(d, { open: () => self.flash(t.toastOpen) }));
+
+    // Analytics
+    const bar = (pct, color) => 'display:block;height:12px;border-radius:999px;width:' + Math.max(4, Math.round(pct)) + '%;background:' + color;
+    const safeBars = ['US', 'UK', 'KE'].map(c => {
+      const g = P.filter(p => p.c === c && p.safe !== 'na');
+      const ok = g.filter(p => p.safe === 'ok').length;
+      const pct = g.length ? ok / g.length * 100 : 0;
+      return { label: t[c], value: Math.round(pct) + '%', style: bar(pct, '#2F7A5E') };
+    });
+    const credCounts = [
+      [t.ctProc, P.filter(p => p.stage <= 6).length, '#B891C2'],
+      [t.ctLto, P.filter(p => p.stage === 7).length, '#213054'],
+      [t.ctSpec, P.filter(p => p.stage === 8).length, '#68B0AB'],
+      [t.ctOrd, P.filter(p => p.stage === 9).length, '#E5BB49']
+    ];
+    const credMax = Math.max.apply(null, credCounts.map(c => c[1]));
+    const credBars = credCounts.map(c => ({ label: c[0], value: c[1], style: bar(c[1] / credMax * 100, c[2]) }));
+    const langCounts = L.map(l => [l.name, P.filter(p => p.lang === l.code).length]);
+    const langMax = Math.max.apply(null, langCounts.map(c => c[1]));
+    const langBars = langCounts.map(c => ({ label: c[0], value: c[1], style: bar(c[1] / langMax * 100, '#7A4E8A') }));
+    const elig = P.filter(p => p.stage >= 7);
+    const covered = elig.filter(p => p.coach).length;
+    const covPct = elig.length ? covered / elig.length : 0;
+    const YR = [[2022, 3, 2], [2023, 4, 1], [2024, 2, 3], [2025, 5, 2], [2026, 4, 3]];
+    const yMax = 5;
+    const col = (v, color, i) => 'display:block;width:28px;border-radius:6px 6px 0 0;height:' + Math.round(v / yMax * 130) + 'px;background:' + color + ';animation-delay:' + (i * 80) + 'ms';
+    const years = YR.map((y, i) => ({ year: y[0], lic: y[1], ord: y[2], licStyle: col(y[1], '#213054', i), ordStyle: col(y[2], '#E5BB49', i) }));
+
+    return {
+      t: t, langCode: st.lang, langs: L, notEnglish: st.lang !== 'en',
+      setLang: (e) => {
+        const v = e && e.target ? e.target.value : 'en';
+        try { window.localStorage.setItem('mosaic-portal-lang', v); } catch (err) {}
+        self.setState({ lang: v });
+        const nt = Object.assign({}, D.en, D[v] || {});
+        self.flash(nt.langNote);
+      },
+      exceptions: exceptions,
+      rows: rows, countryChips: countryChips, stageChips: stageChips,
+      shownLine: t.shown.replace('{a}', String(shown.length)).replace('{b}', String(P.length)),
+      baseline: t.base.map(b => ({ t: b })),
+      countryRules: countryRules,
+      docs: docs,
+      safeBars: safeBars, credBars: credBars, langBars: langBars,
+      coverPct: Math.round(covPct * 100) + '%',
+      coverRing: (covPct * 301.6).toFixed(1) + ' 301.6',
+      coverLine: t.cover.replace('{a}', String(covered)).replace('{b}', String(elig.length)),
+      years: years,
+      hasToast: !!st.toast, toast: st.toast
+    };
+  }
+}
+</script>
+<script src="assets/morphdom-umd.min.js"></script>
+<script src="assets/dc-lite.js"></script>
+</body>
+</html>

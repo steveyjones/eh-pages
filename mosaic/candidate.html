@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candidate portal · Mosaic demo</title>
+<link rel="icon" type="image/svg+xml" href="assets/mosaic-favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&amp;family=Roboto:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;700&amp;family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F3EE}
+a{color:#213054}a:hover{color:#0F1A33}
+.kp-card{background:#FFFFFF;border-radius:18px;box-shadow:0 1px 2px rgba(33,48,84,.06),0 6px 20px rgba(33,48,84,.06)}
+.kp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;border:0;font:600 16px Roboto,sans-serif;cursor:pointer;text-decoration:none}
+.kp-tab{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border-radius:12px;cursor:pointer;font:600 15px Roboto,sans-serif}
+.kp-tab:focus-visible,.kp-btn:focus-visible{outline:3px solid #E5BB49;outline-offset:2px}
+.kp-field{display:flex;flex-direction:column;gap:8px;font-weight:600;font-size:15px;color:#213054}
+.kp-input{min-height:50px;padding:0 14px;border:1.5px solid #D5CFC3;border-radius:12px;font:400 16px Roboto,sans-serif;color:#1B2333;background:#FFFFFF}
+.kp-input:focus,.kp-area:focus{outline:3px solid #E5BB49;outline-offset:1px;border-color:#213054}
+.kp-area{min-height:150px;padding:12px 14px;border:1.5px solid #D5CFC3;border-radius:12px;font:400 16px/1.55 Roboto,sans-serif;color:#1B2333;resize:vertical}
+.kp-hint{font-weight:400;font-size:14px;color:#5A6378}
+.kp-lang{appearance:none;-webkit-appearance:none;min-height:44px;padding:0 40px 0 40px;border:1.5px solid #3B4A75;border-radius:999px;background:#2E4374;color:#FFFFFF;font:600 15px Roboto,sans-serif;cursor:pointer}
+.kp-lang:focus-visible{outline:3px solid #E5BB49;outline-offset:2px}
+@keyframes kp-up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.kp-anim{animation:kp-up .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes kp-toast{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+.kp-toast{animation:kp-toast .3s ease both}
+@media (max-width:760px){.kp-h1{font-size:34px !important}}
+</style>
+<style>
+.mdb{position:sticky;top:0;z-index:2147483000;display:flex;align-items:center;gap:14px;height:46px;padding:0 16px;
+background:#FFFFFF;border-bottom:1px solid #E2DCD0;box-shadow:0 1px 6px rgba(33,48,84,.06);
+font:500 14px/1 Roboto,system-ui,-apple-system,'Segoe UI',sans-serif;color:#213054;box-sizing:border-box}
+.mdb *{box-sizing:border-box}
+.mdb a{color:#213054;text-decoration:none}
+.mdb-brand{display:flex;align-items:center;gap:8px;font:700 13px 'Josefin Sans',sans-serif;letter-spacing:.18em}
+.mdb-brand img{width:24px;height:24px;display:block}
+.mdb-tag{padding:3px 8px;border-radius:999px;border:1.5px dashed #8C8473;color:#5A5446;font-size:11px;font-weight:700;letter-spacing:.08em}
+.mdb-title{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.mdb-sp{flex:1 1 auto}
+.mdb-menu{position:relative}
+.mdb-menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:8px;background:#F1ECE3;font-weight:700}
+.mdb-menu summary::-webkit-details-marker{display:none}
+.mdb-menu[open] summary{background:#213054;color:#FFFFFF}
+.mdb-panel{position:absolute;right:0;top:40px;width:300px;max-height:75vh;overflow:auto;background:#FFFFFF;border-radius:12px;
+box-shadow:0 18px 40px rgba(15,26,51,.25);padding:10px}
+.mdb-panel p{margin:8px 8px 4px;font:700 11px 'Josefin Sans',sans-serif;letter-spacing:.14em;color:#5A6378}
+.mdb-panel a{display:block;padding:9px 10px;border-radius:8px;font-weight:500}
+.mdb-panel a:hover,.mdb-panel a[aria-current]{background:#F6F3EE}
+.mdb-back{display:flex;align-items:center;height:34px;padding:0 12px;border-radius:8px;font-weight:700;border:1.5px solid #213054}
+.mdb a:focus-visible,.mdb summary:focus-visible{outline:3px solid #E5BB49;outline-offset:2px}
+@media (max-width:640px){.mdb-tag,.mdb-title{display:none}.mdb-back span{display:none}}
+</style>
+</head>
+<body>
+<div class="mdb" role="navigation" aria-label="Demo pages"><a class="mdb-brand" href="index.html"><img src="assets/mosaic-mark-color.svg" alt="">MOSAIC</a><span class="mdb-tag">DEMO · SAMPLE DATA</span><span class="mdb-title">Candidate portal</span><span class="mdb-sp"></span><details class="mdb-menu"><summary>All pages ▾</summary><div class="mdb-panel"><p>PORTALS</p><a href="credentialing.html">Credentialing manager</a><a href="candidate.html" aria-current="page">Candidate portal</a><a href="coaching.html">Leadership minister</a><a href="ministry-hub.html">Ministry Hub</a><a href="oversight.html">Oversight (Marta)</a><p>LEARNING</p><a href="learning.html">Mosaic Institute</a><p>TRUST &amp; SAFETY</p><a href="data-protection.html">How data is protected</a><p>WEBSITE CONCEPTS</p><a href="concept-a.html">Concept A — Gathered</a><a href="concept-b.html">Concept B — Many Voices</a><a href="concept-c.html">Concept C — Pathways</a><a href="living-mosaic.html">Living mosaic</a></div></details><a class="mdb-back" href="index.html">←<span>&nbsp;All demos</span></a></div>
+<div id="dc-root-wrap"><div id="dc-root"></div></div>
+<script type="text/x-dc-template" id="dc-tpl">
+<div lang="{{langCode}}" style="min-height:100vh;background:#F6F3EE;font-family:Roboto,'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;color:#1B2333;font-size:16px;line-height:1.55">
+
+<header style="background:#213054;color:#FFFFFF">
+<div style="max-width:1280px;margin:0 auto;padding:14px 24px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px">
+<div style="display:flex;align-items:center;gap:12px">
+<svg viewBox="0 0 1050 400" height="36" width="95" role="img" aria-label="Mosaic Mennonite Conference" style="display:block"><g><path fill="#B891C2" d="M100 0L100 95L195 95ZM300 0L300 95L205 95ZM0 100L95 100L95 195ZM0 300L95 300L95 205ZM400 100L305 100L305 195ZM400 300L305 300L305 205ZM100 400L100 305L195 305ZM300 400L300 305L205 305Z"/><path fill="#FFFFFF" d="M100 100L195 100L100 195ZM205 100L300 100L300 195ZM100 205L100 300L195 300ZM300 205L300 300L205 300Z"/><path fill="#E5BB49" d="M195 195L195 112L112 195ZM205 195L205 112L288 195ZM195 205L112 205L195 288ZM205 205L288 205L205 288Z"/></g><path fill="#FFFFFF" d="M450.0 241.0V159.0H450.10933324079815L492.24646661147 218.7835600763331L487.2607996946338 217.7339418792843L529.2885998245075 159.0H529.4635347448198V241.0H517.8521762736481V185.39341562619217L518.6175176344108 191.3630990605631L489.33815729532563 232.82215466399668H489.1194908137294L459.29345559547784 191.3630990605631L461.28335007360147 185.8744888258446V241.0Z M581.2569358982795 201.4223495782925Q581.2569358982795 193.177616184408 584.3838683201411 185.85228471334574Q587.5108007420026 178.52695324228347 593.0758653011799 172.8744212229501Q598.6409298603572 167.22188920361674 605.975070566786 164.00748932159914Q613.3092112732148 160.79308943958154 621.6972001362498 160.79308943958154Q630.0195873197706 160.79308943958154 637.360291675913 164.00932322578203Q644.7009960320555 167.22555701198252 650.3381551663088 172.876255127133Q655.9753143005619 178.52695324228347 659.1569133428225 185.85228471334574Q662.338512385083 193.177616184408 662.338512385083 201.43440168841482Q662.338512385083 209.8223905514497 659.1569133428225 217.15653125787853Q655.9753143005619 224.49067196430735 650.3446480618705 230.05573652348465Q644.7139818231792 235.62080108266196 637.3696161114142 238.74773350452347Q630.025250399649 241.874665926385 621.6912224408225 241.874665926385Q613.2915928024817 241.874665926385 605.9662613314194 238.79146506580756Q598.6409298603572 235.7082642052301 593.0758653011799 230.1869312073369Q587.5108007420026 224.66559820944371 584.3838683201411 217.320023506833Q581.2569358982795 209.97444880422228 581.2569358982795 201.4223495782925ZM593.2837658895895 201.46767378948053Q593.2837658895895 207.54397626471896 595.4898561110418 212.82231710607607Q597.6959463324941 218.10065794743318 601.6343530132635 222.1155991980376Q605.5727596940329 226.130540448642 610.7694008935373 228.3827939313548Q615.9660420930417 230.63504741406763 621.9791773970551 230.63504741406763Q627.9422297190788 230.63504741406763 633.0917967325902 228.3827939313548Q638.2413637461017 226.130540448642 642.084257079817 222.11306758571303Q645.9271504135322 218.09559472278406 648.1194164036526 212.8139056199654Q650.311682393773 207.53221651714676 650.311682393773 201.43892351581235Q650.311682393773 195.32057546461385 648.0922297508173 189.98513847167524Q645.8727771078615 184.64970147873663 641.9877225123225 180.61502849515043Q638.1026679167837 176.58035551156422 632.9209881475215 174.30653173173155Q627.7393083782591 172.03270795189889 621.7539925803972 172.03270795189889Q615.6978011996106 172.03270795189889 610.5248043951887 174.32058383221397Q605.3518075907667 176.60845971252905 601.4607069820928 180.6728121569169Q597.5696063734189 184.73716460130478 595.4266861315042 190.07235026343142Q593.2837658895895 195.40753592555808 593.2837658895895 201.46767378948053Z M755.4600347133986 176.8433792221922Q751.3490857740023 174.67856717410803 746.5274924573578 173.12603168470434Q741.7058991407132 171.57349619530066 737.2451150613958 171.57349619530066Q731.10062683435 171.57349619530066 727.4926559135394 174.3505327510104Q723.8846849927287 177.12756930672015 723.8846849927287 181.9382058763102Q723.8846849927287 185.39311199503865 726.2790768935845 187.89683279910474Q728.6734687944404 190.4005536031708 732.511054268726 192.25921435915103Q736.3486397430116 194.11787511513123 740.5688872225028 195.71413349064318Q744.198745611895 197.06986394150476 747.7739373808881 198.85199663403176Q751.3491291498814 200.6341293265588 754.2136548536868 203.24719638418674Q757.0781805574921 205.86026344181465 758.7837765113902 209.74159782773597Q760.4893724652882 213.62293221365732 760.4893724652882 219.28639929210567Q760.4893724652882 225.5402554606529 757.3624400434267 230.67892211575267Q754.2355076215651 235.81758877085244 748.3752355045747 238.84612734861872Q742.5149633875842 241.874665926385 734.2493426226833 241.874665926385Q729.1762993350371 241.874665926385 724.4203033603187 240.74854135382253Q719.6643073856003 239.62241678126009 715.487761104278 237.7090850672929Q711.3112148229555 235.79575335332572 707.9218496575104 233.49972927103767L713.1261830559428 224.33747703458792Q715.7939210715576 226.28361392590003 719.1723164771845 227.93454325939896Q722.5507118828115 229.5854725928979 726.2024317152578 230.59133320313515Q729.8541515477042 231.59719381337243 733.1778629825805 231.59719381337243Q736.7639637851612 231.59719381337243 740.2735365242887 230.36174467518765Q743.7831092634162 229.1262955370029 746.0900250289401 226.43672644144922Q748.3969407944641 223.74715734589554 748.3969407944641 219.33013085338973Q748.3969407944641 215.65658427859248 746.3524274094084 213.09820986689107Q744.3079140243526 210.53983545518966 740.9951419861793 208.68117903679735Q737.682369948006 206.82252261840503 733.8557325455992 205.40119916320523Q730.1384023584629 203.97986703282962 726.2898688122987 202.2305308424717Q722.4413352661343 200.4811946521138 719.1503986454877 197.9774564976961Q715.859462024841 195.4737183432784 713.8586585131299 191.8110417637775Q711.8578550014187 188.1483651842766 711.8578550014187 182.87848215738504Q711.8578550014187 176.4496650429982 714.8645234609551 171.70458677704312Q717.8711919204914 166.95950851108802 723.2285337323632 164.21523375684413Q728.585875544235 161.47095900260024 735.5394887443825 161.23042240277402Q743.5646162853362 161.23042240277402 749.4576849044959 163.17656796926195Q755.3507535236554 165.12271353574988 759.8990267510683 167.89979346733872Z M804.0172049049021 241.0 838.9164308887887 158.40962826025276H839.6161705700373L874.5153965539239 241.0H861.0890785249408L835.7675849728181 176.7122712900981L844.1426344054511 171.15805070068973L815.5410915783298 241.0ZM825.2498625407812 211.26138452843753H853.523275517871L857.4812030310641 221.27644124821816H821.7730082272404Z M923.0944542140089 161.6677553659665H934.7495442464647V241.0H923.0944542140089Z M1050.0 234.9429141692916Q1048.2069539362974 236.2111728224092 1044.7629525135685 237.89491167084097Q1041.3189510908398 239.57865051927274 1036.661335947453 240.7594590625859Q1032.003720804066 241.94026760589904 1026.4276994978343 241.874665926385Q1017.1780969161019 241.74346256735691 1009.7980988246406 238.56186352509633Q1002.4181007331792 235.38026448283574 997.2466375759104 229.86986654405752Q992.0751744186415 224.3594686052793 989.3199776180463 217.2090720545292Q986.5647808174512 210.05867550377909 986.5647808174512 201.94614556648793Q986.5647808174512 193.02454270714998 989.4183757997295 185.50241053513352Q992.2719707820078 177.98027836311707 997.5308970618448 172.44801464369678Q1002.7898233416819 166.9157509242765 1009.9620856730741 163.85442018192902Q1017.1343480044662 160.79308943958154 1025.7060810231799 160.79308943958154Q1033.0095727391274 160.79308943958154 1038.891714974348 162.76109644912358Q1044.7738572095684 164.72910345866563 1048.8847801234372 167.2874995583066L1044.227121604171 178.2428499095137Q1041.0564749713772 176.03432365049707 1036.4098165750447 174.03351580119798Q1031.7631581787125 172.03270795189889 1026.0778209820342 172.03270795189889Q1020.5674620815471 172.03270795189889 1015.5928299883478 174.25216059485467Q1010.6181978951485 176.47161323781046 1006.8243569949107 180.47318989811745Q1003.0305160946727 184.47476655842445 1000.8657300721161 189.79926849224807Q998.7009440495593 195.12377042607173 998.7009440495593 201.33386900780744Q998.7009440495593 207.60957794423302 1000.6579986496348 212.98875083604364Q1002.6150532497103 218.36792372785425 1006.2886301876229 222.31483376776217Q1009.9622071255354 226.2617438076701 1015.1117741390469 228.44839561086886Q1020.2613411525584 230.63504741406763 1026.6682360976604 230.63504741406763Q1032.8127763757611 230.63504741406763 1037.4703698312085 228.75450786468164Q1042.1279632866558 226.87396831529566 1045.0580733196236 224.53423869725097Z"/></svg>
+<span style="width:1px;height:24px;background:#3B4A75"></span>
+<span style="font-weight:600;font-size:16px;color:#D7DCE8">{{t.myCred}}</span>
+</div>
+<nav aria-label="Portal" style="display:flex;flex-wrap:wrap;gap:6px;flex:1 1 auto">
+<a href="#" aria-current="page" style="padding:10px 14px;border-radius:8px;background:#2E4374;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:15px">{{t.navJourney}}</a>
+<a href="#" style="padding:10px 14px;border-radius:8px;color:#C9D0E0;text-decoration:none;font-weight:500;font-size:15px">{{t.navDocs}}</a>
+<a href="#" style="padding:10px 14px;border-radius:8px;color:#C9D0E0;text-decoration:none;font-weight:500;font-size:15px">{{t.navLearning}}</a>
+<a href="#" style="padding:10px 14px;border-radius:8px;color:#C9D0E0;text-decoration:none;font-weight:500;font-size:15px">{{t.navMessages}}</a>
+</nav>
+<div style="display:flex;align-items:center;gap:12px;margin-left:auto">
+<label style="position:relative;display:flex;align-items:center">
+<span style="position:absolute;left:-9999px">{{t.lang}}</span>
+<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#E5BB49" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute;left:14px;pointer-events:none"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"></path></svg>
+<select class="kp-lang" value="{{langCode}}" onChange="{{setLang}}">
+<sc-for list="{{langs}}" as="o" hint-placeholder-count="6"><option value="{{o.code}}">{{o.name}}</option></sc-for>
+</select>
+<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute;right:14px;pointer-events:none"><path d="M6 9l6 6 6-6"></path></svg>
+</label>
+<span aria-label="Steve Jones" style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#E5BB49;color:#213054;font-weight:700;font-size:14px">SJ</span>
+</div>
+</div>
+</header>
+
+<section style="background:#213054;color:#FFFFFF;position:relative;overflow:hidden">
+<svg viewBox="0 0 400 400" aria-hidden="true" style="position:absolute;right:-90px;top:-60px;width:420px;height:420px;opacity:.12">
+<path fill="#B891C2" d="M100 0L100 95L195 95ZM300 0L300 95L205 95ZM0 100L95 100L95 195ZM0 300L95 300L95 205ZM400 100L305 100L305 195ZM400 300L305 300L305 205ZM100 400L100 305L195 305ZM300 400L300 305L205 305Z"></path>
+<path fill="#FFFFFF" d="M100 100L195 100L100 195ZM205 100L300 100L300 195ZM100 205L100 300L195 300ZM300 205L300 300L205 300Z"></path>
+<path fill="#E5BB49" d="M195 195L195 112L112 195ZM205 195L205 112L288 195ZM195 205L112 205L195 288ZM205 205L288 205L205 288Z"></path>
+</svg>
+<div style="position:relative;max-width:1280px;margin:0 auto;padding:40px 24px 96px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between">
+<div style="flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:12px">
+<p style="margin:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+<span style="font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:14px;letter-spacing:.22em;color:#E5BB49">{{t.greet}}</span>
+<span style="padding:3px 10px;border-radius:999px;border:1.5px dashed #8C97B3;color:#D7DCE8;font-size:12px;font-weight:700;letter-spacing:.08em">DEMO</span>
+<sc-if value="{{notEnglish}}" hint-placeholder-val="{{false}}"><span style="padding:3px 10px;border-radius:999px;background:#2E4374;color:#D7DCE8;font-size:12px;font-weight:600">{{t.aiNote}}</span></sc-if>
+</p>
+<h1 class="kp-h1" style="margin:0;font-family:Fraunces,'Noto Serif TC',serif;font-weight:400;font-size:46px;line-height:1.15">{{t.h1}}</h1>
+<p style="margin:0;max-width:620px;font-size:18px;color:#D7DCE8">{{t.lead}}</p>
+</div>
+<div style="flex:0 0 auto">
+<svg viewBox="0 0 120 120" width="150" height="150" role="img" aria-label="{{overallPct}} {{t.toLicensing}}">
+<circle cx="60" cy="60" r="50" fill="none" stroke="#2E4374" stroke-width="12"></circle>
+<circle cx="60" cy="60" r="50" fill="none" stroke="#E5BB49" stroke-width="12" stroke-linecap="round" stroke-dasharray="{{overallRing}}" transform="rotate(-90 60 60)"></circle>
+<text x="60" y="58" text-anchor="middle" font-family="Josefin Sans, sans-serif" font-size="26" font-weight="700" fill="#FFFFFF">{{overallPct}}</text>
+<text x="60" y="78" text-anchor="middle" font-size="10" fill="#C9D0E0">{{t.toLicensing}}</text>
+</svg>
+</div>
+</div>
+</section>
+
+<div style="max-width:1280px;margin:-64px auto 0;padding:0 24px 64px;box-sizing:border-box;position:relative;display:flex;flex-direction:column;gap:24px">
+
+<section class="kp-card kp-anim" aria-label="{{t.journeyH}}" style="padding:24px 24px 20px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:18px">
+<h2 style="margin:0;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:22px;color:#213054">{{t.journeyH}}</h2>
+<span style="font-size:14px;color:#5A6378">{{t.journeyNote}}</span>
+</div>
+<div style="overflow-x:auto">
+<ol style="list-style:none;margin:0;padding:0 0 6px;display:grid;grid-template-columns:repeat(9,minmax(104px,1fr));min-width:940px">
+<sc-for list="{{journey}}" as="j" hint-placeholder-count="9">
+<li style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;position:relative">
+<span style="{{j.lineStyle}}"></span>
+<span style="{{j.dotStyle}}">
+<sc-if value="{{j.done}}" hint-placeholder-val="{{true}}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></sc-if>
+<sc-if value="{{j.current}}" hint-placeholder-val="{{false}}"><span style="width:10px;height:10px;border-radius:50%;background:#FFFFFF"></span></sc-if>
+<sc-if value="{{j.todo}}" hint-placeholder-val="{{false}}"><span style="font-size:13px;font-weight:700;color:#8A8F9E">{{j.num}}</span></sc-if>
+</span>
+<span style="{{j.labelStyle}}">{{j.name}}</span>
+<span style="font-size:12px;color:#6B7285;line-height:1.3">{{j.when}}</span>
+</li>
+</sc-for>
+</ol>
+</div>
+</section>
+
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+
+<div style="flex:999 1 620px;min-width:0;display:flex;flex-direction:column;gap:24px">
+
+<section class="kp-card kp-anim" aria-label="{{t.nextH}}" style="padding:24px;animation-delay:80ms">
+<h2 style="margin:0 0 6px;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:22px;color:#213054">{{t.nextH}}</h2>
+<p style="margin:0 0 16px;color:#5A6378;font-size:15px">{{t.nextNote}}</p>
+<div style="display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{tasks}}" as="k" hint-placeholder-count="4">
+<div style="{{k.rowStyle}}">
+<button type="button" role="checkbox" aria-checked="{{k.aria}}" aria-label="{{k.title}}" onClick="{{k.toggle}}" style="{{k.boxStyle}}"><sc-if value="{{k.done}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></sc-if></button>
+<span style="display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0"><span style="{{k.titleStyle}}">{{k.title}}</span><span style="font-size:14px;color:#5A6378">{{k.detail}}</span></span>
+<span style="{{k.tagStyle}}">{{k.tag}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section class="kp-card kp-anim" aria-label="{{t.docsH}}" style="overflow:hidden;animation-delay:160ms">
+<div style="padding:24px 24px 18px;background:#FBF4DE;background-image:linear-gradient(135deg,transparent 0 82%,rgba(229,187,73,.35) 82% 100%)">
+<p style="margin:0 0 4px;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:13px;letter-spacing:.2em;color:#6E4F0B">{{t.eyebrow}}</p>
+<h2 style="margin:0 0 6px;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:24px;color:#213054">{{t.docsH}}</h2>
+<p style="margin:0;color:#3D4659;font-size:15px">{{docsNote}}</p>
+</div>
+<div style="display:flex;flex-wrap:wrap">
+<nav aria-label="{{t.docsH}}" style="flex:1 1 220px;max-width:260px;padding:16px;display:flex;flex-direction:column;gap:6px;border-right:1px solid #EFEBE3">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+<button type="button" class="kp-tab" aria-current="{{s.aria}}" onClick="{{s.go}}" style="{{s.tabStyle}}">
+<span style="{{s.numStyle}}">
+<sc-if value="{{s.done}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></sc-if>
+<sc-if value="{{s.notDone}}" hint-placeholder-val="{{true}}">{{s.num}}</sc-if>
+</span>
+<span>{{s.name}}</span>
+</button>
+</sc-for>
+</nav>
+<div style="flex:999 1 380px;min-width:0;padding:24px;display:flex;flex-direction:column;gap:20px">
+
+<sc-if value="{{isStep0}}" hint-placeholder-val="{{true}}">
+<div style="display:flex;flex-direction:column;gap:18px">
+<div><h3 style="margin:0 0 4px;font-size:20px;color:#213054">{{t.s0}}</h3><p style="margin:0;color:#5A6378;font-size:15px">{{t.s0p}}</p></div>
+<label class="kp-field">{{t.mentorName}}<input class="kp-input" type="text"></label>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+<label class="kp-field">{{t.mentorEmail}}<input class="kp-input" type="email" placeholder="name@example.org"></label>
+<label class="kp-field">{{t.mentorRole}}<input class="kp-input" type="text"></label>
+</div>
+<label class="kp-field">{{t.mentorWhy}}<span class="kp-hint">{{t.mentorWhyHint}}</span><textarea class="kp-area"></textarea></label>
+</div>
+</sc-if>
+
+<sc-if value="{{isStep1}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-direction:column;gap:18px">
+<div><h3 style="margin:0 0 4px;font-size:20px;color:#213054">{{t.s1}}</h3><p style="margin:0;color:#5A6378;font-size:15px">{{t.s1p}}</p></div>
+<label class="kp-field">{{t.f1a}}<span class="kp-hint">{{t.f1b}}</span><textarea class="kp-area" style="min-height:220px"></textarea></label>
+<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px;border:2px dashed #D5CFC3;border-radius:14px">
+<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#213054" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"></path><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"></path></svg>
+<span style="flex:1 1 auto;font-size:15px;color:#3D4659">{{t.f1c}}</span>
+<label class="kp-btn" style="background:#F1ECE3;color:#213054">{{t.f1d}}<input type="file" style="position:absolute;left:-9999px"></label>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isStep2}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-direction:column;gap:18px">
+<div><h3 style="margin:0 0 4px;font-size:20px;color:#213054">{{t.s2}}</h3><p style="margin:0;color:#5A6378;font-size:15px">{{t.s2p}}</p></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+<label class="kp-field">{{t.f2a}}<input class="kp-input" type="text"></label>
+<label class="kp-field">{{t.f2b}}<input class="kp-input" type="email" placeholder="leader@example.org"></label>
+</div>
+<div style="display:flex;gap:14px;align-items:center;padding:16px;border-radius:14px;background:#E4F1EB">
+<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#2F7A5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"></path><path d="M4 7l8 6 8-6"></path></svg>
+<span style="font-size:15px;color:#1F4D3B">{{t.f2c}}</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isStep3}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-direction:column;gap:18px">
+<div><h3 style="margin:0 0 4px;font-size:20px;color:#213054">{{t.s3}}</h3><p style="margin:0;color:#5A6378;font-size:15px">{{t.s3p}}</p></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+<label class="kp-field">{{t.f3a}}<input class="kp-input" type="date"></label>
+<label class="kp-field">{{t.f3b}}<input class="kp-input" type="text"></label>
+</div>
+<label class="kp-field">{{t.f3c}}<textarea class="kp-area" style="min-height:110px"></textarea></label>
+</div>
+</sc-if>
+
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:8px;border-top:1px solid #EFEBE3">
+<span style="font-size:14px;color:#5A6378">{{t.saved}}</span>
+<span style="display:flex;gap:10px">
+<sc-if value="{{hasPrev}}" hint-placeholder-val="{{false}}"><button type="button" class="kp-btn" onClick="{{prev}}" style="background:#F1ECE3;color:#213054">{{t.back}}</button></sc-if>
+<button type="button" class="kp-btn" onClick="{{saveNext}}" style="background:#213054;color:#FFFFFF">{{nextLabel}}</button>
+</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+
+<aside style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:24px">
+
+<section class="kp-card kp-anim" aria-label="{{t.comingUp}}" style="padding:24px;animation-delay:120ms">
+<h2 style="margin:0 0 14px;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:20px;color:#213054">{{t.comingUp}}</h2>
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px">
+<li style="display:flex;gap:14px;align-items:center">
+<span style="flex:0 0 56px;height:60px;border-radius:12px;background:#1F5C57;color:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05"><span style="font-size:12px;font-weight:700;letter-spacing:.1em">12</span><span style="font:700 24px 'Josefin Sans',sans-serif">4</span></span>
+<span><span style="display:block;font-weight:700;color:#213054">{{t.minComm}}</span><span style="font-size:14px;color:#5A6378">{{t.minCommD}}</span></span>
+</li>
+<li style="display:flex;gap:14px;align-items:center">
+<span style="flex:0 0 56px;height:60px;border-radius:12px;background:#F1ECE3;color:#213054;display:flex;align-items:center;justify-content:center;font:700 20px 'Josefin Sans',sans-serif">?</span>
+<span><span style="display:block;font-weight:700;color:#213054">{{t.licServ}}</span><span style="font-size:14px;color:#5A6378">{{t.licServD}}</span></span>
+</li>
+</ul>
+</section>
+
+<section class="kp-card kp-anim" aria-label="{{ch.h}}" style="padding:24px;animation-delay:160ms;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:20px;color:#213054">{{ch.h}}</h2>
+<div role="group" aria-label="{{ch.h}}" style="display:flex;gap:4px;padding:4px;border-radius:12px;background:#F1ECE3">
+<sc-for list="{{channels}}" as="c" hint-placeholder-count="3"><button type="button" class="kp-tab" aria-pressed="{{c.aria}}" onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button></sc-for>
+</div>
+<p style="margin:0;font-size:14px;color:#5A6378">{{ch.note}}</p>
+</section>
+
+<section class="kp-card kp-anim" aria-label="{{t.yourPeople}}" style="padding:24px;animation-delay:200ms">
+<h2 style="margin:0 0 14px;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:20px;color:#213054">{{t.yourPeople}}</h2>
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px">
+<li style="display:flex;gap:12px;align-items:center"><span style="flex:0 0 44px;height:44px;border-radius:50%;background:#B891C2;color:#213054;display:flex;align-items:center;justify-content:center;font-weight:700">MC</span><span style="flex:1 1 auto"><span style="display:block;font-weight:700;color:#213054">Marta Castillo</span><span style="font-size:14px;color:#5A6378">{{t.roleMarta}}</span></span><a href="#" aria-label="Marta Castillo" style="display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border-radius:12px;background:#F1ECE3"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#213054" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></a></li>
+<li style="display:flex;gap:12px;align-items:center"><span style="flex:0 0 44px;height:44px;border-radius:50%;background:#68B0AB;color:#213054;display:flex;align-items:center;justify-content:center;font-weight:700">LM</span><span style="flex:1 1 auto"><span style="display:block;font-weight:700;color:#213054">[Leadership minister]</span><span style="font-size:14px;color:#5A6378">{{t.roleLM}}</span></span><a href="#" aria-label="Leadership minister" style="display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border-radius:12px;background:#F1ECE3"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#213054" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></a></li>
+<li style="display:flex;gap:12px;align-items:center"><span style="flex:0 0 44px;height:44px;border-radius:50%;border:2px dashed #B7AE9D;color:#8C8473;display:flex;align-items:center;justify-content:center;font-weight:700;box-sizing:border-box">+</span><span style="flex:1 1 auto"><span style="display:block;font-weight:700;color:#213054">{{t.s0}}</span><span style="font-size:14px;color:#5A6378">{{t.mentorAdd}}</span></span></li>
+</ul>
+</section>
+
+<section class="kp-card kp-anim" aria-label="{{t.institute}}" style="padding:24px;animation-delay:280ms">
+<h2 style="margin:0 0 14px;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:20px;color:#213054">{{t.institute}}</h2>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div><div style="display:flex;justify-content:space-between;gap:10px;font-size:15px"><span style="font-weight:600;color:#213054">Intro to Mosaic</span><span style="font-weight:700;color:#2F7A5E">{{t.done}}</span></div><div style="height:8px;border-radius:999px;background:#ECE8E0;margin-top:6px"><div style="width:100%;height:8px;border-radius:999px;background:#2F7A5E"></div></div></div>
+<div><div style="display:flex;justify-content:space-between;gap:10px;font-size:15px"><span style="font-weight:600;color:#213054">{{t.phil}}</span><span style="font-weight:700;color:#2F7A5E">{{t.done}}</span></div><div style="height:8px;border-radius:999px;background:#ECE8E0;margin-top:6px"><div style="width:100%;height:8px;border-radius:999px;background:#2F7A5E"></div></div></div>
+<div><div style="display:flex;justify-content:space-between;gap:10px;font-size:15px"><span style="font-weight:600;color:#213054">[Next course]</span><span style="font-weight:700;color:#6E4F0B">{{t.setByComm}}</span></div><div style="height:8px;border-radius:999px;background:#ECE8E0;margin-top:6px"><div style="width:8%;height:8px;border-radius:999px;background:#E5BB49"></div></div></div>
+</div>
+</section>
+</aside>
+</div>
+</div>
+
+<section aria-label="{{t.dbH}}" style="max-width:1280px;margin:0 auto;padding:0 24px 64px;box-sizing:border-box">
+<div style="background:#FFFFFF;border-radius:18px;padding:22px;box-shadow:0 1px 2px rgba(33,48,84,.06),0 6px 20px rgba(33,48,84,.06);display:flex;flex-direction:column;gap:12px;min-width:0;gap:16px">
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><h2 style="margin:0;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:26px;color:#213054">{{t.dbH}}</h2><span style="padding:3px 10px;border-radius:999px;border:1.5px dashed #8C8473;color:#5A5446;font-size:12px;font-weight:700;letter-spacing:.08em">{{t.dbSample}}</span></div>
+<p style="margin:0;color:#4A5266;font-size:16px">{{t.dbPrivate}}</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px">
+<div style="display:flex;flex-direction:column;gap:10px"><h3 style="margin:0;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:18px;color:#213054">{{t.dbMile}}</h3>
+<ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px"><sc-for list="{{dash.mile}}" as="m" hint-placeholder-count="6"><li style="display:flex;gap:12px;align-items:flex-start;font-size:15px"><span style="{{m.dot}}"></span><span style="display:flex;flex-direction:column"><span style="font-weight:700;color:#213054">{{m.name}}</span><span style="font-size:13px;color:#5A6378">{{m.when}}</span></span></li></sc-for></ol>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><h3 style="margin:0;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:18px;color:#213054">{{t.dbLearn}}</h3><span style="padding:4px 12px;border-radius:999px;background:#FBF4DE;color:#6E4F0B;font-weight:700;font-size:14px">{{dash.totalLabel}}</span></div>
+<p style="margin:0;font-size:14px;color:#5A6378">{{t.dbOptional}}</p>
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{dash.learn}}" as="l" hint-placeholder-count="3">
+<li style="display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:#F6F3EE;font-size:15px"><span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-weight:600;color:#213054">{{l.what}}</span><span style="font-size:13px;color:#5A6378">{{l.date}}<sc-if value="{{l.inst}}" hint-placeholder-val="{{false}}"> · {{t.dbFromInst}}</sc-if></span></span><span style="flex:0 0 auto;font-weight:700;color:#213054">{{l.hoursLabel}}</span></li>
+</sc-for>
+</ul>
+<sc-if value="{{dash.logClosed}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{dash.openLog}}" style="align-self:flex-start;min-height:44px;padding:0 18px;border:0;border-radius:12px;font:600 15px Roboto,sans-serif;cursor:pointer;background:#213054;color:#FFFFFF">+ {{t.dbLog}}</button></sc-if>
+<sc-if value="{{dash.logOpen}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:14px;border:1.5px solid #E6E2DA">
+<label style="display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px;color:#213054">{{t.dbWhat}}<input type="text" value="{{dash.lw}}" onChange="{{dash.setLw}}" style="min-height:44px;padding:0 12px;border:1.5px solid #D5CFC3;border-radius:10px;font:400 15px Roboto,sans-serif;color:#1B2333;background:#FFFFFF"></label>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<label style="display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px;color:#213054">{{t.dbHours}}<input type="number" min="0" step="0.5" value="{{dash.lh}}" onChange="{{dash.setLh}}" style="min-height:44px;padding:0 12px;border:1.5px solid #D5CFC3;border-radius:10px;font:400 15px Roboto,sans-serif;color:#1B2333;background:#FFFFFF"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px;color:#213054">{{t.dbDate}}<input type="date" value="{{dash.ld}}" onChange="{{dash.setLd}}" style="min-height:44px;padding:0 12px;border:1.5px solid #D5CFC3;border-radius:10px;font:400 15px Roboto,sans-serif;color:#1B2333;background:#FFFFFF"></label>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" onClick="{{dash.addLog}}" style="min-height:44px;padding:0 18px;border:0;border-radius:12px;font:600 15px Roboto,sans-serif;cursor:pointer;background:#213054;color:#FFFFFF">{{t.dbAdd}}</button><button type="button" onClick="{{dash.cancelLog}}" style="min-height:44px;padding:0 18px;border:0;border-radius:12px;font:600 15px Roboto,sans-serif;cursor:pointer;background:#F1ECE3;color:#213054">{{t.dbCancel}}</button></div>
+</div>
+</sc-if>
+</div>
+</div>
+</div>
+</section>
+
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{false}}">
+<div class="kp-toast" role="status" style="position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:12px;max-width:min(600px,calc(100% - 32px));padding:14px 20px;border-radius:14px;background:#213054;color:#FFFFFF;font-size:15px;box-shadow:0 16px 40px rgba(15,26,51,.35)">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#E5BB49" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+<span>{{toast}}</span>
+</div>
+</sc-if>
+
+</div>
+</script>
+<script type="text/x-dc" id="dc-logic" data-props='{"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: 0, formDone: [false, false, false, false], taskDone: [true, true, false, false], toast: '', lang: this.initialLang(), channel: 'email', learn: [{ k: 'Intro to Mosaic', h: 6, d: '2026-09', inst: true }, { k: 'phil', h: 12, d: '2026-10', inst: true }, { what: 'Reading: The Anabaptist Vision', h: 4, d: '2026-11-02', inst: false }], logOpen: false, lw: '', lh: '', ld: '' };
+  }
+  langs() {
+    return [
+      { code: 'en', name: 'English' },
+      { code: 'es', name: 'Español' },
+      { code: 'vi', name: 'Tiếng Việt' },
+      { code: 'id', name: 'Bahasa Indonesia' },
+      { code: 'ht', name: 'Kreyòl ayisyen' },
+      { code: 'zh-Hant', name: '繁體中文' }
+    ];
+  }
+  initialLang() {
+    let saved = null;
+    try { saved = window.localStorage.getItem('mosaic-portal-lang'); } catch (e) {}
+    if (saved) return saved;
+    return 'es';
+  }
+  dict() {
+    const en = {
+      myCred: 'My credentialing', navJourney: 'My journey', navDocs: 'Documents', navLearning: 'Learning', navMessages: 'Messages', lang: 'Language',
+      greet: 'GOOD EVENING, STEVE',
+      h1: 'Tomorrow the Ministerial Committee meets about your license.',
+      lead: 'The Credentials Committee recommended you on 23 November. Nothing more is needed from you before the meeting. Meanwhile, you can get your licensing documents ready below.',
+      toLicensing: 'to licensing', journeyH: 'Your journey', journeyNote: 'Credentialing covers licensing, then ordination',
+      nextH: 'Your next steps', nextNote: 'Tick things off as you go. Your credentialing team sees the same list.',
+      t0t: 'Credentialing profile and references', t0d: 'Submitted and reviewed',
+      t1t: 'Leadership assessment', t1d: 'Interviews, questionnaires and report',
+      t2t: 'Ministerial Committee decision', t2d: 'Meets 4 December — nothing needed from you',
+      t3t: 'Licensing documents', t3d: "Mentor, theological statement, congregation's letter, service",
+      done: 'Done', inProgress: 'In progress', t2tag: 'Dec 4',
+      eyebrow: 'FORM · SAVES AS YOU GO', docsH: 'Licensing documents',
+      docsNote: "What's needed for your License Toward Ordination. {n} of 4 sections complete.",
+      s0: 'Mentor', s1: 'Theological statement', s2: "Congregation's letter", s3: 'Licensing service',
+      s0p: 'You and the committee agree a pastoral mentor. They walk with you from licensing through to ordination.',
+      s1p: "Share your theology and how it fits with the Confession of Faith in a Mennonite Perspective and Mosaic's centering document.",
+      s2p: 'A letter from your congregation asking for your license. We can email them a link so they can upload it directly.',
+      s3p: 'Your license is recognised publicly, ideally in your own congregation.',
+      mentorName: "Mentor's name", mentorEmail: 'Email', mentorRole: 'Their congregation or role', mentorWhy: 'Why this person?',
+      mentorWhyHint: 'A few lines on how you know them and why they are a good fit.',
+      f1a: 'Your statement', f1b: 'Usually 2–4 pages. Write here or upload a document.', f1c: 'Or drop a Word or PDF file here', f1d: 'Choose file',
+      f2a: 'Congregation', f2b: 'Who should we ask?', f2c: "They'll get a secure upload link and a reminder after 7 days. You'll see it here when it arrives.",
+      f3a: 'Preferred date', f3b: 'Place', f3c: 'Anything else we should know?',
+      saved: 'Saved automatically', back: 'Back', saveCont: 'Save and continue', submit: 'Submit to credentialing team',
+      comingUp: 'Coming up', yourPeople: 'Your people', institute: 'Mosaic Institute',
+      minComm: 'Ministerial Committee', minCommD: 'Decision on your License Toward Ordination', licServ: 'Licensing service', licServD: 'Set the date in the form',
+      roleMarta: 'Associate Executive Minister · credentialing', roleLM: 'Your conference contact', mentorAdd: 'Add in licensing documents',
+      phil: 'Philadelphia in-person module', setByComm: 'Set by committee',
+      langNote: 'Your emails and reminders will also arrive in this language.', aiNote: 'AI draft translation · review pending',
+      savedToast: '{x} saved. Synced to your record.', sentToast: 'Sent. Your documents are with the credentialing team.', doneToast: 'Nice — marked done. Your credentialing team can see it.',
+      j: ['Enquiry', 'Application', 'Mosaic Institute', 'In person', 'Assessment', 'Credentials Committee', 'Ministerial Committee', 'Licensed', 'Ordination'],
+      w: ['2025', '2025', 'Intro to Mosaic', 'Philadelphia · Oct', 'Oct–Nov', 'Recommended 23 Nov', 'Tomorrow · 4 Dec', '3-year license', 'After licensing']
+    };
+    const es = {
+      myCred: 'Mi acreditación', navJourney: 'Mi camino', navDocs: 'Documentos', navLearning: 'Aprendizaje', navMessages: 'Mensajes', lang: 'Idioma',
+      greet: 'BUENAS NOCHES, STEVE',
+      h1: 'Mañana el Comité Ministerial se reúne para decidir sobre tu licencia.',
+      lead: 'El Comité de Credenciales te recomendó el 23 de noviembre. No necesitas hacer nada más antes de la reunión. Mientras tanto, puedes preparar abajo tus documentos de licencia.',
+      toLicensing: 'hacia la licencia', journeyH: 'Tu camino', journeyNote: 'La acreditación abarca la licencia y luego la ordenación',
+      nextH: 'Tus próximos pasos', nextNote: 'Marca cada paso al completarlo. Tu equipo de acreditación ve la misma lista.',
+      t0t: 'Perfil de acreditación y referencias', t0d: 'Enviado y revisado',
+      t1t: 'Evaluación de liderazgo', t1d: 'Entrevistas, cuestionarios e informe',
+      t2t: 'Decisión del Comité Ministerial', t2d: 'Se reúne el 4 de diciembre; no necesitas hacer nada',
+      t3t: 'Documentos de licencia', t3d: 'Mentor, declaración teológica, carta de la congregación, servicio',
+      done: 'Hecho', inProgress: 'En curso', t2tag: '4 dic',
+      eyebrow: 'FORMULARIO · SE GUARDA AUTOMÁTICAMENTE', docsH: 'Documentos de licencia',
+      docsNote: 'Lo necesario para tu Licencia hacia la Ordenación. {n} de 4 secciones completas.',
+      s0: 'Mentor', s1: 'Declaración teológica', s2: 'Carta de la congregación', s3: 'Servicio de licencia',
+      s0p: 'Tú y el comité acuerdan un mentor pastoral que te acompañará desde la licencia hasta la ordenación.',
+      s1p: 'Comparte tu teología y cómo se relaciona con la Confesión de Fe desde una Perspectiva Menonita y el documento central de Mosaic.',
+      s2p: 'Una carta de tu congregación solicitando tu licencia. Podemos enviarles un enlace para que la suban directamente.',
+      s3p: 'Tu licencia se reconoce públicamente, idealmente en tu propia congregación.',
+      mentorName: 'Nombre del mentor', mentorEmail: 'Correo electrónico', mentorRole: 'Su congregación o función', mentorWhy: '¿Por qué esta persona?',
+      mentorWhyHint: 'Unas líneas sobre cómo la conoces y por qué es una buena opción.',
+      f1a: 'Tu declaración', f1b: 'Normalmente de 2 a 4 páginas. Escribe aquí o sube un documento.', f1c: 'O arrastra aquí un archivo Word o PDF', f1d: 'Elegir archivo',
+      f2a: 'Congregación', f2b: '¿A quién debemos pedírsela?', f2c: 'Recibirán un enlace seguro para subirla y un recordatorio a los 7 días. La verás aquí cuando llegue.',
+      f3a: 'Fecha preferida', f3b: 'Lugar', f3c: '¿Algo más que debamos saber?',
+      saved: 'Guardado automáticamente', back: 'Atrás', saveCont: 'Guardar y continuar', submit: 'Enviar al equipo de acreditación',
+      comingUp: 'Próximamente', yourPeople: 'Tus contactos', institute: 'Instituto Mosaic',
+      minComm: 'Comité Ministerial', minCommD: 'Decisión sobre tu Licencia hacia la Ordenación', licServ: 'Servicio de licencia', licServD: 'Elige la fecha en el formulario',
+      roleMarta: 'Ministra Ejecutiva Asociada · acreditación', roleLM: 'Tu contacto en la conferencia', mentorAdd: 'Agrégalo en los documentos de licencia',
+      phil: 'Módulo presencial en Filadelfia', setByComm: 'Lo fija el comité',
+      langNote: 'Tus correos y recordatorios también llegarán en este idioma.', aiNote: 'Traducción preliminar con IA · pendiente de revisión',
+      savedToast: '{x}: guardado. Sincronizado con tu registro.', sentToast: 'Enviado. Tus documentos están con el equipo de acreditación.', doneToast: '¡Bien! Marcado como hecho. Tu equipo de acreditación lo verá.',
+      j: ['Consulta', 'Solicitud', 'Instituto Mosaic', 'Presencial', 'Evaluación', 'Comité de Credenciales', 'Comité Ministerial', 'Con licencia', 'Ordenación'],
+      w: ['2025', '2025', 'Intro to Mosaic', 'Filadelfia · oct', 'oct–nov', 'Recomendado 23 nov', 'Mañana · 4 dic', 'Licencia de 3 años', 'Después de la licencia']
+    };
+    const vi = {
+      myCred: 'Chứng nhận mục vụ của tôi', navJourney: 'Hành trình', navDocs: 'Tài liệu', navLearning: 'Học tập', navMessages: 'Tin nhắn', lang: 'Ngôn ngữ',
+      greet: 'CHÀO BUỔI TỐI, STEVE',
+      h1: 'Ngày mai Ủy ban Mục vụ sẽ họp về giấy phép của bạn.',
+      lead: 'Ủy ban Chứng nhận đã đề cử bạn vào ngày 23 tháng 11. Bạn không cần làm gì thêm trước cuộc họp. Trong lúc chờ đợi, bạn có thể chuẩn bị hồ sơ cấp phép bên dưới.',
+      toLicensing: 'đến cấp phép', journeyH: 'Hành trình của bạn', journeyNote: 'Chứng nhận gồm cấp phép, sau đó là phong chức',
+      nextH: 'Các bước tiếp theo', nextNote: 'Đánh dấu khi hoàn thành. Nhóm chứng nhận cũng thấy danh sách này.',
+      t0t: 'Hồ sơ chứng nhận và thư giới thiệu', t0d: 'Đã nộp và xem xét',
+      t1t: 'Đánh giá lãnh đạo', t1d: 'Phỏng vấn, bảng câu hỏi và báo cáo',
+      t2t: 'Quyết định của Ủy ban Mục vụ', t2d: 'Họp ngày 4 tháng 12 — bạn không cần làm gì',
+      t3t: 'Hồ sơ cấp phép', t3d: 'Người cố vấn, tuyên bố thần học, thư hội thánh, lễ cấp phép',
+      done: 'Xong', inProgress: 'Đang thực hiện', t2tag: '4/12',
+      eyebrow: 'BIỂU MẪU · TỰ ĐỘNG LƯU', docsH: 'Hồ sơ cấp phép',
+      docsNote: 'Những gì cần cho Giấy phép Hướng đến Phong chức. Đã hoàn thành {n}/4 phần.',
+      s0: 'Người cố vấn', s1: 'Tuyên bố thần học', s2: 'Thư của hội thánh', s3: 'Lễ cấp phép',
+      s0p: 'Bạn và ủy ban cùng chọn một người cố vấn mục vụ, đồng hành với bạn từ khi cấp phép đến khi phong chức.',
+      s1p: 'Chia sẻ thần học của bạn và sự liên hệ với Bản Tuyên xưng Đức tin theo Quan điểm Mennonite và văn kiện cốt lõi của Mosaic.',
+      s2p: 'Thư của hội thánh đề nghị cấp phép cho bạn. Chúng tôi có thể gửi cho họ đường dẫn để tải lên trực tiếp.',
+      s3p: 'Giấy phép của bạn được công nhận công khai, tốt nhất là tại hội thánh của bạn.',
+      mentorName: 'Tên người cố vấn', mentorEmail: 'Email', mentorRole: 'Hội thánh hoặc vai trò của họ', mentorWhy: 'Vì sao chọn người này?',
+      mentorWhyHint: 'Vài dòng về cách bạn quen biết họ và vì sao họ phù hợp.',
+      f1a: 'Tuyên bố của bạn', f1b: 'Thường dài 2–4 trang. Viết tại đây hoặc tải tài liệu lên.', f1c: 'Hoặc kéo thả tệp Word hoặc PDF vào đây', f1d: 'Chọn tệp',
+      f2a: 'Hội thánh', f2b: 'Chúng tôi nên liên hệ ai?', f2c: 'Họ sẽ nhận đường dẫn tải lên an toàn và lời nhắc sau 7 ngày. Bạn sẽ thấy thư ở đây khi đến.',
+      f3a: 'Ngày mong muốn', f3b: 'Địa điểm', f3c: 'Còn điều gì chúng tôi nên biết không?',
+      saved: 'Đã tự động lưu', back: 'Quay lại', saveCont: 'Lưu và tiếp tục', submit: 'Gửi đến nhóm chứng nhận',
+      comingUp: 'Sắp tới', yourPeople: 'Người đồng hành', institute: 'Học viện Mosaic',
+      minComm: 'Ủy ban Mục vụ', minCommD: 'Quyết định về Giấy phép Hướng đến Phong chức', licServ: 'Lễ cấp phép', licServD: 'Chọn ngày trong biểu mẫu',
+      roleMarta: 'Phó Mục sư Điều hành · chứng nhận', roleLM: 'Người liên lạc của bạn tại hội nghị', mentorAdd: 'Thêm trong hồ sơ cấp phép',
+      phil: 'Khóa học trực tiếp tại Philadelphia', setByComm: 'Do ủy ban quyết định',
+      langNote: 'Email và lời nhắc cũng sẽ được gửi bằng ngôn ngữ này.', aiNote: 'Bản dịch nháp bằng AI · đang chờ kiểm duyệt',
+      savedToast: 'Đã lưu: {x}. Đã đồng bộ với hồ sơ.', sentToast: 'Đã gửi. Hồ sơ của bạn đã đến nhóm chứng nhận.', doneToast: 'Tốt lắm — đã đánh dấu hoàn thành. Nhóm chứng nhận sẽ thấy.',
+      j: ['Tìm hiểu', 'Đơn đăng ký', 'Học viện Mosaic', 'Học trực tiếp', 'Đánh giá', 'Ủy ban Chứng nhận', 'Ủy ban Mục vụ', 'Được cấp phép', 'Phong chức'],
+      w: ['2025', '2025', 'Intro to Mosaic', 'Philadelphia · T10', 'T10–T11', 'Đề cử 23/11', 'Ngày mai · 4/12', 'Giấy phép 3 năm', 'Sau thời gian cấp phép']
+    };
+    const id = {
+      myCred: 'Kredensial saya', navJourney: 'Perjalanan saya', navDocs: 'Dokumen', navLearning: 'Pembelajaran', navMessages: 'Pesan', lang: 'Bahasa',
+      greet: 'SELAMAT MALAM, STEVE',
+      h1: 'Besok Komite Pelayanan bertemu untuk membahas lisensi Anda.',
+      lead: 'Komite Kredensial merekomendasikan Anda pada 23 November. Tidak ada yang perlu Anda lakukan sebelum rapat. Sementara itu, Anda dapat menyiapkan dokumen lisensi di bawah ini.',
+      toLicensing: 'menuju lisensi', journeyH: 'Perjalanan Anda', journeyNote: 'Kredensial mencakup lisensi, lalu penahbisan',
+      nextH: 'Langkah berikutnya', nextNote: 'Centang setiap langkah yang selesai. Tim kredensial melihat daftar yang sama.',
+      t0t: 'Profil kredensial dan referensi', t0d: 'Sudah dikirim dan ditinjau',
+      t1t: 'Asesmen kepemimpinan', t1d: 'Wawancara, kuesioner, dan laporan',
+      t2t: 'Keputusan Komite Pelayanan', t2d: 'Rapat 4 Desember — tidak ada yang perlu Anda lakukan',
+      t3t: 'Dokumen lisensi', t3d: 'Mentor, pernyataan teologis, surat jemaat, ibadah',
+      done: 'Selesai', inProgress: 'Sedang berjalan', t2tag: '4 Des',
+      eyebrow: 'FORMULIR · TERSIMPAN OTOMATIS', docsH: 'Dokumen lisensi',
+      docsNote: 'Yang diperlukan untuk Lisensi Menuju Penahbisan. {n} dari 4 bagian selesai.',
+      s0: 'Mentor', s1: 'Pernyataan teologis', s2: 'Surat jemaat', s3: 'Ibadah lisensi',
+      s0p: 'Anda dan komite menyepakati seorang mentor pastoral yang mendampingi Anda dari lisensi hingga penahbisan.',
+      s1p: 'Bagikan teologi Anda dan kaitannya dengan Pengakuan Iman dalam Perspektif Mennonite serta dokumen inti Mosaic.',
+      s2p: 'Surat dari jemaat Anda yang meminta lisensi Anda. Kami dapat mengirimkan tautan agar mereka mengunggahnya langsung.',
+      s3p: 'Lisensi Anda diakui secara terbuka, sebaiknya di jemaat Anda sendiri.',
+      mentorName: 'Nama mentor', mentorEmail: 'Email', mentorRole: 'Jemaat atau peran mereka', mentorWhy: 'Mengapa orang ini?',
+      mentorWhyHint: 'Beberapa kalimat tentang bagaimana Anda mengenalnya dan mengapa ia cocok.',
+      f1a: 'Pernyataan Anda', f1b: 'Biasanya 2–4 halaman. Tulis di sini atau unggah dokumen.', f1c: 'Atau seret berkas Word atau PDF ke sini', f1d: 'Pilih berkas',
+      f2a: 'Jemaat', f2b: 'Kepada siapa kami harus meminta?', f2c: 'Mereka akan menerima tautan unggah yang aman dan pengingat setelah 7 hari. Anda akan melihatnya di sini saat tiba.',
+      f3a: 'Tanggal pilihan', f3b: 'Tempat', f3c: 'Ada hal lain yang perlu kami ketahui?',
+      saved: 'Tersimpan otomatis', back: 'Kembali', saveCont: 'Simpan dan lanjutkan', submit: 'Kirim ke tim kredensial',
+      comingUp: 'Akan datang', yourPeople: 'Pendamping Anda', institute: 'Institut Mosaic',
+      minComm: 'Komite Pelayanan', minCommD: 'Keputusan tentang Lisensi Menuju Penahbisan', licServ: 'Ibadah lisensi', licServD: 'Tentukan tanggal di formulir',
+      roleMarta: 'Wakil Pendeta Eksekutif · kredensial', roleLM: 'Kontak konferensi Anda', mentorAdd: 'Tambahkan di dokumen lisensi',
+      phil: 'Modul tatap muka di Philadelphia', setByComm: 'Ditentukan komite',
+      langNote: 'Email dan pengingat juga akan dikirim dalam bahasa ini.', aiNote: 'Terjemahan awal oleh AI · menunggu peninjauan',
+      savedToast: '{x} tersimpan. Disinkronkan ke catatan Anda.', sentToast: 'Terkirim. Dokumen Anda sudah diterima tim kredensial.', doneToast: 'Bagus — ditandai selesai. Tim kredensial dapat melihatnya.',
+      j: ['Pertanyaan awal', 'Pendaftaran', 'Institut Mosaic', 'Tatap muka', 'Asesmen', 'Komite Kredensial', 'Komite Pelayanan', 'Berlisensi', 'Penahbisan'],
+      w: ['2025', '2025', 'Intro to Mosaic', 'Philadelphia · Okt', 'Okt–Nov', 'Direkomendasikan 23 Nov', 'Besok · 4 Des', 'Lisensi 3 tahun', 'Setelah lisensi']
+    };
+    const ht = {
+      myCred: 'Kalifikasyon mwen', navJourney: 'Chemen mwen', navDocs: 'Dokiman', navLearning: 'Aprantisaj', navMessages: 'Mesaj', lang: 'Lang',
+      greet: 'BONSWA, STEVE',
+      h1: 'Demen Komite Ministè a ap rankontre sou lisans ou.',
+      lead: 'Komite Kalifikasyon an te rekòmande w 23 novanm. Ou pa bezwen fè anyen ankò anvan reyinyon an. Pandan tan sa a, ou ka prepare dokiman lisans ou yo anba a.',
+      toLicensing: 'pou rive nan lisans', journeyH: 'Chemen ou', journeyNote: 'Kalifikasyon gen ladan l lisans, epi òdinasyon',
+      nextH: 'Pwochen etap ou yo', nextNote: 'Make chak etap lè w fini. Ekip kalifikasyon an wè menm lis la.',
+      t0t: 'Pwofil kalifikasyon ak referans', t0d: 'Voye epi revize',
+      t1t: 'Evalyasyon lidèchip', t1d: 'Entèvyou, kesyonè ak rapò',
+      t2t: 'Desizyon Komite Ministè a', t2d: 'Reyinyon 4 desanm — ou pa bezwen fè anyen',
+      t3t: 'Dokiman lisans', t3d: 'Mantò, deklarasyon teyolojik, lèt kongregasyon, sèvis',
+      done: 'Fini', inProgress: 'Ap fèt', t2tag: '4 des',
+      eyebrow: 'FÒMILÈ · SOVE OTOMATIKMAN', docsH: 'Dokiman lisans',
+      docsNote: 'Sa ki nesesè pou Lisans pou Òdinasyon ou. {n} sou 4 seksyon fini.',
+      s0: 'Mantò', s1: 'Deklarasyon teyolojik', s2: 'Lèt kongregasyon an', s3: 'Sèvis lisans',
+      s0p: 'Ou menm ak komite a dakò sou yon mantò pastoral ki ap mache avè w depi lisans rive nan òdinasyon.',
+      s1p: 'Pataje teyoloji w ak kijan li konekte ak Konfesyon Lafwa nan yon Pèspektiv Menonit ak dokiman santral Mosaic la.',
+      s2p: 'Yon lèt kongregasyon w ki mande lisans ou. Nou ka voye yon lyen ba yo pou yo telechaje l dirèkteman.',
+      s3p: 'Lisans ou rekonèt piblikman, sitou nan pwòp kongregasyon w.',
+      mentorName: 'Non mantò a', mentorEmail: 'Imèl', mentorRole: 'Kongregasyon oswa wòl li', mentorWhy: 'Poukisa moun sa a?',
+      mentorWhyHint: 'Kèk liy sou kijan w konnen l ak poukisa li bon pou wòl sa a.',
+      f1a: 'Deklarasyon ou', f1b: 'Anjeneral 2–4 paj. Ekri isit la oswa telechaje yon dokiman.', f1c: 'Oswa depoze yon fichye Word oswa PDF isit la', f1d: 'Chwazi fichye',
+      f2a: 'Kongregasyon', f2b: 'Kilès pou nou mande?', f2c: 'Y ap resevwa yon lyen sekirize pou telechaje l ak yon rapèl apre 7 jou. W ap wè l isit la lè l rive.',
+      f3a: 'Dat ou prefere', f3b: 'Kote', f3c: 'Èske gen lòt bagay nou ta dwe konnen?',
+      saved: 'Sove otomatikman', back: 'Retounen', saveCont: 'Sove epi kontinye', submit: 'Voye bay ekip kalifikasyon an',
+      comingUp: 'K ap vini', yourPeople: 'Moun ki avè w', institute: 'Enstiti Mosaic',
+      minComm: 'Komite Ministè', minCommD: 'Desizyon sou Lisans pou Òdinasyon ou', licServ: 'Sèvis lisans', licServD: 'Chwazi dat la nan fòmilè a',
+      roleMarta: 'Minis Egzekitif Asosye · kalifikasyon', roleLM: 'Kontak ou nan konferans lan', mentorAdd: 'Ajoute l nan dokiman lisans yo',
+      phil: 'Modil an pèsòn nan Filadèlfi', setByComm: 'Komite a ap fikse l',
+      langNote: 'Imèl ak rapèl ou yo ap vini nan lang sa a tou.', aiNote: 'Premye tradiksyon pa AI · ap tann revizyon',
+      savedToast: '{x} sove. Senkronize ak dosye w.', sentToast: 'Voye. Dokiman w yo nan men ekip kalifikasyon an.', doneToast: 'Bravo — make kòm fini. Ekip kalifikasyon an ka wè l.',
+      j: ['Demann', 'Aplikasyon', 'Enstiti Mosaic', 'An pèsòn', 'Evalyasyon', 'Komite Kalifikasyon', 'Komite Ministè', 'Gen lisans', 'Òdinasyon'],
+      w: ['2025', '2025', 'Intro to Mosaic', 'Filadèlfi · okt', 'okt–nov', 'Rekòmande 23 nov', 'Demen · 4 des', 'Lisans 3 an', 'Apre lisans']
+    };
+    const zh = {
+      myCred: '我的資格認證', navJourney: '我的歷程', navDocs: '文件', navLearning: '學習', navMessages: '訊息', lang: '語言',
+      greet: '晚安，STEVE',
+      h1: '明天事工委員會將開會討論您的執照。',
+      lead: '資格審查委員會已於11月23日推薦您。會議前您無需再做任何事。同時，您可以在下方準備執照文件。',
+      toLicensing: '邁向執照', journeyH: '您的歷程', journeyNote: '資格認證包括執照，之後是按立',
+      nextH: '您的下一步', nextNote: '完成後請勾選。資格認證團隊也會看到同一份清單。',
+      t0t: '資格認證檔案與推薦信', t0d: '已提交並審閱',
+      t1t: '領導力評估', t1d: '面談、問卷與報告',
+      t2t: '事工委員會決定', t2d: '12月4日開會——您無需做任何事',
+      t3t: '執照文件', t3d: '導師、神學聲明、教會推薦信、執照禮',
+      done: '已完成', inProgress: '進行中', t2tag: '12月4日',
+      eyebrow: '表單 · 自動儲存', docsH: '執照文件',
+      docsNote: '申請「邁向按立執照」所需資料。已完成 {n}/4 部分。',
+      s0: '導師', s1: '神學聲明', s2: '教會推薦信', s3: '執照禮',
+      s0p: '您與委員會共同選定一位牧養導師，從執照到按立一路陪伴您。',
+      s1p: '分享您的神學觀點，以及它與《門諾觀點信仰告白》和 Mosaic 核心文件的關係。',
+      s2p: '由您的教會提出的執照申請信。我們可以寄送連結，讓他們直接上傳。',
+      s3p: '您的執照將公開確認，最好在您自己的教會舉行。',
+      mentorName: '導師姓名', mentorEmail: '電子郵件', mentorRole: '其所屬教會或職分', mentorWhy: '為何選擇這位？',
+      mentorWhyHint: '簡述您如何認識對方，以及為何合適。',
+      f1a: '您的聲明', f1b: '通常為2至4頁。可直接撰寫或上傳文件。', f1c: '或將 Word／PDF 檔案拖放至此', f1d: '選擇檔案',
+      f2a: '教會', f2b: '我們應向誰索取？', f2c: '對方會收到安全的上傳連結，並在7天後收到提醒。收到後您會在此看到。',
+      f3a: '偏好日期', f3b: '地點', f3c: '還有其他需要我們知道的嗎？',
+      saved: '已自動儲存', back: '返回', saveCont: '儲存並繼續', submit: '提交給資格認證團隊',
+      comingUp: '即將到來', yourPeople: '您的聯絡人', institute: 'Mosaic 學院',
+      minComm: '事工委員會', minCommD: '關於您「邁向按立執照」的決定', licServ: '執照禮', licServD: '請在表單中選擇日期',
+      roleMarta: '副執行牧師 · 資格認證', roleLM: '您在聯會的聯絡人', mentorAdd: '請在執照文件中新增',
+      phil: '費城實體課程', setByComm: '由委員會指定',
+      langNote: '您的電子郵件與提醒也會以此語言寄送。', aiNote: 'AI 初稿翻譯 · 待審閱',
+      savedToast: '已儲存「{x}」，並同步至您的紀錄。', sentToast: '已送出。您的文件已交給資格認證團隊。', doneToast: '很好——已標記完成，資格認證團隊也會看到。',
+      j: ['詢問', '申請', 'Mosaic 學院', '實體課程', '評估', '資格審查委員會', '事工委員會', '已獲執照', '按立'],
+      w: ['2025', '2025', 'Intro to Mosaic', '費城 · 10月', '10–11月', '11月23日推薦', '明天 · 12月4日', '三年執照', '執照期後']
+    };
+    const DB = {"en": {"dbLearn": "Learning this year", "dbOptional": "Optional — a personal record for continuing education, not a target.", "dbLog": "Log learning", "dbWhat": "What did you learn?", "dbHours": "Hours", "dbDate": "Date", "dbAdd": "Add", "dbCancel": "Cancel", "dbFromInst": "from Mosaic Institute", "dbTotal": "{n} hours this year", "dbLogged": "Added to your learning record.", "dbH": "My journey so far", "dbSample": "SAMPLE DATA", "dbPrivate": "Just for you — never compared with anyone else.", "dbMile": "Milestones reached"}, "es": {"dbLearn": "Aprendizaje este año", "dbOptional": "Opcional: un registro personal de formación continua, no una meta.", "dbLog": "Registrar aprendizaje", "dbWhat": "¿Qué aprendiste?", "dbHours": "Horas", "dbDate": "Fecha", "dbAdd": "Añadir", "dbCancel": "Cancelar", "dbFromInst": "del Instituto Mosaic", "dbTotal": "{n} horas este año", "dbLogged": "Añadido a tu registro de aprendizaje.", "dbH": "Mi camino hasta ahora", "dbSample": "DATOS DE EJEMPLO", "dbPrivate": "Solo para ti: nunca se compara con nadie.", "dbMile": "Hitos alcanzados"}, "vi": {"dbLearn": "Học tập năm nay", "dbOptional": "Không bắt buộc — hồ sơ cá nhân cho việc học liên tục, không phải chỉ tiêu.", "dbLog": "Ghi lại việc học", "dbWhat": "Bạn đã học gì?", "dbHours": "Số giờ", "dbDate": "Ngày", "dbAdd": "Thêm", "dbCancel": "Hủy", "dbFromInst": "từ Học viện Mosaic", "dbTotal": "{n} giờ trong năm nay", "dbLogged": "Đã thêm vào hồ sơ học tập của bạn.", "dbH": "Hành trình của tôi đến nay", "dbSample": "DỮ LIỆU MẪU", "dbPrivate": "Chỉ dành cho bạn — không bao giờ so sánh với ai.", "dbMile": "Các cột mốc đã đạt"}, "id": {"dbLearn": "Pembelajaran tahun ini", "dbOptional": "Opsional — catatan pribadi untuk pendidikan berkelanjutan, bukan target.", "dbLog": "Catat pembelajaran", "dbWhat": "Apa yang Anda pelajari?", "dbHours": "Jam", "dbDate": "Tanggal", "dbAdd": "Tambah", "dbCancel": "Batal", "dbFromInst": "dari Institut Mosaic", "dbTotal": "{n} jam tahun ini", "dbLogged": "Ditambahkan ke catatan pembelajaran Anda.", "dbH": "Perjalanan saya sejauh ini", "dbSample": "DATA CONTOH", "dbPrivate": "Hanya untuk Anda — tidak pernah dibandingkan dengan siapa pun.", "dbMile": "Tonggak yang tercapai"}, "ht": {"dbLearn": "Aprantisaj ane sa a", "dbOptional": "Opsyonèl — yon dosye pèsonèl pou fòmasyon kontinyèl, pa yon objektif.", "dbLog": "Anrejistre aprantisaj", "dbWhat": "Kisa ou te aprann?", "dbHours": "Èdtan", "dbDate": "Dat", "dbAdd": "Ajoute", "dbCancel": "Anile", "dbFromInst": "nan Enstiti Mosaic", "dbTotal": "{n} èdtan ane sa a", "dbLogged": "Ajoute nan dosye aprantisaj ou.", "dbH": "Chemen mwen jiskaprezan", "dbSample": "DONE EGZANP", "dbPrivate": "Se pou ou sèlman — yo pa janm konpare l ak pèsonn.", "dbMile": "Etap enpòtan ou fin pase"}, "zh": {"dbLearn": "今年的學習", "dbOptional": "選填——持續進修的個人紀錄，而非指標。", "dbLog": "記錄學習", "dbWhat": "您學了什麼？", "dbHours": "時數", "dbDate": "日期", "dbAdd": "新增", "dbCancel": "取消", "dbFromInst": "來自 Mosaic 學院", "dbTotal": "今年共 {n} 小時", "dbLogged": "已加入您的學習紀錄。", "dbH": "我的歷程至今", "dbSample": "範例資料", "dbPrivate": "僅供您本人查看——絕不與他人比較。", "dbMile": "已達成的里程碑"}};
+    [[en, 'en'], [es, 'es'], [vi, 'vi'], [id, 'id'], [ht, 'ht'], [zh, 'zh']].forEach(p => Object.assign(p[0], DB[p[1]]));
+    return { en: en, es: es, vi: vi, id: id, ht: ht, 'zh-Hant': zh };
+  }
+  flash(msg) {
+    this.setState({ toast: msg });
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ toast: '' }), 3200);
+  }
+  componentWillUnmount() { clearTimeout(this._t); }
+  learnDash(t) {
+    const self = this;
+    const st = this.state;
+    const items = st.learn.map(l => ({
+      what: l.k ? (l.k === 'phil' ? t.phil : l.k) : l.what,
+      hoursLabel: l.h + ' h', date: l.d || '', inst: !!l.inst
+    }));
+    const total = st.learn.reduce((a, l) => a + (Number(l.h) || 0), 0);
+    return {
+      learn: items,
+      totalLabel: t.dbTotal.replace('{n}', String(Math.round(total * 10) / 10)),
+      logOpen: !!st.logOpen, logClosed: !st.logOpen,
+      lw: st.lw, lh: st.lh, ld: st.ld,
+      setLw: (e) => self.setState({ lw: e && e.target ? e.target.value : '' }),
+      setLh: (e) => self.setState({ lh: e && e.target ? e.target.value : '' }),
+      setLd: (e) => self.setState({ ld: e && e.target ? e.target.value : '' }),
+      openLog: () => self.setState({ logOpen: true }),
+      cancelLog: () => self.setState({ logOpen: false, lw: '', lh: '', ld: '' }),
+      addLog: () => {
+        const h = parseFloat(self.state.lh);
+        if (!self.state.lw || !(h > 0)) return;
+        self.setState({ learn: self.state.learn.concat([{ what: self.state.lw, h: h, d: self.state.ld || '', inst: false }]), logOpen: false, lw: '', lh: '', ld: '' });
+        self.flash(t.dbLogged);
+      }
+    };
+  }
+  dash(t) {
+    const L = this.learnDash(t);
+    const COLORS = ['#B891C2', '#68B0AB', '#E5BB49', '#2F7A5E', '#7A4E8A', '#3F5A96'];
+    L.mile = COLORS.map((c, i) => ({ name: t.j[i], when: t.w[i], dot: 'flex:0 0 auto;width:14px;height:14px;border-radius:50%;margin-top:4px;background:' + c }));
+    return L;
+  }
+  renderVals() {
+    const st = this.state;
+    const self = this;
+    const D = this.dict();
+    const t = Object.assign({}, D.en, D[st.lang] || {});
+    const COLORS = ['#B891C2', '#68B0AB', '#E5BB49', '#2F7A5E', '#7A4E8A', '#3F5A96', '#1F5C57', '#213054', '#D9A73A'];
+    const CUR = 6;
+    const journey = COLORS.map((c, i) => ({
+      name: t.j[i], when: t.w[i], num: i + 1,
+      done: i < CUR, current: i === CUR, todo: i > CUR,
+      dotStyle: 'position:relative;z-index:1;width:36px;height:36px;border-radius:50%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;' +
+        (i < CUR ? 'background:' + c + ';border:3px solid ' + c :
+         i === CUR ? 'background:' + c + ';border:3px solid ' + c + ';box-shadow:0 0 0 7px rgba(31,92,87,.18)' :
+         'background:#FFFFFF;border:3px solid #DCD6CA'),
+      lineStyle: 'position:absolute;top:17px;left:' + (i === 0 ? '50%' : '0') + ';right:' + (i === COLORS.length - 1 ? '50%' : '0') + ';height:3px;background:' + (i < CUR ? '#2F7A5E' : '#E6E2DA'),
+      labelStyle: 'font-size:14px;line-height:1.25;' + (i === CUR ? 'font-weight:700;color:#1F5C57' : i < CUR ? 'font-weight:600;color:#213054' : 'font-weight:600;color:#7A8194')
+    }));
+
+    const doneSteps = st.formDone.filter(Boolean).length;
+    const frac = Math.min(1, (CUR + doneSteps / 4 * 0.6) / 7);
+
+    const T = [
+      { title: t.t0t, detail: t.t0d, tag: t.done },
+      { title: t.t1t, detail: t.t1d, tag: t.done },
+      { title: t.t2t, detail: t.t2d, tag: t.t2tag },
+      { title: t.t3t, detail: t.t3d, tag: t.inProgress }
+    ];
+    const tasks = T.map((x, k) => {
+      const d = st.taskDone[k];
+      return {
+        title: x.title, detail: x.detail, tag: d ? t.done : x.tag, done: d, aria: d ? 'true' : 'false',
+        rowStyle: 'display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;background:' + (d ? '#F6F3EE' : '#FFFFFF') + ';border:1.5px solid ' + (d ? 'transparent' : '#ECE6DA'),
+        boxStyle: 'flex:0 0 auto;width:30px;height:30px;border-radius:9px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;border:2.5px solid ' + (d ? '#2F7A5E' : '#B7AE9D') + ';background:' + (d ? '#2F7A5E' : '#FFFFFF'),
+        titleStyle: 'font-weight:700;font-size:16px;' + (d ? 'color:#5A6378' : 'color:#213054'),
+        tagStyle: 'flex:0 0 auto;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700;' + (d ? 'background:#E4F1EB;color:#1F4D3B' : k === 2 ? 'background:#E2F0EE;color:#1F5C57' : 'background:#FBF4DE;color:#6E4F0B'),
+        toggle: () => {
+          const td = st.taskDone.slice(); td[k] = !d;
+          self.setState({ taskDone: td });
+          if (!d) self.flash(t.doneToast);
+        }
+      };
+    });
+
+    const NAMES = [t.s0, t.s1, t.s2, t.s3];
+    const steps = NAMES.map((n, i) => ({
+      name: n, num: i + 1, done: st.formDone[i], notDone: !st.formDone[i], aria: i === st.step ? 'step' : 'false',
+      tabStyle: i === st.step ? 'background:#213054;color:#FFFFFF' : 'background:transparent;color:#213054',
+      numStyle: 'flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;' +
+        (st.formDone[i] ? 'background:#2F7A5E;color:#FFFFFF' : i === st.step ? 'background:#E5BB49;color:#213054' : 'background:#F1ECE3;color:#213054'),
+      go: () => self.setState({ step: i })
+    }));
+
+    const CH = {
+      en: { h: 'How we reach you', note: 'Reminders and updates come this way, in your language.', email: 'Email', whatsapp: 'WhatsApp', sms: 'SMS', toast: 'Got it — reminders will come by {x}.' },
+      es: { h: 'Cómo te contactamos', note: 'Los recordatorios y novedades te llegarán por aquí, en tu idioma.', email: 'Correo', whatsapp: 'WhatsApp', sms: 'SMS', toast: 'Listo: los recordatorios llegarán por {x}.' },
+      vi: { h: 'Cách chúng tôi liên lạc', note: 'Lời nhắc và cập nhật sẽ được gửi qua kênh này, bằng ngôn ngữ của bạn.', email: 'Email', whatsapp: 'WhatsApp', sms: 'SMS', toast: 'Đã lưu — lời nhắc sẽ được gửi qua {x}.' },
+      id: { h: 'Cara kami menghubungi Anda', note: 'Pengingat dan kabar terbaru akan dikirim lewat sini, dalam bahasa Anda.', email: 'Email', whatsapp: 'WhatsApp', sms: 'SMS', toast: 'Siap — pengingat akan dikirim lewat {x}.' },
+      ht: { h: 'Kijan nou kontakte w', note: 'Rapèl ak nouvèl ap vin pa chemen sa a, nan lang ou.', email: 'Imèl', whatsapp: 'WhatsApp', sms: 'SMS', toast: 'Dakò — rapèl yo ap vini pa {x}.' },
+      'zh-Hant': { h: '聯絡方式', note: '提醒與最新消息將透過此方式，以您的語言寄送。', email: '電子郵件', whatsapp: 'WhatsApp', sms: '簡訊', toast: '好的——提醒將透過{x}寄送。' }
+    };
+    const ch = CH[st.lang] || CH.en;
+    const channels = ['email', 'whatsapp', 'sms'].map(k => ({
+      label: ch[k], aria: st.channel === k ? 'true' : 'false',
+      style: 'flex:1 1 0;justify-content:center;' + (st.channel === k ? 'background:#213054;color:#FFFFFF' : 'color:#213054'),
+      pick: () => { self.setState({ channel: k }); self.flash(ch.toast.replace('{x}', ch[k])); }
+    }));
+    return {
+      ch: ch,
+      channels: channels,
+      t: t,
+      dash: this.dash(t),
+      langCode: st.lang,
+      langs: this.langs(),
+      notEnglish: st.lang !== 'en',
+      setLang: (e) => {
+        const v = e && e.target ? e.target.value : 'en';
+        try { window.localStorage.setItem('mosaic-portal-lang', v); } catch (err) {}
+        self.setState({ lang: v });
+        const nt = Object.assign({}, D.en, D[v] || {});
+        self.flash(nt.langNote);
+      },
+      journey: journey,
+      overallPct: Math.round(frac * 100) + '%',
+      overallRing: (frac * 314.16).toFixed(1) + ' 314.16',
+      tasks: tasks,
+      steps: steps,
+      docsNote: t.docsNote.replace('{n}', String(doneSteps)),
+      isStep0: st.step === 0, isStep1: st.step === 1, isStep2: st.step === 2, isStep3: st.step === 3,
+      hasPrev: st.step > 0,
+      nextLabel: st.step === 3 ? t.submit : t.saveCont,
+      prev: () => self.setState({ step: Math.max(0, st.step - 1) }),
+      saveNext: () => {
+        const fd = st.formDone.slice(); fd[st.step] = true;
+        if (st.step === 3) {
+          self.setState({ formDone: fd });
+          self.flash(t.sentToast);
+        } else {
+          self.setState({ formDone: fd, step: st.step + 1 });
+          self.flash(t.savedToast.replace('{x}', NAMES[st.step]));
+        }
+      },
+      hasToast: !!st.toast,
+      toast: st.toast
+    };
+  }
+}
+</script>
+<script src="assets/morphdom-umd.min.js"></script>
+<script src="assets/dc-lite.js"></script>
+</body>
+</html>

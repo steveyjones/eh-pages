@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How data is protected · Mosaic demo</title>
+<link rel="icon" type="image/svg+xml" href="assets/mosaic-favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&amp;family=Roboto:wght@400;500;700&amp;family=Fraunces:opsz,wght@9..144,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F3EE}
+a{color:#213054}
+.ds-card{background:#FFFFFF;border-radius:18px;padding:24px;box-shadow:0 1px 2px rgba(33,48,84,.06),0 6px 20px rgba(33,48,84,.06);display:flex;flex-direction:column;gap:10px;min-width:0}
+.ds-h{margin:0;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:19px;color:#213054}
+.ds-ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.ds-t{width:100%;border-collapse:separate;border-spacing:0;font-size:15px}
+.ds-t th,.ds-t td{padding:12px 14px;text-align:left;border-bottom:1px solid #EFEBE3}
+.ds-t th{font:700 13px 'Josefin Sans',sans-serif;letter-spacing:.08em;color:#5A6378;background:#F6F3EE}
+</style>
+<style>
+.mdb{position:sticky;top:0;z-index:2147483000;display:flex;align-items:center;gap:14px;height:46px;padding:0 16px;
+background:#FFFFFF;border-bottom:1px solid #E2DCD0;box-shadow:0 1px 6px rgba(33,48,84,.06);
+font:500 14px/1 Roboto,system-ui,-apple-system,'Segoe UI',sans-serif;color:#213054;box-sizing:border-box}
+.mdb *{box-sizing:border-box}
+.mdb a{color:#213054;text-decoration:none}
+.mdb-brand{display:flex;align-items:center;gap:8px;font:700 13px 'Josefin Sans',sans-serif;letter-spacing:.18em}
+.mdb-brand img{width:24px;height:24px;display:block}
+.mdb-tag{padding:3px 8px;border-radius:999px;border:1.5px dashed #8C8473;color:#5A5446;font-size:11px;font-weight:700;letter-spacing:.08em}
+.mdb-title{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.mdb-sp{flex:1 1 auto}
+.mdb-menu{position:relative}
+.mdb-menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:8px;background:#F1ECE3;font-weight:700}
+.mdb-menu summary::-webkit-details-marker{display:none}
+.mdb-menu[open] summary{background:#213054;color:#FFFFFF}
+.mdb-panel{position:absolute;right:0;top:40px;width:300px;max-height:75vh;overflow:auto;background:#FFFFFF;border-radius:12px;
+box-shadow:0 18px 40px rgba(15,26,51,.25);padding:10px}
+.mdb-panel p{margin:8px 8px 4px;font:700 11px 'Josefin Sans',sans-serif;letter-spacing:.14em;color:#5A6378}
+.mdb-panel a{display:block;padding:9px 10px;border-radius:8px;font-weight:500}
+.mdb-panel a:hover,.mdb-panel a[aria-current]{background:#F6F3EE}
+.mdb-back{display:flex;align-items:center;height:34px;padding:0 12px;border-radius:8px;font-weight:700;border:1.5px solid #213054}
+.mdb a:focus-visible,.mdb summary:focus-visible{outline:3px solid #E5BB49;outline-offset:2px}
+@media (max-width:640px){.mdb-tag,.mdb-title{display:none}.mdb-back span{display:none}}
+</style>
+</head>
+<body>
+<div class="mdb" role="navigation" aria-label="Demo pages"><a class="mdb-brand" href="index.html"><img src="assets/mosaic-mark-color.svg" alt="">MOSAIC</a><span class="mdb-tag">DEMO · SAMPLE DATA</span><span class="mdb-title">How data is protected</span><span class="mdb-sp"></span><details class="mdb-menu"><summary>All pages ▾</summary><div class="mdb-panel"><p>PORTALS</p><a href="credentialing.html">Credentialing manager</a><a href="candidate.html">Candidate portal</a><a href="coaching.html">Leadership minister</a><a href="ministry-hub.html">Ministry Hub</a><a href="oversight.html">Oversight (Marta)</a><p>LEARNING</p><a href="learning.html">Mosaic Institute</a><p>TRUST &amp; SAFETY</p><a href="data-protection.html" aria-current="page">How data is protected</a><p>WEBSITE CONCEPTS</p><a href="concept-a.html">Concept A — Gathered</a><a href="concept-b.html">Concept B — Many Voices</a><a href="concept-c.html">Concept C — Pathways</a><a href="living-mosaic.html">Living mosaic</a></div></details><a class="mdb-back" href="index.html">←<span>&nbsp;All demos</span></a></div>
+<div id="dc-root-wrap"><div id="dc-root"></div></div>
+<script type="text/x-dc-template" id="dc-tpl">
+<div style="min-height:100vh;background:#F6F3EE;font-family:Roboto,sans-serif;color:#1B2333;font-size:16px;line-height:1.5">
+
+<section style="background:#213054;color:#FFFFFF">
+<div style="max-width:1200px;margin:0 auto;padding:44px 24px 40px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px">
+<p style="margin:0;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:14px;letter-spacing:.22em;color:#E5BB49">TRUST &amp; SAFETY</p>
+<h1 style="margin:0;font-family:Fraunces,serif;font-weight:400;font-size:44px;line-height:1.12">How pastors' data is kept safe</h1>
+<p style="margin:0;max-width:760px;font-size:18px;color:#D7DCE8">Credentialing, coaching and safeguarding records are some of the most sensitive things a conference holds. Security is designed in from the first table, not added later.</p>
+</div>
+</section>
+
+<div style="max-width:1200px;margin:0 auto;padding:32px 24px 64px;box-sizing:border-box;display:flex;flex-direction:column;gap:24px">
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px">
+<div class="ds-card"><span class="ds-ic" style="background:#E6E9F2"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#213054" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></span><h2 class="ds-h">Secure sign-in</h2><p style="margin:0;color:#4A5266">Two-factor sign-in for staff and leadership ministers. One-tap email links for pastors who prefer no passwords.</p></div>
+<div class="ds-card"><span class="ds-ic" style="background:#F1E8F4"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#7A4E8A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg></span><h2 class="ds-h">Row-level security</h2><p style="margin:0;color:#4A5266">Every table is locked so each person only ever sees the records they should, enforced by the database itself, not just the screens.</p></div>
+<div class="ds-card"><span class="ds-ic" style="background:#FBF4DE"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#8A6410" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><path d="M3 3l18 18"></path></svg></span><h2 class="ds-h">Private by design</h2><p style="margin:0;color:#4A5266">Coaching notes belong to the coach. Nothing reaches a committee unless it is shared on purpose.</p></div>
+<div class="ds-card"><span class="ds-ic" style="background:#E4F1EB"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#2F7A5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"></ellipse><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg></span><h2 class="ds-h">Encrypted &amp; backed up</h2><p style="margin:0;color:#4A5266">Encrypted in transit and at rest, with daily backups and point-in-time restore.</p></div>
+<div class="ds-card"><span class="ds-ic" style="background:#E8F3F2"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1F5C57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg></span><h2 class="ds-h">Audit trail</h2><p style="margin:0;color:#4A5266">A record of who viewed or changed sensitive records and when, which matters for safeguarding.</p></div>
+<div class="ds-card"><span class="ds-ic" style="background:#E7EBF5"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#3F5A96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4"></path><circle cx="12" cy="12" r="9"></circle></svg></span><h2 class="ds-h">Tested before launch</h2><p style="margin:0;color:#4A5266">Supabase's security checker on every release, plus an independent security test before real data goes in.</p></div>
+</div>
+
+<section class="ds-card" aria-label="Who sees what">
+<h2 class="ds-h" style="font-size:22px">Who sees what</h2>
+<div style="overflow-x:auto">
+<table class="ds-t">
+<thead><tr><th scope="col">Record</th><th scope="col">Pastor</th><th scope="col">Leadership minister</th><th scope="col">Credentialing team</th><th scope="col">Comms team</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="background:#FFFFFF;font:600 15px Roboto,sans-serif;color:#213054;letter-spacing:0">Contact details</th><td>Their own</td><td>Their pastors</td><td>All</td><td>All</td></tr>
+<tr><th scope="row" style="background:#FFFFFF;font:600 15px Roboto,sans-serif;color:#213054;letter-spacing:0">Credentialing stage &amp; documents</th><td>Their own</td><td>Their pastors</td><td>All</td><td style="color:#7A8194">No</td></tr>
+<tr><th scope="row" style="background:#FFFFFF;font:600 15px Roboto,sans-serif;color:#213054;letter-spacing:0">Leadership assessment report</th><td>Summary, if shared</td><td style="color:#7A8194">No</td><td>Committee only</td><td style="color:#7A8194">No</td></tr>
+<tr><th scope="row" style="background:#FFFFFF;font:600 15px Roboto,sans-serif;color:#213054;letter-spacing:0">Coaching notes</th><td style="color:#7A8194">No</td><td>Their own notes</td><td style="color:#7A8194">No</td><td style="color:#7A8194">No</td></tr>
+<tr><th scope="row" style="background:#FFFFFF;font:600 15px Roboto,sans-serif;color:#213054;letter-spacing:0">Safeguarding concerns</th><td style="color:#7A8194">No</td><td>Ones they raised</td><td>Named lead only</td><td style="color:#7A8194">No</td></tr>
+<tr><th scope="row" style="background:#FFFFFF;font:600 15px Roboto,sans-serif;color:#213054;letter-spacing:0">Child protection renewal dates</th><td>Their own</td><td>Their pastors</td><td>All</td><td style="color:#7A8194">No</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px">
+<section class="ds-card" aria-label="What syncs to GHL">
+<h2 class="ds-h">Syncs to GHL for emails &amp; reminders</h2>
+<ul style="margin:0;padding-left:20px;color:#3D4659;display:flex;flex-direction:column;gap:6px">
+<li>Name, email, phone, preferred language</li>
+<li>Preferred channel — email, WhatsApp or SMS — so every message goes the way each person chose</li>
+<li>Credentialing stage and key dates</li>
+<li>Renewal dates for reminders</li>
+<li>Newsletter and event preferences</li>
+</ul>
+</section>
+<section class="ds-card" aria-label="Stays in Supabase" style="background:#213054;color:#FFFFFF">
+<h2 class="ds-h" style="color:#FFFFFF">Never leaves the secure database</h2>
+<ul style="margin:0;padding-left:20px;color:#D7DCE8;display:flex;flex-direction:column;gap:6px">
+<li>Coaching notes and prayer requests</li>
+<li>Assessment reports and references</li>
+<li>Safeguarding concerns and background check results</li>
+<li>Theological statements and uploaded documents</li>
+</ul>
+</section>
+</div>
+
+<section class="ds-card" aria-label="Governance">
+<h2 class="ds-h">Governance</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;color:#3D4659;font-size:15px">
+<span><b style="color:#213054">Data protection policy</b><br>Written with Mosaic, in plain language and in each language.</span>
+<span><b style="color:#213054">Retention schedule</b><br>How long each record is kept, and when it is deleted.</span>
+<span><b style="color:#213054">Consent</b><br>Each pastor agrees to what is held and who sees it.</span>
+<span><b style="color:#213054">US &amp; UK rules</b><br>Pennsylvania and US requirements, plus UK GDPR for UK pastors. Legal advice recommended.</span>
+</div>
+</section>
+
+<section style="display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-radius:16px;background:#FBF4DE;color:#3D3420;font-size:15px">
+<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#8A6410" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:2px"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h.01"></path></svg>
+<span><b>An honest note.</b> Supabase's own platform has not been reported breached. The real-world leaks seen in 2026 came from apps built on it with security switched off or misconfigured. That is why row-level security, the checker and an independent test are part of the build, not optional extras.</span>
+</section>
+</div>
+</div>
+</script>
+<script type="text/x-dc" id="dc-logic" data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+<script src="assets/morphdom-umd.min.js"></script>
+<script src="assets/dc-lite.js"></script>
+</body>
+</html>

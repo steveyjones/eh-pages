@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mosaic demo · portals, learning and website concepts</title>
+<link rel="icon" type="image/svg+xml" href="assets/mosaic-favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--navy:#213054;--cream:#F6F3EE;--ink:#1B2333;--muted:#4A5266;--gold:#E5BB49;--lilac:#B891C2;--teal:#68B0AB}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.55 Roboto,system-ui,-apple-system,'Segoe UI',sans-serif}
+a{color:var(--navy)}
+.hero{background:var(--navy);color:#FFFFFF;position:relative;overflow:hidden}
+.hero .in{max-width:1180px;margin:0 auto;padding:40px 24px 56px;position:relative}
+.hero img.logo{height:44px;width:auto;display:block;margin-bottom:36px}
+.hero .bg{position:absolute;right:-90px;top:-40px;width:420px;height:420px;opacity:.13}
+.tag{display:inline-block;padding:4px 12px;border-radius:999px;border:1.5px dashed #8C97B3;color:#D7DCE8;font:700 12px Roboto,sans-serif;letter-spacing:.08em;margin-bottom:16px}
+h1{margin:0 0 14px;font:700 44px/1.1 'Josefin Sans',sans-serif;max-width:760px}
+.hero p{margin:0;max-width:680px;font-size:19px;color:#D7DCE8}
+main{max-width:1180px;margin:0 auto;padding:36px 24px 64px}
+.grp{margin-bottom:36px}
+.grp h2{margin:0 0 14px;font:700 15px 'Josefin Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#5A6378}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:8px;min-height:170px;padding:22px;border-radius:16px;background:#FFFFFF;text-decoration:none;color:var(--ink);
+box-shadow:0 1px 2px rgba(33,48,84,.06),0 6px 20px rgba(33,48,84,.06);transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(33,48,84,.08),0 16px 32px rgba(33,48,84,.14)}
+.card:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.dot{width:12px;height:12px;border-radius:3px;transform:rotate(45deg);margin-bottom:6px}
+.ct{font:700 21px 'Josefin Sans',sans-serif;color:var(--navy)}
+.cd{color:var(--muted);font-size:15px}
+.go{margin-top:auto;font-weight:700;font-size:14px;color:var(--navy)}
+footer{max-width:1180px;margin:0 auto;padding:0 24px 40px;color:#5A6378;font-size:14px}
+@media (max-width:640px){h1{font-size:32px}.hero .in{padding:28px 16px 40px}main{padding:28px 16px 48px}footer{padding:0 16px 32px}}
+</style>
+</head>
+<body>
+<header class="hero">
+<svg class="bg" viewBox="0 0 400 400" aria-hidden="true"><path fill="#B891C2" d="M100 0L100 95L195 95ZM300 0L300 95L205 95ZM0 100L95 100L95 195ZM0 300L95 300L95 205ZM400 100L305 100L305 195ZM400 300L305 300L305 205ZM100 400L100 305L195 305ZM300 400L300 305L205 305Z"/><path fill="#FFFFFF" d="M100 100L195 100L100 195ZM205 100L300 100L300 195ZM100 205L100 300L195 300ZM300 205L300 300L205 300Z"/><path fill="#E5BB49" d="M195 195L195 112L112 195ZM205 195L205 112L288 195ZM195 205L112 205L195 288ZM205 205L288 205L205 288Z"/></svg>
+<div class="in">
+<img class="logo" src="assets/mosaic-horizontal-reverse.svg" alt="Mosaic Mennonite Conference">
+<span class="tag">DEMO — SAMPLE DATA, NOTHING LIVE</span>
+<h1>Portals, learning and website ideas for Mosaic</h1>
+<p>A clickable demo prepared for Mosaic Mennonite Conference. Buttons work, cards drag and every portal switches between six languages, but all names and numbers are samples. Pick a page to explore.</p>
+</div>
+</header>
+<main>
+<section class="grp" aria-labelledby="g-Portals"><h2 id="g-Portals">Portals</h2><div class="grid"><a class="card" href="credentialing.html"><span class="dot" style="background:#213054"></span><span class="ct">Credentialing manager</span><span class="cd">Drag candidates from enquiry to ordination; Supabase and GHL stay in step.</span><span class="go">Open →</span></a><a class="card" href="candidate.html"><span class="dot" style="background:#213054"></span><span class="ct">Candidate portal</span><span class="cd">A leader&#x27;s own journey, next steps and licensing documents.</span><span class="go">Open →</span></a><a class="card" href="coaching.html"><span class="dot" style="background:#213054"></span><span class="ct">Leadership minister</span><span class="cd">Coaching care for around ten pastors: notes, sessions, renewals.</span><span class="go">Open →</span></a><a class="card" href="ministry-hub.html"><span class="dot" style="background:#213054"></span><span class="ct">Ministry Hub</span><span class="cd">Life after ordination: credential, safe church, coach and congregation.</span><span class="go">Open →</span></a><a class="card" href="oversight.html"><span class="dot" style="background:#213054"></span><span class="ct">Oversight (Marta)</span><span class="cd">Safeguarding, compliance and coaching coverage across the conference.</span><span class="go">Open →</span></a></div></section><section class="grp" aria-labelledby="g-Learning"><h2 id="g-Learning">Learning</h2><div class="grid"><a class="card" href="learning.html"><span class="dot" style="background:#7A4E8A"></span><span class="ct">Mosaic Institute</span><span class="cd">A modern course with reflection, an AI tutor and pastoral role-play.</span><span class="go">Open →</span></a></div></section><section class="grp" aria-labelledby="g-Trustsafety"><h2 id="g-Trustsafety">Trust &amp; safety</h2><div class="grid"><a class="card" href="data-protection.html"><span class="dot" style="background:#1F5C57"></span><span class="ct">How data is protected</span><span class="cd">Who sees what, what syncs to GHL, and how records are kept safe.</span><span class="go">Open →</span></a></div></section><section class="grp" aria-labelledby="g-Websiteconcepts"><h2 id="g-Websiteconcepts">Website concepts</h2><div class="grid"><a class="card" href="concept-a.html"><span class="dot" style="background:#8A6410"></span><span class="ct">Concept A — Gathered</span><span class="cd">An editorial homepage built around the three priorities.</span><span class="go">Open →</span></a><a class="card" href="concept-b.html"><span class="dot" style="background:#8A6410"></span><span class="ct">Concept B — Many Voices</span><span class="cd">An intercultural homepage that greets visitors in six languages.</span><span class="go">Open →</span></a><a class="card" href="concept-c.html"><span class="dot" style="background:#8A6410"></span><span class="ct">Concept C — Pathways</span><span class="cd">A search-first practical hub for leaders and congregations.</span><span class="go">Open →</span></a><a class="card" href="living-mosaic.html"><span class="dot" style="background:#8A6410"></span><span class="ct">Living mosaic</span><span class="cd">Every tile is a person or a congregation; hover to step inside.</span><span class="go">Open →</span></a></div></section>
+</main>
+<footer>Prepared by Steve Jones, ClickMovements · Demo only — no real data is stored.</footer>
+</body>
+</html>

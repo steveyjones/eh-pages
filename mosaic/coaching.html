@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leadership minister · Mosaic demo</title>
+<link rel="icon" type="image/svg+xml" href="assets/mosaic-favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&amp;family=Roboto:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;700&amp;family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F3EE}
+a{color:#213054}a:hover{color:#0F1A33}
+.lm-card{background:#FFFFFF;border:1.5px solid #E6E2DA;border-radius:18px;box-shadow:0 1px 2px rgba(33,48,84,.05),0 6px 18px rgba(33,48,84,.06);transition:transform .18s,box-shadow .18s,opacity .18s;cursor:grab}
+.lm-card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(33,48,84,.08),0 14px 30px rgba(33,48,84,.14)}
+.lm-open{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;width:100%;padding:18px;cursor:pointer;border-radius:16px}
+.lm-open:focus-visible,.lm-btn:focus-visible,.lm-chip:focus-visible,.lm-tab:focus-visible,.lm-check:focus-visible{outline:3px solid #E5BB49;outline-offset:2px}
+.lm-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;border:0;font:600 15px Roboto,sans-serif;cursor:pointer}
+.lm-chip{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid #213054;font:600 14px Roboto,sans-serif;cursor:pointer}
+.lm-tab{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 12px;border-radius:10px;font:600 14px Roboto,sans-serif;cursor:pointer;flex:1 1 0}
+.lm-check{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 6px;border-radius:10px;cursor:pointer;font-size:15px}
+.lm-check:hover{background:#F6F3EE}
+.lm-area{width:100%;box-sizing:border-box;min-height:70px;padding:10px 12px;border:1.5px solid #D5CFC3;border-radius:12px;font:400 15px/1.5 Roboto,sans-serif;resize:vertical;background:#FFFFFF}
+.lm-area:focus{outline:3px solid #E5BB49;outline-offset:1px;border-color:#213054}
+.lm-season{width:100%;box-sizing:border-box;min-height:64px;padding:10px 12px;border:1.5px dashed #B891C2;border-radius:12px;font:italic 400 17px/1.45 Fraunces,serif;color:#3D2A46;background:#FBF8FC;resize:vertical}
+.lm-season:focus{outline:3px solid #E5BB49;outline-offset:1px;border-style:solid}
+@keyframes lm-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.lm-anim{animation:lm-in .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes lm-toast{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+.lm-toast{animation:lm-toast .3s ease both}
+.lm-lang{appearance:none;-webkit-appearance:none;min-height:44px;padding:0 40px 0 40px;border:1.5px solid #3B4A75;border-radius:999px;background:#2E4374;color:#FFFFFF;font:600 15px Roboto,'Noto Sans TC',sans-serif;cursor:pointer}
+.lm-lang:focus-visible{outline:3px solid #E5BB49;outline-offset:2px}
+</style>
+<style>
+.mdb{position:sticky;top:0;z-index:2147483000;display:flex;align-items:center;gap:14px;height:46px;padding:0 16px;
+background:#FFFFFF;border-bottom:1px solid #E2DCD0;box-shadow:0 1px 6px rgba(33,48,84,.06);
+font:500 14px/1 Roboto,system-ui,-apple-system,'Segoe UI',sans-serif;color:#213054;box-sizing:border-box}
+.mdb *{box-sizing:border-box}
+.mdb a{color:#213054;text-decoration:none}
+.mdb-brand{display:flex;align-items:center;gap:8px;font:700 13px 'Josefin Sans',sans-serif;letter-spacing:.18em}
+.mdb-brand img{width:24px;height:24px;display:block}
+.mdb-tag{padding:3px 8px;border-radius:999px;border:1.5px dashed #8C8473;color:#5A5446;font-size:11px;font-weight:700;letter-spacing:.08em}
+.mdb-title{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.mdb-sp{flex:1 1 auto}
+.mdb-menu{position:relative}
+.mdb-menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:8px;background:#F1ECE3;font-weight:700}
+.mdb-menu summary::-webkit-details-marker{display:none}
+.mdb-menu[open] summary{background:#213054;color:#FFFFFF}
+.mdb-panel{position:absolute;right:0;top:40px;width:300px;max-height:75vh;overflow:auto;background:#FFFFFF;border-radius:12px;
+box-shadow:0 18px 40px rgba(15,26,51,.25);padding:10px}
+.mdb-panel p{margin:8px 8px 4px;font:700 11px 'Josefin Sans',sans-serif;letter-spacing:.14em;color:#5A6378}
+.mdb-panel a{display:block;padding:9px 10px;border-radius:8px;font-weight:500}
+.mdb-panel a:hover,.mdb-panel a[aria-current]{background:#F6F3EE}
+.mdb-back{display:flex;align-items:center;height:34px;padding:0 12px;border-radius:8px;font-weight:700;border:1.5px solid #213054}
+.mdb a:focus-visible,.mdb summary:focus-visible{outline:3px solid #E5BB49;outline-offset:2px}
+@media (max-width:640px){.mdb-tag,.mdb-title{display:none}.mdb-back span{display:none}}
+</style>
+</head>
+<body>
+<div class="mdb" role="navigation" aria-label="Demo pages"><a class="mdb-brand" href="index.html"><img src="assets/mosaic-mark-color.svg" alt="">MOSAIC</a><span class="mdb-tag">DEMO · SAMPLE DATA</span><span class="mdb-title">Leadership minister</span><span class="mdb-sp"></span><details class="mdb-menu"><summary>All pages ▾</summary><div class="mdb-panel"><p>PORTALS</p><a href="credentialing.html">Credentialing manager</a><a href="candidate.html">Candidate portal</a><a href="coaching.html" aria-current="page">Leadership minister</a><a href="ministry-hub.html">Ministry Hub</a><a href="oversight.html">Oversight (Marta)</a><p>LEARNING</p><a href="learning.html">Mosaic Institute</a><p>TRUST &amp; SAFETY</p><a href="data-protection.html">How data is protected</a><p>WEBSITE CONCEPTS</p><a href="concept-a.html">Concept A — Gathered</a><a href="concept-b.html">Concept B — Many Voices</a><a href="concept-c.html">Concept C — Pathways</a><a href="living-mosaic.html">Living mosaic</a></div></details><a class="mdb-back" href="index.html">←<span>&nbsp;All demos</span></a></div>
+<div id="dc-root-wrap"><div id="dc-root"></div></div>
+<script type="text/x-dc-template" id="dc-tpl">
+<div lang="{{langCode}}" style="min-height:100vh;background:#F6F3EE;font-family:Roboto,'Noto Sans TC',sans-serif;color:#1B2333;font-size:16px;line-height:1.5;display:flex;flex-direction:column">
+
+<header style="background:#213054;color:#FFFFFF">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;padding:14px 28px">
+<div style="display:flex;align-items:center;gap:12px">
+<svg viewBox="0 0 1050 400" height="36" width="95" role="img" aria-label="Mosaic Mennonite Conference" style="display:block"><g><path fill="#B891C2" d="M100 0L100 95L195 95ZM300 0L300 95L205 95ZM0 100L95 100L95 195ZM0 300L95 300L95 205ZM400 100L305 100L305 195ZM400 300L305 300L305 205ZM100 400L100 305L195 305ZM300 400L300 305L205 305Z"/><path fill="#FFFFFF" d="M100 100L195 100L100 195ZM205 100L300 100L300 195ZM100 205L100 300L195 300ZM300 205L300 300L205 300Z"/><path fill="#E5BB49" d="M195 195L195 112L112 195ZM205 195L205 112L288 195ZM195 205L112 205L195 288ZM205 205L288 205L205 288Z"/></g><path fill="#FFFFFF" d="M450.0 241.0V159.0H450.10933324079815L492.24646661147 218.7835600763331L487.2607996946338 217.7339418792843L529.2885998245075 159.0H529.4635347448198V241.0H517.8521762736481V185.39341562619217L518.6175176344108 191.3630990605631L489.33815729532563 232.82215466399668H489.1194908137294L459.29345559547784 191.3630990605631L461.28335007360147 185.8744888258446V241.0Z M581.2569358982795 201.4223495782925Q581.2569358982795 193.177616184408 584.3838683201411 185.85228471334574Q587.5108007420026 178.52695324228347 593.0758653011799 172.8744212229501Q598.6409298603572 167.22188920361674 605.975070566786 164.00748932159914Q613.3092112732148 160.79308943958154 621.6972001362498 160.79308943958154Q630.0195873197706 160.79308943958154 637.360291675913 164.00932322578203Q644.7009960320555 167.22555701198252 650.3381551663088 172.876255127133Q655.9753143005619 178.52695324228347 659.1569133428225 185.85228471334574Q662.338512385083 193.177616184408 662.338512385083 201.43440168841482Q662.338512385083 209.8223905514497 659.1569133428225 217.15653125787853Q655.9753143005619 224.49067196430735 650.3446480618705 230.05573652348465Q644.7139818231792 235.62080108266196 637.3696161114142 238.74773350452347Q630.025250399649 241.874665926385 621.6912224408225 241.874665926385Q613.2915928024817 241.874665926385 605.9662613314194 238.79146506580756Q598.6409298603572 235.7082642052301 593.0758653011799 230.1869312073369Q587.5108007420026 224.66559820944371 584.3838683201411 217.320023506833Q581.2569358982795 209.97444880422228 581.2569358982795 201.4223495782925ZM593.2837658895895 201.46767378948053Q593.2837658895895 207.54397626471896 595.4898561110418 212.82231710607607Q597.6959463324941 218.10065794743318 601.6343530132635 222.1155991980376Q605.5727596940329 226.130540448642 610.7694008935373 228.3827939313548Q615.9660420930417 230.63504741406763 621.9791773970551 230.63504741406763Q627.9422297190788 230.63504741406763 633.0917967325902 228.3827939313548Q638.2413637461017 226.130540448642 642.084257079817 222.11306758571303Q645.9271504135322 218.09559472278406 648.1194164036526 212.8139056199654Q650.311682393773 207.53221651714676 650.311682393773 201.43892351581235Q650.311682393773 195.32057546461385 648.0922297508173 189.98513847167524Q645.8727771078615 184.64970147873663 641.9877225123225 180.61502849515043Q638.1026679167837 176.58035551156422 632.9209881475215 174.30653173173155Q627.7393083782591 172.03270795189889 621.7539925803972 172.03270795189889Q615.6978011996106 172.03270795189889 610.5248043951887 174.32058383221397Q605.3518075907667 176.60845971252905 601.4607069820928 180.6728121569169Q597.5696063734189 184.73716460130478 595.4266861315042 190.07235026343142Q593.2837658895895 195.40753592555808 593.2837658895895 201.46767378948053Z M755.4600347133986 176.8433792221922Q751.3490857740023 174.67856717410803 746.5274924573578 173.12603168470434Q741.7058991407132 171.57349619530066 737.2451150613958 171.57349619530066Q731.10062683435 171.57349619530066 727.4926559135394 174.3505327510104Q723.8846849927287 177.12756930672015 723.8846849927287 181.9382058763102Q723.8846849927287 185.39311199503865 726.2790768935845 187.89683279910474Q728.6734687944404 190.4005536031708 732.511054268726 192.25921435915103Q736.3486397430116 194.11787511513123 740.5688872225028 195.71413349064318Q744.198745611895 197.06986394150476 747.7739373808881 198.85199663403176Q751.3491291498814 200.6341293265588 754.2136548536868 203.24719638418674Q757.0781805574921 205.86026344181465 758.7837765113902 209.74159782773597Q760.4893724652882 213.62293221365732 760.4893724652882 219.28639929210567Q760.4893724652882 225.5402554606529 757.3624400434267 230.67892211575267Q754.2355076215651 235.81758877085244 748.3752355045747 238.84612734861872Q742.5149633875842 241.874665926385 734.2493426226833 241.874665926385Q729.1762993350371 241.874665926385 724.4203033603187 240.74854135382253Q719.6643073856003 239.62241678126009 715.487761104278 237.7090850672929Q711.3112148229555 235.79575335332572 707.9218496575104 233.49972927103767L713.1261830559428 224.33747703458792Q715.7939210715576 226.28361392590003 719.1723164771845 227.93454325939896Q722.5507118828115 229.5854725928979 726.2024317152578 230.59133320313515Q729.8541515477042 231.59719381337243 733.1778629825805 231.59719381337243Q736.7639637851612 231.59719381337243 740.2735365242887 230.36174467518765Q743.7831092634162 229.1262955370029 746.0900250289401 226.43672644144922Q748.3969407944641 223.74715734589554 748.3969407944641 219.33013085338973Q748.3969407944641 215.65658427859248 746.3524274094084 213.09820986689107Q744.3079140243526 210.53983545518966 740.9951419861793 208.68117903679735Q737.682369948006 206.82252261840503 733.8557325455992 205.40119916320523Q730.1384023584629 203.97986703282962 726.2898688122987 202.2305308424717Q722.4413352661343 200.4811946521138 719.1503986454877 197.9774564976961Q715.859462024841 195.4737183432784 713.8586585131299 191.8110417637775Q711.8578550014187 188.1483651842766 711.8578550014187 182.87848215738504Q711.8578550014187 176.4496650429982 714.8645234609551 171.70458677704312Q717.8711919204914 166.95950851108802 723.2285337323632 164.21523375684413Q728.585875544235 161.47095900260024 735.5394887443825 161.23042240277402Q743.5646162853362 161.23042240277402 749.4576849044959 163.17656796926195Q755.3507535236554 165.12271353574988 759.8990267510683 167.89979346733872Z M804.0172049049021 241.0 838.9164308887887 158.40962826025276H839.6161705700373L874.5153965539239 241.0H861.0890785249408L835.7675849728181 176.7122712900981L844.1426344054511 171.15805070068973L815.5410915783298 241.0ZM825.2498625407812 211.26138452843753H853.523275517871L857.4812030310641 221.27644124821816H821.7730082272404Z M923.0944542140089 161.6677553659665H934.7495442464647V241.0H923.0944542140089Z M1050.0 234.9429141692916Q1048.2069539362974 236.2111728224092 1044.7629525135685 237.89491167084097Q1041.3189510908398 239.57865051927274 1036.661335947453 240.7594590625859Q1032.003720804066 241.94026760589904 1026.4276994978343 241.874665926385Q1017.1780969161019 241.74346256735691 1009.7980988246406 238.56186352509633Q1002.4181007331792 235.38026448283574 997.2466375759104 229.86986654405752Q992.0751744186415 224.3594686052793 989.3199776180463 217.2090720545292Q986.5647808174512 210.05867550377909 986.5647808174512 201.94614556648793Q986.5647808174512 193.02454270714998 989.4183757997295 185.50241053513352Q992.2719707820078 177.98027836311707 997.5308970618448 172.44801464369678Q1002.7898233416819 166.9157509242765 1009.9620856730741 163.85442018192902Q1017.1343480044662 160.79308943958154 1025.7060810231799 160.79308943958154Q1033.0095727391274 160.79308943958154 1038.891714974348 162.76109644912358Q1044.7738572095684 164.72910345866563 1048.8847801234372 167.2874995583066L1044.227121604171 178.2428499095137Q1041.0564749713772 176.03432365049707 1036.4098165750447 174.03351580119798Q1031.7631581787125 172.03270795189889 1026.0778209820342 172.03270795189889Q1020.5674620815471 172.03270795189889 1015.5928299883478 174.25216059485467Q1010.6181978951485 176.47161323781046 1006.8243569949107 180.47318989811745Q1003.0305160946727 184.47476655842445 1000.8657300721161 189.79926849224807Q998.7009440495593 195.12377042607173 998.7009440495593 201.33386900780744Q998.7009440495593 207.60957794423302 1000.6579986496348 212.98875083604364Q1002.6150532497103 218.36792372785425 1006.2886301876229 222.31483376776217Q1009.9622071255354 226.2617438076701 1015.1117741390469 228.44839561086886Q1020.2613411525584 230.63504741406763 1026.6682360976604 230.63504741406763Q1032.8127763757611 230.63504741406763 1037.4703698312085 228.75450786468164Q1042.1279632866558 226.87396831529566 1045.0580733196236 224.53423869725097Z"/></svg>
+<span style="width:1px;height:24px;background:#3B4A75"></span>
+<span style="font-weight:600;font-size:16px;color:#D7DCE8">{{t.role}}</span>
+</div>
+<nav aria-label="Portal" style="display:flex;flex-wrap:wrap;gap:6px;flex:1 1 auto">
+<a href="#" aria-current="page" style="padding:10px 14px;border-radius:8px;background:#2E4374;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:15px">{{t.navPeople}}</a>
+<a href="#" style="padding:10px 14px;border-radius:8px;color:#C9D0E0;text-decoration:none;font-weight:500;font-size:15px">{{t.navCal}}</a>
+<a href="#" style="padding:10px 14px;border-radius:8px;color:#C9D0E0;text-decoration:none;font-weight:500;font-size:15px">{{t.navNotes}}</a>
+<a href="#" style="padding:10px 14px;border-radius:8px;color:#C9D0E0;text-decoration:none;font-weight:500;font-size:15px">{{t.navRes}}</a>
+</nav>
+<div style="display:flex;align-items:center;gap:12px;margin-left:auto">
+<label style="position:relative;display:flex;align-items:center">
+<span style="position:absolute;left:-9999px">{{t.lang}}</span>
+<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#E5BB49" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute;left:14px;pointer-events:none"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"></path></svg>
+<select class="lm-lang" value="{{langCode}}" onChange="{{setLang}}">
+<sc-for list="{{langs}}" as="o" hint-placeholder-count="6"><option value="{{o.code}}">{{o.name}}</option></sc-for>
+</select>
+<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute;right:14px;pointer-events:none"><path d="M6 9l6 6 6-6"></path></svg>
+</label>
+<span aria-label="{{t.role}}" style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#68B0AB;color:#213054;font-weight:700;font-size:14px">LM</span>
+</div>
+</div>
+</header>
+
+<section style="padding:28px 28px 6px;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between">
+<div style="display:flex;flex-direction:column;gap:8px;max-width:820px">
+<p style="margin:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:14px;letter-spacing:.2em;color:#7A4E8A">{{t.eyebrow}}</span><span style="padding:3px 10px;border-radius:999px;border:1.5px dashed #8C8473;color:#5A5446;font-size:12px;font-weight:700;letter-spacing:.08em">{{t.sample}}</span><sc-if value="{{notEnglish}}" hint-placeholder-val="{{false}}"><span style="padding:3px 10px;border-radius:999px;background:#E6E9F2;color:#213054;font-size:12px;font-weight:600">{{t.aiNote}}</span></sc-if></p>
+<h1 style="margin:0;font-family:Fraunces,serif;font-weight:400;font-size:40px;line-height:1.15;color:#213054">{{h1}}</h1>
+<p style="margin:0;color:#4A5266;font-size:17px">{{t.lead}}</p>
+</div>
+</section>
+
+<section aria-label="Summary" style="padding:14px 28px 4px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px">
+<sc-for list="{{stats}}" as="k" hint-placeholder-count="4">
+<div style="background:#FFFFFF;border-radius:14px;padding:18px 20px;display:flex;align-items:center;gap:16px;box-shadow:0 1px 2px rgba(33,48,84,.06)">
+<span style="width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font:700 22px 'Josefin Sans',sans-serif;background:{{k.bg}};color:{{k.ink}}">{{k.value}}</span>
+<span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:700;font-size:16px;color:#213054">{{k.label}}</span><span style="font-size:14px;color:#5A6378">{{k.sub}}</span></span>
+</div>
+</sc-for>
+</section>
+
+<section aria-label="{{t.twoWeeks}}" style="padding:20px 28px 4px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+<h2 style="margin:0;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:20px;color:#213054">{{t.twoWeeks}}</h2>
+<span style="font-size:14px;color:#5A6378">{{t.help}}</span>
+</div>
+<div style="overflow-x:auto;padding-bottom:4px">
+<div style="display:grid;grid-template-columns:repeat(10,minmax(118px,1fr));gap:8px;min-width:1240px">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="10">
+<div aria-label="{{d.label}}" onDragOver="{{d.onDragOver}}" onDrop="{{d.onDrop}}" onDragLeave="{{d.onDragLeave}}" style="{{d.style}}">
+<span style="{{d.headStyle}}">{{d.label}}</span>
+<sc-for list="{{d.items}}" as="b" hint-placeholder-count="1">
+<button type="button" onClick="{{b.pick}}" style="{{b.style}}"><span style="{{b.av}}">{{b.initials}}</span><span style="display:flex;flex-direction:column;min-width:0;text-align:left"><span style="font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{b.first}}</span><span style="font-size:12px;color:#5A6378">{{b.time}}</span></span></button>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<div role="group" aria-label="Filter" style="padding:18px 28px 4px;display:flex;flex-wrap:wrap;gap:10px">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
+<button type="button" class="lm-chip" aria-pressed="{{f.aria}}" onClick="{{f.pick}}" style="{{f.style}}">{{f.label}}<span style="{{f.countStyle}}">{{f.n}}</span></button>
+</sc-for>
+</div>
+
+<div style="flex:1 1 auto;display:flex;min-height:0">
+<div style="flex:1 1 auto;min-width:0;padding:14px 28px 40px">
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px">
+<sc-for list="{{pastors}}" as="p" hint-placeholder-count="10">
+<div class="lm-card lm-anim" draggable="true" onDragStart="{{p.onDragStart}}" onDragEnd="{{p.onDragEnd}}" style="{{p.cardStyle}}">
+<button type="button" class="lm-open" onClick="{{p.pick}}" aria-label="{{p.openLabel}}">
+<span style="display:flex;align-items:center;gap:12px">
+<span style="{{p.avStyle}}">{{p.initials}}</span>
+<span style="display:flex;flex-direction:column;min-width:0;flex:1 1 auto"><span style="font-weight:700;font-size:17px;color:#1B2333">{{p.name}}</span><span style="font-size:14px;color:#5A6378">{{p.church}} · {{p.place}}</span></span>
+</span>
+<span style="font:italic 400 16px/1.4 Fraunces,serif;color:#3D2A46;padding:10px 12px;border-radius:12px;background:#FBF8FC;border-left:0">“{{p.season}}”</span>
+<span style="display:flex;flex-wrap:wrap;gap:6px">
+<span style="padding:3px 10px;border-radius:999px;background:#E6E9F2;color:#213054;font-size:12px;font-weight:700">{{p.cred}}</span>
+<span style="padding:3px 10px;border-radius:999px;background:#F1ECE3;color:#4A4436;font-size:12px;font-weight:600">{{p.lang}}</span>
+<sc-if value="{{p.hasActions}}" hint-placeholder-val="{{false}}"><span style="padding:3px 10px;border-radius:999px;background:#FBF4DE;color:#6E4F0B;font-size:12px;font-weight:700">{{p.actionsLabel}}</span></sc-if>
+<sc-if value="{{p.hasPrayer}}" hint-placeholder-val="{{false}}"><span style="padding:3px 10px;border-radius:999px;background:#F1E8F4;color:#5E3A6E;font-size:12px;font-weight:700">{{p.prayerLabel}}</span></sc-if>
+<sc-if value="{{p.hasCp}}" hint-placeholder-val="{{false}}"><span style="{{p.cpStyle}}">{{p.cpLabel}}</span></sc-if>
+</span>
+<span style="display:flex;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px solid #EFEBE3;font-size:14px">
+<span style="color:#5A6378">{{p.lastLabel}}</span>
+<span style="{{p.nextStyle}}">{{p.nextLabel}}</span>
+</span>
+</button>
+</div>
+</sc-for>
+</div>
+</div>
+
+<sc-if value="{{hasSel}}" hint-placeholder-val="{{false}}">
+<aside aria-label="{{t.details}}" style="flex:0 0 420px;background:#FFFFFF;border-left:1px solid #E6E2DA;display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(33,48,84,.08)">
+<div style="padding:22px 24px;background:#213054;color:#FFFFFF;background-image:linear-gradient(135deg,transparent 0 72%,rgba(184,145,194,.25) 72% 100%)">
+<div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start">
+<span style="display:flex;gap:14px;align-items:center">
+<span style="{{sel.avBig}}">{{sel.initials}}</span>
+<span style="display:flex;flex-direction:column"><span style="font:700 22px 'Josefin Sans',sans-serif">{{sel.name}}</span><span style="font-size:14px;color:#D7DCE8">{{sel.church}} · {{sel.place}}</span></span>
+</span>
+<button type="button" class="lm-btn" aria-label="{{t.close}}" onClick="{{close}}" style="width:40px;min-height:40px;padding:0;background:rgba(255,255,255,.16);color:#FFFFFF"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<p style="margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px"><span style="padding:4px 10px;border-radius:999px;background:#2E4374;font-size:13px;font-weight:600">{{sel.cred}}</span><span style="padding:4px 10px;border-radius:999px;background:#2E4374;font-size:13px;font-weight:600">{{sel.lang}}</span><span style="padding:4px 10px;border-radius:999px;background:#2E4374;font-size:13px;font-weight:600">{{sel.channel}}</span><span style="padding:4px 10px;border-radius:999px;background:#E5BB49;color:#213054;font-size:13px;font-weight:700">{{sel.nextLabel}}</span></p>
+</div>
+
+<div style="padding:20px 24px;display:flex;flex-direction:column;gap:18px;overflow-y:auto">
+<label style="display:flex;flex-direction:column;gap:8px;font:700 13px 'Josefin Sans',sans-serif;letter-spacing:.14em;color:#7A4E8A">{{t.season}}
+<textarea class="lm-season" value="{{sel.season}}" onChange="{{setSeason}}"></textarea>
+</label>
+
+<sc-if value="{{sel.hasPulse}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;background:#E8F3F2;color:#1F4D4A;font-size:14px"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#1F5C57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"></path></svg><span><b>{{t.pulse}}</b> {{sel.pulse}}</span></div>
+</sc-if>
+
+<section aria-label="{{t.safe}}" style="display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-radius:14px;background:#F6F3EE">
+<p style="margin:0;font:700 13px 'Josefin Sans',sans-serif;letter-spacing:.12em;color:#5A6378">{{t.safe}}</p>
+<span style="display:flex;justify-content:space-between;gap:10px;font-size:15px"><span style="color:#213054;font-weight:600">{{t.cpTrain}}</span><span style="{{sel.cpTrainStyle}}">{{sel.cpTrain}}</span></span>
+<span style="display:flex;justify-content:space-between;gap:10px;font-size:15px"><span style="color:#213054;font-weight:600">{{t.cpCheck}}</span><span style="{{sel.cpCheckStyle}}">{{sel.cpCheck}}</span></span>
+<button type="button" class="lm-btn" onClick="{{cpRemind}}" style="align-self:flex-start;min-height:40px;background:#FFFFFF;color:#213054;box-shadow:inset 0 0 0 1.5px #D5CFC3">{{t.remind}}</button>
+</section>
+
+<div role="tablist" aria-label="Sections" style="display:flex;gap:4px;padding:4px;border-radius:12px;background:#F1ECE3">
+<sc-for list="{{tabs}}" as="tb" hint-placeholder-count="4"><button type="button" role="tab" class="lm-tab" aria-selected="{{tb.aria}}" onClick="{{tb.pick}}" style="{{tb.style}}">{{tb.label}}</button></sc-for>
+</div>
+
+<sc-if value="{{isNotes}}" hint-placeholder-val="{{true}}">
+<div style="display:flex;flex-direction:column;gap:14px">
+<sc-if value="{{sel.hasCarry}}" hint-placeholder-val="{{false}}">
+<div style="padding:14px 16px;border-radius:14px;background:#FBF4DE">
+<p style="margin:0 0 6px;font:700 13px 'Josefin Sans',sans-serif;letter-spacing:.12em;color:#6E4F0B">{{t.carry}}</p>
+<ul style="margin:0;padding-left:18px;color:#3D3420;font-size:15px"><sc-for list="{{sel.carry}}" as="c" hint-placeholder-count="2"><li>{{c.t}}</li></sc-for></ul>
+</div>
+</sc-if>
+<div style="display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:16px;background:#F6F3EE">
+<p style="margin:0;font:700 13px 'Josefin Sans',sans-serif;letter-spacing:.12em;color:#5A6378">{{t.newNote}}</p>
+<label style="display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14px;color:#213054">{{t.qHow}}<textarea class="lm-area" value="{{f.how}}" onChange="{{f.setHow}}"></textarea></label>
+<label style="display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14px;color:#213054">{{t.qAlive}}<textarea class="lm-area" value="{{f.alive}}" onChange="{{f.setAlive}}"></textarea></label>
+<label style="display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14px;color:#213054">{{t.qHard}}<textarea class="lm-area" value="{{f.hard}}" onChange="{{f.setHard}}"></textarea></label>
+<label style="display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14px;color:#213054">{{t.qActs}} <span style="font-weight:400;color:#5A6378">{{t.onePer}}</span><textarea class="lm-area" value="{{f.acts}}" onChange="{{f.setActs}}"></textarea></label>
+<button type="button" class="lm-btn" onClick="{{saveNote}}" style="background:#213054;color:#FFFFFF">{{t.saveNote}}</button>
+</div>
+<div>
+<p style="margin:4px 0 10px;font:700 13px 'Josefin Sans',sans-serif;letter-spacing:.12em;color:#5A6378">{{t.earlier}}</p>
+<ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{sel.notes}}" as="n" hint-placeholder-count="2">
+<li style="padding:12px 14px;border-radius:12px;border:1.5px solid #EFEBE3;font-size:14px;color:#3D4659;display:flex;flex-direction:column;gap:4px">
+<span style="font-weight:700;color:#213054">{{n.when}}</span>
+<span><b>{{t.alive}}</b> {{n.alive}}</span>
+<span><b>{{t.hard}}</b> {{n.hard}}</span>
+</li>
+</sc-for>
+</ol>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isActions}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-direction:column;gap:4px">
+<sc-for list="{{sel.actions}}" as="a" hint-placeholder-count="2">
+<button type="button" class="lm-check" role="checkbox" aria-checked="{{a.aria}}" onClick="{{a.toggle}}"><span style="{{a.box}}"><sc-if value="{{a.done}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></sc-if></span><span style="{{a.text}}">{{a.t}}</span></button>
+</sc-for>
+<sc-if value="{{sel.noActions}}" hint-placeholder-val="{{false}}"><p style="margin:0;color:#5A6378">{{t.noActions}}</p></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isGrowth}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="margin:0;color:#4A5266;font-size:15px">{{sel.growthIntro}}</p>
+<div style="display:flex;flex-direction:column;gap:4px">
+<sc-for list="{{sel.growth}}" as="g" hint-placeholder-count="3">
+<button type="button" class="lm-check" role="checkbox" aria-checked="{{g.aria}}" onClick="{{g.toggle}}"><span style="{{g.box}}"><sc-if value="{{g.done}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></sc-if></span><span style="{{g.text}}">{{g.t}}</span></button>
+</sc-for>
+</div>
+<sc-if value="{{sel.licensed}}" hint-placeholder-val="{{false}}">
+<button type="button" class="lm-btn" onClick="{{draftReport}}" style="background:#FBF4DE;color:#213054"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8A6410" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"></path><path d="M14 3v5h5M9 13h6M9 17h4"></path></svg>{{t.draft}}</button>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isPrayer}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{sel.prayers}}" as="r" hint-placeholder-count="1">
+<div style="display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:#F1E8F4;color:#3D2A46;font-size:15px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#7A4E8A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:2px"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"></path></svg>{{r.t}}</div>
+</sc-for>
+<sc-if value="{{sel.noPrayers}}" hint-placeholder-val="{{false}}"><p style="margin:0;color:#5A6378">{{t.noPrayers}}</p></sc-if>
+<p style="margin:0;font-size:14px;color:#5A6378">{{t.prayerNote}}</p>
+</div>
+</sc-if>
+</div>
+
+<div style="margin-top:auto;padding:14px 24px 18px;border-top:1px solid #EFEBE3;display:flex;gap:10px;flex-wrap:wrap">
+<button type="button" class="lm-btn" onClick="{{book}}" style="background:#213054;color:#FFFFFF;flex:1 1 auto">{{bookLabel}}</button>
+<button type="button" class="lm-btn" onClick="{{escalate}}" style="background:#F1ECE3;color:#213054">{{t.escalate}}</button>
+</div>
+</aside>
+</sc-if>
+</div>
+
+<section aria-label="{{t.dbH}}" style="padding:8px 28px 48px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><h2 style="margin:0;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:26px;color:#213054">{{t.dbH}}</h2><span style="padding:3px 10px;border-radius:999px;border:1.5px dashed #8C8473;color:#5A5446;font-size:12px;font-weight:700;letter-spacing:.08em">{{t.dbSample}}</span></div>
+<p style="margin:0;color:#4A5266;font-size:16px">{{t.dbNote}}</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
+<div style="background:#FFFFFF;border-radius:18px;padding:22px;box-shadow:0 1px 2px rgba(33,48,84,.06),0 6px 20px rgba(33,48,84,.06);display:flex;flex-direction:column;gap:12px;min-width:0"><h3 style="margin:0;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:18px;color:#213054">{{t.dbHeld}}</h3><span style="font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:44px;line-height:1;color:#213054">{{dash.held}}</span><p style="margin:0;font-size:14px;color:#5A6378">{{t.dbHeldNote}}</p></div>
+<div style="background:#FFFFFF;border-radius:18px;padding:22px;box-shadow:0 1px 2px rgba(33,48,84,.06),0 6px 20px rgba(33,48,84,.06);display:flex;flex-direction:column;gap:12px;min-width:0"><h3 style="margin:0;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:18px;color:#213054">{{t.dbNoBook}}</h3>
+<sc-if value="{{dash.noNob}}" hint-placeholder-val="{{false}}"><p style="margin:0;font-size:14px;color:#5A6378">{{t.dbNoBookNone}}</p></sc-if>
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{dash.nob}}" as="n" hint-placeholder-count="4"><li style="padding:6px 12px;border-radius:999px;background:#F1E8F4;color:#3D2A46;font-size:14px;font-weight:600">{{n.name}}</li></sc-for></ul>
+</div>
+<div style="background:#FFFFFF;border-radius:18px;padding:22px;box-shadow:0 1px 2px rgba(33,48,84,.06),0 6px 20px rgba(33,48,84,.06);display:flex;flex-direction:column;gap:12px;min-width:0"><h3 style="margin:0;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:18px;color:#213054">{{t.dbRenew}}</h3>
+<sc-if value="{{dash.noRen}}" hint-placeholder-val="{{false}}"><p style="margin:0;font-size:14px;color:#5A6378">{{t.dbRenewNone}}</p></sc-if>
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px"><sc-for list="{{dash.ren}}" as="r" hint-placeholder-count="4"><li style="display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:#F6F3EE;font-size:14px"><span style="display:flex;flex-direction:column;min-width:0"><span style="font-weight:700;color:#213054">{{r.name}}</span><span style="color:#5A6378">{{r.what}}</span></span><span style="{{r.style}}">{{r.when}}</span></li></sc-for></ul>
+</div>
+<div style="background:#FFFFFF;border-radius:18px;padding:22px;box-shadow:0 1px 2px rgba(33,48,84,.06),0 6px 20px rgba(33,48,84,.06);display:flex;flex-direction:column;gap:12px;min-width:0"><h3 style="margin:0;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:18px;color:#213054">{{t.dbCarry}}</h3><span style="font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:44px;line-height:1;color:#213054">{{dash.carry}}</span><p style="margin:0;font-size:14px;color:#5A6378">{{dash.carryNote}}</p></div>
+</div>
+</section>
+
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{false}}">
+<div class="lm-toast" role="status" style="position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:12px;max-width:min(640px,calc(100% - 32px));padding:14px 20px;border-radius:14px;background:#213054;color:#FFFFFF;font-size:15px;box-shadow:0 16px 40px rgba(15,26,51,.35)">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#E5BB49" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+<span>{{toast}}</span>
+</div>
+</sc-if>
+
+</div>
+</script>
+<script type="text/x-dc" id="dc-logic" data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { pastors: this.seed(), sel: null, tab: 'notes', filter: 'all', dragId: null, over: -1, form: { how: '', alive: '', hard: '', acts: '' }, toast: '', lang: this.initialLang() };
+  }
+  langs() {
+    return [
+      { code: 'en', name: 'English' },
+      { code: 'es', name: 'Español' },
+      { code: 'vi', name: 'Tiếng Việt' },
+      { code: 'id', name: 'Bahasa Indonesia' },
+      { code: 'ht', name: 'Kreyòl ayisyen' },
+      { code: 'zh-Hant', name: '繁體中文' }
+    ];
+  }
+  initialLang() {
+    let saved = null;
+    try { saved = window.localStorage.getItem('mosaic-portal-lang'); } catch (e) {}
+    return saved || 'es';
+  }
+  dict() {
+    const en = {
+      role: 'Leadership minister', navPeople: 'My people', navCal: 'Calendar', navNotes: 'Notes', navRes: 'Resources', lang: 'Language',
+      eyebrow: 'COACHING & CARE', sample: 'SAMPLE DATA', aiNote: 'AI draft translation · review pending',
+      h1: 'You walk alongside {n} pastors.',
+      lead: 'Pastors are matched with you once they are licensed. Your notes are private to you.',
+      s1l: 'Sessions booked', s1s: 'In the next two weeks', s2l: 'No session yet', s2s: 'Drag them onto a day',
+      s3l: 'Open actions', s3s: 'Carried between sessions', s4l: 'Prayer requests', s4s: 'Shared with you',
+      twoWeeks: 'Next two weeks', help: 'Drag a pastor onto a day to book a session. They get an invite in their own time zone.',
+      wd: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], dayFmt: '{w} {d} Dec',
+      fAll: 'Everyone', fBooked: 'Session booked', fOpen: 'No session booked', fLic: 'Licensed, towards ordination',
+      firstBooked: 'First session booked', metToday: 'Met today', lastDays: 'Last met {n} days ago', lastWeeks: 'Last met {n} weeks ago',
+      next: 'Next: {day}', noSession: 'No session booked',
+      act1: '{n} open action', actN: '{n} open actions', pr1: '{n} prayer request', prN: '{n} prayer requests',
+      cpTrain: 'Child protection training', cpCheck: 'Background check', cpCard: '{item} {when}',
+      lapsed: 'lapsed {n} days ago', renews: 'renews in {n} days', lapsedD: 'Lapsed {n} days ago', renewsD: 'Renews in {n} days',
+      open: 'Open {name}', close: 'Close', details: 'Pastor details',
+      season: 'CURRENT SEASON · IN YOUR WORDS', pulse: 'Shared before your session:',
+      safe: 'SAFE CHURCH & CHILD PROTECTION', remind: 'Send a friendly reminder',
+      tSessions: 'Sessions', tActions: 'Actions', tGrowth: 'Growth', tPrayer: 'Prayer',
+      carry: 'CARRIED OVER FROM LAST TIME', newNote: 'NEW SESSION NOTE · PRIVATE',
+      qHow: 'How are you, really?', qAlive: "What's alive right now?", qHard: "What's hard?", qActs: 'Actions agreed', onePer: '· one per line',
+      saveNote: 'Save session note', earlier: 'EARLIER SESSIONS', alive: 'Alive:', hard: 'Hard:', today: 'Today', daysAgo: '{n} days ago',
+      noActions: "No open actions. They'll appear here from your session notes.",
+      growthLic: 'What the committee asked for before ordination. Tick things off together as they happen.',
+      growthOrd: 'Ongoing development goals you have agreed together.',
+      draft: "Draft mentor's report from session notes",
+      noPrayers: 'No prayer requests shared right now.',
+      prayerNote: 'Pastors share these from their own portal, so you can pray before you meet.',
+      bookNext: 'Book next session', move: 'Move session', escalate: 'Raise a concern with Marta',
+      tBooked: 'Session with {name} booked for {day}. They get an invite by {channel}, in {lang}, in their own time zone, with a reminder the day before.', chEmail: 'Email', chWhatsApp: 'WhatsApp', chSms: 'SMS', chLabel: 'Prefers {channel}',
+      tNoteSaved: 'Session note saved privately.', tActs1: ' 1 action will be waiting at the start of your next session.', tActsN: ' {n} actions will be waiting at the start of your next session.',
+      tRemind: 'Reminder sent to {first} by {channel}, in {lang}, with a link to book or renew. Their Ministry Hub shows the same date.',
+      tEscalate: 'Shared confidentially with Marta Castillo. She will contact you, not {first}, first.',
+      tDraft1: "Draft mentor's report for {name} created from 1 session note. Only you can see it until you send it.",
+      tDraftN: "Draft mentor's report for {name} created from {n} session notes. Only you can see it until you send it.",
+      langNote: 'This portal and your reminders will now appear in this language.',
+      credOrd: 'Ordained', credLic: 'Licensed · year {n}', credLsm: 'Licensed for specific ministry', credNew: 'Licensing 4 Dec · newly matched'
+    };
+    const es = {
+      role: 'Ministro de liderazgo', navPeople: 'Mis pastores', navCal: 'Calendario', navNotes: 'Notas', navRes: 'Recursos', lang: 'Idioma',
+      eyebrow: 'ACOMPAÑAMIENTO Y CUIDADO', sample: 'DATOS DE EJEMPLO', aiNote: 'Traducción preliminar con IA · pendiente de revisión',
+      h1: 'Acompañas a {n} pastores.',
+      lead: 'Se te asignan pastores una vez que reciben su licencia. Tus notas son privadas.',
+      s1l: 'Sesiones agendadas', s1s: 'En las próximas dos semanas', s2l: 'Sin sesión aún', s2s: 'Arrástralos a un día',
+      s3l: 'Acciones abiertas', s3s: 'Pasan de una sesión a otra', s4l: 'Peticiones de oración', s4s: 'Compartidas contigo',
+      twoWeeks: 'Próximas dos semanas', help: 'Arrastra a un pastor a un día para agendar una sesión. Recibirá la invitación en su propia zona horaria.',
+      wd: ['lun', 'mar', 'mié', 'jue', 'vie'], dayFmt: '{w} {d} dic',
+      fAll: 'Todos', fBooked: 'Sesión agendada', fOpen: 'Sin sesión agendada', fLic: 'Con licencia, hacia la ordenación',
+      firstBooked: 'Primera sesión agendada', metToday: 'Reunión hoy', lastDays: 'Última reunión hace {n} días', lastWeeks: 'Última reunión hace {n} semanas',
+      next: 'Próxima: {day}', noSession: 'Sin sesión agendada',
+      act1: '{n} acción abierta', actN: '{n} acciones abiertas', pr1: '{n} petición de oración', prN: '{n} peticiones de oración',
+      cpTrain: 'Capacitación en protección infantil', cpCheck: 'Verificación de antecedentes', cpCard: '{item}: {when}',
+      lapsed: 'venció hace {n} días', renews: 'se renueva en {n} días', lapsedD: 'Venció hace {n} días', renewsD: 'Se renueva en {n} días',
+      open: 'Abrir {name}', close: 'Cerrar', details: 'Detalles del pastor',
+      season: 'TEMPORADA ACTUAL · EN TUS PALABRAS', pulse: 'Compartido antes de tu sesión:',
+      safe: 'IGLESIA SEGURA Y PROTECCIÓN INFANTIL', remind: 'Enviar un recordatorio amable',
+      tSessions: 'Sesiones', tActions: 'Acciones', tGrowth: 'Crecimiento', tPrayer: 'Oración',
+      carry: 'PENDIENTE DE LA ÚLTIMA VEZ', newNote: 'NUEVA NOTA DE SESIÓN · PRIVADA',
+      qHow: '¿Cómo estás, de verdad?', qAlive: '¿Qué tiene vida ahora mismo?', qHard: '¿Qué es difícil?', qActs: 'Acciones acordadas', onePer: '· una por línea',
+      saveNote: 'Guardar nota de sesión', earlier: 'SESIONES ANTERIORES', alive: 'Con vida:', hard: 'Difícil:', today: 'Hoy', daysAgo: 'Hace {n} días',
+      noActions: 'No hay acciones abiertas. Aparecerán aquí desde tus notas de sesión.',
+      growthLic: 'Lo que pidió el comité antes de la ordenación. Márquenlo juntos a medida que suceda.',
+      growthOrd: 'Metas de desarrollo continuo que han acordado juntos.',
+      draft: 'Redactar el informe del mentor a partir de las notas',
+      noPrayers: 'No hay peticiones de oración por ahora.',
+      prayerNote: 'Los pastores las comparten desde su propio portal, para que puedas orar antes de reunirse.',
+      bookNext: 'Agendar próxima sesión', move: 'Cambiar sesión', escalate: 'Plantear una inquietud a Marta',
+      tBooked: 'Sesión con {name} agendada para el {day}. Recibirá una invitación por {channel}, en {lang}, en su zona horaria, con un recordatorio el día antes.', chEmail: 'correo electrónico', chWhatsApp: 'WhatsApp', chSms: 'SMS', chLabel: 'Prefiere {channel}',
+      tNoteSaved: 'Nota de sesión guardada en privado.', tActs1: ' 1 acción te esperará al inicio de tu próxima sesión.', tActsN: ' {n} acciones te esperarán al inicio de tu próxima sesión.',
+      tRemind: 'Recordatorio enviado a {first} por {channel}, en {lang}, con un enlace para agendar o renovar. Su Ministry Hub muestra la misma fecha.',
+      tEscalate: 'Compartido confidencialmente con Marta Castillo. Ella te contactará primero a ti, no a {first}.',
+      tDraft1: 'Borrador del informe del mentor para {name} creado a partir de 1 nota de sesión. Solo tú puedes verlo hasta que lo envíes.',
+      tDraftN: 'Borrador del informe del mentor para {name} creado a partir de {n} notas de sesión. Solo tú puedes verlo hasta que lo envíes.',
+      langNote: 'Este portal y tus recordatorios aparecerán ahora en este idioma.',
+      credOrd: 'Ordenado/a', credLic: 'Con licencia · año {n}', credLsm: 'Licencia para ministerio específico', credNew: 'Licencia 4 dic · recién asignado'
+    };
+    const vi = {
+      role: 'Mục sư Lãnh đạo', navPeople: 'Mục sư của tôi', navCal: 'Lịch', navNotes: 'Ghi chú', navRes: 'Tài nguyên', lang: 'Ngôn ngữ',
+      eyebrow: 'HUẤN LUYỆN & CHĂM SÓC', sample: 'DỮ LIỆU MẪU', aiNote: 'Bản dịch nháp bằng AI · đang chờ kiểm duyệt',
+      h1: 'Bạn đồng hành cùng {n} mục sư.',
+      lead: 'Các mục sư được ghép với bạn sau khi được cấp phép. Ghi chú của bạn là riêng tư.',
+      s1l: 'Buổi gặp đã đặt', s1s: 'Trong hai tuần tới', s2l: 'Chưa có buổi gặp', s2s: 'Kéo vào một ngày',
+      s3l: 'Việc cần làm', s3s: 'Chuyển tiếp giữa các buổi', s4l: 'Lời cầu nguyện', s4s: 'Được chia sẻ với bạn',
+      twoWeeks: 'Hai tuần tới', help: 'Kéo một mục sư vào một ngày để đặt buổi gặp. Họ nhận lời mời theo múi giờ của mình.',
+      wd: ['T2', 'T3', 'T4', 'T5', 'T6'], dayFmt: '{w} {d}/12',
+      fAll: 'Tất cả', fBooked: 'Đã đặt buổi gặp', fOpen: 'Chưa đặt buổi gặp', fLic: 'Đã cấp phép, hướng đến phong chức',
+      firstBooked: 'Đã đặt buổi gặp đầu tiên', metToday: 'Đã gặp hôm nay', lastDays: 'Gặp lần cuối {n} ngày trước', lastWeeks: 'Gặp lần cuối {n} tuần trước',
+      next: 'Tiếp theo: {day}', noSession: 'Chưa đặt buổi gặp',
+      act1: '{n} việc chưa xong', actN: '{n} việc chưa xong', pr1: '{n} lời cầu nguyện', prN: '{n} lời cầu nguyện',
+      cpTrain: 'Tập huấn bảo vệ trẻ em', cpCheck: 'Kiểm tra lý lịch', cpCard: '{item}: {when}',
+      lapsed: 'đã hết hạn {n} ngày', renews: 'gia hạn sau {n} ngày', lapsedD: 'Đã hết hạn {n} ngày', renewsD: 'Gia hạn sau {n} ngày',
+      open: 'Mở {name}', close: 'Đóng', details: 'Chi tiết mục sư',
+      season: 'GIAI ĐOẠN HIỆN TẠI · THEO LỜI BẠN', pulse: 'Chia sẻ trước buổi gặp:',
+      safe: 'HỘI THÁNH AN TOÀN & BẢO VỆ TRẺ EM', remind: 'Gửi lời nhắc thân thiện',
+      tSessions: 'Buổi gặp', tActions: 'Việc cần làm', tGrowth: 'Phát triển', tPrayer: 'Cầu nguyện',
+      carry: 'CHUYỂN TIẾP TỪ LẦN TRƯỚC', newNote: 'GHI CHÚ BUỔI GẶP MỚI · RIÊNG TƯ',
+      qHow: 'Bạn thật sự thế nào?', qAlive: 'Điều gì đang sống động lúc này?', qHard: 'Điều gì đang khó khăn?', qActs: 'Việc đã thống nhất', onePer: '· mỗi dòng một việc',
+      saveNote: 'Lưu ghi chú', earlier: 'CÁC BUỔI TRƯỚC', alive: 'Sống động:', hard: 'Khó khăn:', today: 'Hôm nay', daysAgo: '{n} ngày trước',
+      noActions: 'Không có việc nào đang mở. Chúng sẽ xuất hiện ở đây từ ghi chú buổi gặp.',
+      growthLic: 'Những gì ủy ban yêu cầu trước khi phong chức. Cùng đánh dấu khi hoàn thành.',
+      growthOrd: 'Các mục tiêu phát triển mà hai bên đã thống nhất.',
+      draft: 'Soạn báo cáo của người cố vấn từ ghi chú',
+      noPrayers: 'Hiện chưa có lời cầu nguyện nào.',
+      prayerNote: 'Mục sư chia sẻ từ cổng thông tin của họ để bạn có thể cầu nguyện trước khi gặp.',
+      bookNext: 'Đặt buổi gặp tiếp theo', move: 'Đổi buổi gặp', escalate: 'Báo mối lo ngại cho Marta',
+      tBooked: 'Đã đặt buổi gặp với {name} vào {day}. Họ nhận lời mời qua {channel}, bằng {lang}, theo múi giờ của họ, kèm lời nhắc một ngày trước.', chEmail: 'email', chWhatsApp: 'WhatsApp', chSms: 'tin nhắn SMS', chLabel: 'Ưu tiên {channel}',
+      tNoteSaved: 'Đã lưu ghi chú riêng tư.', tActs1: ' 1 việc sẽ chờ bạn ở đầu buổi gặp tới.', tActsN: ' {n} việc sẽ chờ bạn ở đầu buổi gặp tới.',
+      tRemind: 'Đã gửi lời nhắc cho {first} qua {channel}, bằng {lang}, kèm đường dẫn để đặt lịch hoặc gia hạn. Ministry Hub của họ hiển thị cùng ngày.',
+      tEscalate: 'Đã chia sẻ bảo mật với Marta Castillo. Bà sẽ liên hệ với bạn trước, không phải {first}.',
+      tDraft1: 'Đã tạo bản nháp báo cáo người cố vấn cho {name} từ 1 ghi chú. Chỉ bạn thấy cho đến khi gửi.',
+      tDraftN: 'Đã tạo bản nháp báo cáo người cố vấn cho {name} từ {n} ghi chú. Chỉ bạn thấy cho đến khi gửi.',
+      langNote: 'Cổng thông tin và lời nhắc sẽ hiển thị bằng ngôn ngữ này.',
+      credOrd: 'Đã phong chức', credLic: 'Đã cấp phép · năm {n}', credLsm: 'Giấy phép mục vụ chuyên biệt', credNew: 'Cấp phép 4/12 · mới ghép'
+    };
+    const id = {
+      role: 'Pendeta Kepemimpinan', navPeople: 'Pendeta saya', navCal: 'Kalender', navNotes: 'Catatan', navRes: 'Sumber daya', lang: 'Bahasa',
+      eyebrow: 'PEMBINAAN & PENDAMPINGAN', sample: 'DATA CONTOH', aiNote: 'Terjemahan awal oleh AI · menunggu peninjauan',
+      h1: 'Anda mendampingi {n} pendeta.',
+      lead: 'Pendeta dipasangkan dengan Anda setelah mereka menerima lisensi. Catatan Anda bersifat pribadi.',
+      s1l: 'Sesi terjadwal', s1s: 'Dalam dua minggu ke depan', s2l: 'Belum ada sesi', s2s: 'Seret ke salah satu hari',
+      s3l: 'Tindakan terbuka', s3s: 'Dibawa ke sesi berikutnya', s4l: 'Pokok doa', s4s: 'Dibagikan kepada Anda',
+      twoWeeks: 'Dua minggu ke depan', help: 'Seret pendeta ke salah satu hari untuk menjadwalkan sesi. Mereka menerima undangan sesuai zona waktu mereka.',
+      wd: ['Sen', 'Sel', 'Rab', 'Kam', 'Jum'], dayFmt: '{w}, {d} Des',
+      fAll: 'Semua', fBooked: 'Sesi terjadwal', fOpen: 'Belum ada sesi', fLic: 'Berlisensi, menuju penahbisan',
+      firstBooked: 'Sesi pertama terjadwal', metToday: 'Bertemu hari ini', lastDays: 'Terakhir bertemu {n} hari lalu', lastWeeks: 'Terakhir bertemu {n} minggu lalu',
+      next: 'Berikutnya: {day}', noSession: 'Belum ada sesi',
+      act1: '{n} tindakan terbuka', actN: '{n} tindakan terbuka', pr1: '{n} pokok doa', prN: '{n} pokok doa',
+      cpTrain: 'Pelatihan perlindungan anak', cpCheck: 'Pemeriksaan latar belakang', cpCard: '{item} {when}',
+      lapsed: 'kedaluwarsa {n} hari lalu', renews: 'diperpanjang dalam {n} hari', lapsedD: 'Kedaluwarsa {n} hari lalu', renewsD: 'Diperpanjang dalam {n} hari',
+      open: 'Buka {name}', close: 'Tutup', details: 'Detail pendeta',
+      season: 'MUSIM SAAT INI · DENGAN KATA-KATA ANDA', pulse: 'Dibagikan sebelum sesi Anda:',
+      safe: 'GEREJA AMAN & PERLINDUNGAN ANAK', remind: 'Kirim pengingat ramah',
+      tSessions: 'Sesi', tActions: 'Tindakan', tGrowth: 'Pertumbuhan', tPrayer: 'Doa',
+      carry: 'DIBAWA DARI SESI SEBELUMNYA', newNote: 'CATATAN SESI BARU · PRIBADI',
+      qHow: 'Bagaimana keadaan Anda, sungguh?', qAlive: 'Apa yang sedang hidup saat ini?', qHard: 'Apa yang sulit?', qActs: 'Tindakan yang disepakati', onePer: '· satu per baris',
+      saveNote: 'Simpan catatan sesi', earlier: 'SESI SEBELUMNYA', alive: 'Hidup:', hard: 'Sulit:', today: 'Hari ini', daysAgo: '{n} hari lalu',
+      noActions: 'Tidak ada tindakan terbuka. Tindakan akan muncul di sini dari catatan sesi Anda.',
+      growthLic: 'Yang diminta komite sebelum penahbisan. Centang bersama saat terlaksana.',
+      growthOrd: 'Tujuan pengembangan berkelanjutan yang telah Anda sepakati bersama.',
+      draft: 'Susun draf laporan mentor dari catatan sesi',
+      noPrayers: 'Belum ada pokok doa yang dibagikan.',
+      prayerNote: 'Pendeta membagikannya dari portal mereka sendiri, agar Anda dapat berdoa sebelum bertemu.',
+      bookNext: 'Jadwalkan sesi berikutnya', move: 'Pindahkan sesi', escalate: 'Sampaikan kekhawatiran kepada Marta',
+      tBooked: 'Sesi dengan {name} dijadwalkan pada {day}. Mereka menerima undangan lewat {channel}, dalam {lang}, sesuai zona waktu mereka, dengan pengingat sehari sebelumnya.', chEmail: 'email', chWhatsApp: 'WhatsApp', chSms: 'SMS', chLabel: 'Lebih suka {channel}',
+      tNoteSaved: 'Catatan sesi disimpan secara pribadi.', tActs1: ' 1 tindakan akan menunggu di awal sesi berikutnya.', tActsN: ' {n} tindakan akan menunggu di awal sesi berikutnya.',
+      tRemind: 'Pengingat dikirim ke {first} lewat {channel}, dalam {lang}, dengan tautan untuk menjadwalkan atau memperpanjang. Ministry Hub mereka menampilkan tanggal yang sama.',
+      tEscalate: 'Dibagikan secara rahasia kepada Marta Castillo. Ia akan menghubungi Anda terlebih dahulu, bukan {first}.',
+      tDraft1: 'Draf laporan mentor untuk {name} dibuat dari 1 catatan sesi. Hanya Anda yang dapat melihatnya sampai Anda mengirimkannya.',
+      tDraftN: 'Draf laporan mentor untuk {name} dibuat dari {n} catatan sesi. Hanya Anda yang dapat melihatnya sampai Anda mengirimkannya.',
+      langNote: 'Portal ini dan pengingat Anda kini tampil dalam bahasa ini.',
+      credOrd: 'Ditahbiskan', credLic: 'Berlisensi · tahun {n}', credLsm: 'Lisensi pelayanan khusus', credNew: 'Lisensi 4 Des · baru dipasangkan'
+    };
+    const ht = {
+      role: 'Minis lidèchip', navPeople: 'Pastè mwen yo', navCal: 'Kalandriye', navNotes: 'Nòt', navRes: 'Resous', lang: 'Lang',
+      eyebrow: 'KOCHING AK SWEN', sample: 'DONE EGZANP', aiNote: 'Premye tradiksyon pa AI · ap tann revizyon',
+      h1: 'W ap mache ansanm ak {n} pastè.',
+      lead: 'Yo asiyen pastè yo ba ou yon fwa yo resevwa lisans yo. Nòt ou yo prive.',
+      s1l: 'Sesyon ki pwograme', s1s: 'Nan de semèn k ap vini yo', s2l: 'Poko gen sesyon', s2s: 'Trennen yo sou yon jou',
+      s3l: 'Aksyon ki louvri', s3s: 'Pase de yon sesyon a lòt', s4l: 'Demann lapriyè', s4s: 'Yo pataje avè w',
+      twoWeeks: 'De semèn k ap vini yo', help: 'Trennen yon pastè sou yon jou pou pwograme yon sesyon. Y ap resevwa envitasyon an nan pwòp lè zòn yo.',
+      wd: ['len', 'mad', 'mèk', 'jed', 'van'], dayFmt: '{w} {d} des',
+      fAll: 'Tout moun', fBooked: 'Sesyon pwograme', fOpen: 'Pa gen sesyon pwograme', fLic: 'Gen lisans, pou rive nan òdinasyon',
+      firstBooked: 'Premye sesyon pwograme', metToday: 'Rankontre jodi a', lastDays: 'Dènye rankont {n} jou de sa', lastWeeks: 'Dènye rankont {n} semèn de sa',
+      next: 'Pwochen: {day}', noSession: 'Pa gen sesyon pwograme',
+      act1: '{n} aksyon ki louvri', actN: '{n} aksyon ki louvri', pr1: '{n} demann lapriyè', prN: '{n} demann lapriyè',
+      cpTrain: 'Fòmasyon pwoteksyon timoun', cpCheck: 'Verifikasyon dosye', cpCard: '{item}: {when}',
+      lapsed: 'ekspire depi {n} jou', renews: 'renouvle nan {n} jou', lapsedD: 'Ekspire depi {n} jou', renewsD: 'Renouvle nan {n} jou',
+      open: 'Louvri {name}', close: 'Fèmen', details: 'Detay pastè a',
+      season: 'SEZON KOUNYE A · AK PWÒP MO OU', pulse: 'Pataje anvan sesyon ou:',
+      safe: 'LEGLIZ AN SEKIRITE AK PWOTEKSYON TIMOUN', remind: 'Voye yon ti rapèl',
+      tSessions: 'Sesyon', tActions: 'Aksyon', tGrowth: 'Kwasans', tPrayer: 'Lapriyè',
+      carry: 'SA KI RETE DEPI DÈNYE FWA', newNote: 'NOUVO NÒT SESYON · PRIVE',
+      qHow: 'Kijan ou ye, toutbon?', qAlive: 'Kisa ki vivan kounye a?', qHard: 'Kisa ki difisil?', qActs: 'Aksyon nou dakò sou yo', onePer: '· youn pa liy',
+      saveNote: 'Sove nòt sesyon an', earlier: 'SESYON ANVAN YO', alive: 'Vivan:', hard: 'Difisil:', today: 'Jodi a', daysAgo: '{n} jou de sa',
+      noActions: 'Pa gen aksyon ki louvri. Y ap parèt isit la apati nòt sesyon ou yo.',
+      growthLic: 'Sa komite a te mande anvan òdinasyon. Make yo ansanm lè yo fèt.',
+      growthOrd: 'Objektif devlopman nou te dakò sou yo ansanm.',
+      draft: 'Prepare rapò mantò a apati nòt sesyon yo',
+      noPrayers: 'Pa gen demann lapriyè pou kounye a.',
+      prayerNote: 'Pastè yo pataje yo nan pwòp pòtay yo, konsa ou ka priye anvan nou rankontre.',
+      bookNext: 'Pwograme pwochen sesyon', move: 'Chanje sesyon an', escalate: 'Pataje yon enkyetid ak Marta',
+      tBooked: 'Sesyon ak {name} pwograme pou {day}. Y ap resevwa yon envitasyon pa {channel}, an {lang}, nan pwòp lè zòn yo, ak yon rapèl jou anvan an.', chEmail: 'imèl', chWhatsApp: 'WhatsApp', chSms: 'SMS', chLabel: 'Prefere {channel}',
+      tNoteSaved: 'Nòt sesyon an sove an prive.', tActs1: ' 1 aksyon ap tann ou nan kòmansman pwochen sesyon an.', tActsN: ' {n} aksyon ap tann ou nan kòmansman pwochen sesyon an.',
+      tRemind: 'Rapèl voye bay {first} pa {channel}, an {lang}, ak yon lyen pou pwograme oswa renouvle. Ministry Hub li a montre menm dat la.',
+      tEscalate: 'Pataje an konfidans ak Marta Castillo. L ap kontakte ou anvan, pa {first}.',
+      tDraft1: 'Bouyon rapò mantò pou {name} kreye apati 1 nòt sesyon. Se ou sèl ki ka wè l jiskaske ou voye l.',
+      tDraftN: 'Bouyon rapò mantò pou {name} kreye apati {n} nòt sesyon. Se ou sèl ki ka wè l jiskaske ou voye l.',
+      langNote: 'Pòtay sa a ak rapèl ou yo ap parèt nan lang sa a kounye a.',
+      credOrd: 'Òdone', credLic: 'Gen lisans · ane {n}', credLsm: 'Lisans pou yon ministè espesifik', credNew: 'Lisans 4 des · fèk asiyen'
+    };
+    const zh = {
+      role: '領導牧者', navPeople: '我的牧者', navCal: '行事曆', navNotes: '筆記', navRes: '資源', lang: '語言',
+      eyebrow: '輔導與關懷', sample: '範例資料', aiNote: 'AI 初稿翻譯 · 待審閱',
+      h1: '您正陪伴 {n} 位牧者同行。',
+      lead: '牧者取得執照後才會與您配對。您的筆記僅您本人可見。',
+      s1l: '已預約會談', s1s: '未來兩週內', s2l: '尚未預約', s2s: '拖曳到某一天即可預約',
+      s3l: '待辦事項', s3s: '延續到下次會談', s4l: '代禱事項', s4s: '與您分享的',
+      twoWeeks: '未來兩週', help: '將牧者拖曳到某一天即可預約會談。對方會依其時區收到邀請。',
+      wd: ['週一', '週二', '週三', '週四', '週五'], dayFmt: '12月{d}日 {w}',
+      fAll: '全部', fBooked: '已預約', fOpen: '尚未預約', fLic: '已獲執照，邁向按立',
+      firstBooked: '已預約首次會談', metToday: '今天已會談', lastDays: '上次會談：{n} 天前', lastWeeks: '上次會談：{n} 週前',
+      next: '下次：{day}', noSession: '尚未預約會談',
+      act1: '{n} 項待辦', actN: '{n} 項待辦', pr1: '{n} 項代禱', prN: '{n} 項代禱',
+      cpTrain: '兒童保護培訓', cpCheck: '背景審查', cpCard: '{item}：{when}',
+      lapsed: '已逾期 {n} 天', renews: '{n} 天後需更新', lapsedD: '已逾期 {n} 天', renewsD: '{n} 天後需更新',
+      open: '開啟 {name}', close: '關閉', details: '牧者詳情',
+      season: '目前的季節 · 用您的話描述', pulse: '會談前分享：',
+      safe: '安全教會與兒童保護', remind: '發送溫馨提醒',
+      tSessions: '會談', tActions: '待辦', tGrowth: '成長', tPrayer: '代禱',
+      carry: '上次延續下來的', newNote: '新會談筆記 · 私密',
+      qHow: '您真正的近況如何？', qAlive: '此刻什麼最有生命力？', qHard: '什麼讓您感到艱難？', qActs: '議定的行動', onePer: '· 每行一項',
+      saveNote: '儲存會談筆記', earlier: '過往會談', alive: '有生命力：', hard: '艱難：', today: '今天', daysAgo: '{n} 天前',
+      noActions: '目前沒有待辦事項。會談筆記中的行動會顯示在這裡。',
+      growthLic: '委員會在按立前提出的要求。完成時一起勾選。',
+      growthOrd: '你們共同議定的持續成長目標。',
+      draft: '根據會談筆記草擬導師報告',
+      noPrayers: '目前沒有代禱事項。',
+      prayerNote: '牧者從自己的入口網站分享，讓您在會談前為他們禱告。',
+      bookNext: '預約下次會談', move: '更改會談', escalate: '向 Marta 提出關切',
+      tBooked: '已預約與 {name} 於 {day} 會談。對方將透過{channel}以{lang}收到邀請，依其時區，並在前一天收到提醒。', chEmail: '電子郵件', chWhatsApp: 'WhatsApp', chSms: '簡訊', chLabel: '偏好{channel}',
+      tNoteSaved: '會談筆記已私密儲存。', tActs1: '1 項行動將在下次會談開始時等著您。', tActsN: '{n} 項行動將在下次會談開始時等著您。',
+      tRemind: '已透過{channel}以{lang}向 {first} 發送提醒，並附上預約或更新的連結。其 Ministry Hub 顯示相同日期。',
+      tEscalate: '已保密分享給 Marta Castillo。她會先聯絡您，而不是 {first}。',
+      tDraft1: '已根據 1 則會談筆記為 {name} 建立導師報告草稿。在您送出前只有您看得到。',
+      tDraftN: '已根據 {n} 則會談筆記為 {name} 建立導師報告草稿。在您送出前只有您看得到。',
+      langNote: '此入口網站與您的提醒將以此語言顯示。',
+      credOrd: '已按立', credLic: '已獲執照 · 第 {n} 年', credLsm: '特定事工執照', credNew: '12月4日執照決定 · 新配對'
+    };
+    const DB = {"en": {"dbH": "Your care rhythm", "dbSample": "SAMPLE DATA", "dbNote": "For you as a coach. Nothing here ranks or compares pastors.", "dbHeld": "Sessions held this month", "dbHeldNote": "Conversations in the last 30 days.", "dbNoBook": "No session booked yet", "dbNoBookNone": "Everyone has a session booked.", "dbRenew": "Safeguarding renewals in the next 90 days", "dbRenewNone": "Nothing due in the next 90 days.", "dbInDays": "in {n} days", "dbLapsed": "lapsed {n} days ago", "dbCarry": "Waiting to pick up together", "dbCarryNote": "{n} actions carried over from earlier sessions."}, "es": {"dbH": "Tu ritmo de acompañamiento", "dbSample": "DATOS DE EJEMPLO", "dbNote": "Para ti como acompañante. Nada aquí clasifica ni compara a los pastores.", "dbHeld": "Sesiones de este mes", "dbHeldNote": "Conversaciones de los últimos 30 días.", "dbNoBook": "Aún sin sesión agendada", "dbNoBookNone": "Todos tienen una sesión agendada.", "dbRenew": "Renovaciones de protección en los próximos 90 días", "dbRenewNone": "Nada vence en los próximos 90 días.", "dbInDays": "en {n} días", "dbLapsed": "venció hace {n} días", "dbCarry": "Pendiente de retomar juntos", "dbCarryNote": "{n} acciones pendientes de sesiones anteriores."}, "vi": {"dbH": "Nhịp chăm sóc của bạn", "dbSample": "DỮ LIỆU MẪU", "dbNote": "Dành cho bạn với vai trò người đồng hành. Không xếp hạng hay so sánh mục sư.", "dbHeld": "Buổi gặp trong tháng này", "dbHeldNote": "Các cuộc trò chuyện trong 30 ngày qua.", "dbNoBook": "Chưa đặt buổi gặp", "dbNoBookNone": "Mọi người đều đã có lịch gặp.", "dbRenew": "Gia hạn bảo vệ trong 90 ngày tới", "dbRenewNone": "Không có gì đến hạn trong 90 ngày tới.", "dbInDays": "còn {n} ngày", "dbLapsed": "đã quá hạn {n} ngày", "dbCarry": "Chờ cùng nhau tiếp tục", "dbCarryNote": "{n} việc còn mang sang từ các buổi trước."}, "id": {"dbH": "Ritme pendampingan Anda", "dbSample": "DATA CONTOH", "dbNote": "Untuk Anda sebagai pendamping. Tidak ada yang memeringkat atau membandingkan pendeta.", "dbHeld": "Sesi bulan ini", "dbHeldNote": "Percakapan dalam 30 hari terakhir.", "dbNoBook": "Belum ada sesi terjadwal", "dbNoBookNone": "Semua sudah memiliki sesi terjadwal.", "dbRenew": "Pembaruan perlindungan dalam 90 hari ke depan", "dbRenewNone": "Tidak ada yang jatuh tempo dalam 90 hari.", "dbInDays": "dalam {n} hari", "dbLapsed": "lewat {n} hari", "dbCarry": "Menunggu dibahas bersama", "dbCarryNote": "{n} tindakan berlanjut dari sesi sebelumnya."}, "ht": {"dbH": "Ritm akonpayman ou", "dbSample": "DONE EGZANP", "dbNote": "Pou ou kòm akonpayatè. Anyen isit la pa klase ni konpare pastè yo.", "dbHeld": "Sesyon mwa sa a", "dbHeldNote": "Konvèsasyon nan 30 dènye jou yo.", "dbNoBook": "Poko gen sesyon pwograme", "dbNoBookNone": "Tout moun gen yon sesyon pwograme.", "dbRenew": "Renouvèlman pwoteksyon nan 90 pwochen jou yo", "dbRenewNone": "Pa gen anyen ki dwe fèt nan 90 jou.", "dbInDays": "nan {n} jou", "dbLapsed": "ekspire depi {n} jou", "dbCarry": "Ap tann pou nou repran ansanm", "dbCarryNote": "{n} aksyon ki rete depi sesyon anvan yo."}, "zh": {"dbH": "您的陪伴節奏", "dbSample": "範例資料", "dbNote": "供您作為陪伴者使用。這裡不對牧者排名或比較。", "dbHeld": "本月面談次數", "dbHeldNote": "過去 30 天內的談話。", "dbNoBook": "尚未安排面談", "dbNoBookNone": "每位都已安排面談。", "dbRenew": "未來 90 天的保護更新", "dbRenewNone": "未來 90 天沒有到期項目。", "dbInDays": "{n} 天後", "dbLapsed": "已過期 {n} 天", "dbCarry": "等待一起延續", "dbCarryNote": "{n} 項行動自先前面談延續。"}};
+    [[en, 'en'], [es, 'es'], [vi, 'vi'], [id, 'id'], [ht, 'ht'], [zh, 'zh']].forEach(p => Object.assign(p[0], DB[p[1]]));
+    return { en: en, es: es, vi: vi, id: id, ht: ht, 'zh-Hant': zh };
+  }
+  T() {
+    const D = this.dict();
+    return Object.assign({}, D.en, D[this.state.lang] || {});
+  }
+  fmt(s, o) {
+    return String(s).replace(/\{(\w+)\}/g, (m, k) => (o && o[k] !== undefined ? o[k] : m));
+  }
+  dayNums() { return [7, 8, 9, 10, 11, 14, 15, 16, 17, 18]; }
+  dayLabel(t, i) { return this.fmt(t.dayFmt, { w: t.wd[i % 5], d: this.dayNums()[i] }); }
+  chText(t, p) { return p.channel === 'whatsapp' ? t.chWhatsApp : p.channel === 'sms' ? t.chSms : t.chEmail; }
+  credText(t, p) {
+    const c = p.cred;
+    if (c === 'ord') return t.credOrd;
+    if (c === 'lsm') return t.credLsm;
+    if (c === 'new') return t.credNew;
+    if (c.indexOf('lic') === 0) return this.fmt(t.credLic, { n: c.slice(3) });
+    return c;
+  }
+  seed() {
+    const A = (arr) => arr.map(t => ({ t: t, done: false }));
+    const ALIVE = ['Small groups have real energy', 'New families joining', 'Preaching through Acts', 'Youth night growing'];
+    const HARD = ['Tiredness after a busy season', 'Tension on the leadership team', 'Finances are tight', 'Juggling family and ministry'];
+    const raw = [
+      { id: 'p1', channel: 'whatsapp', name: 'María Gómez', initials: 'MG', church: 'Iglesia Nueva Esperanza', place: 'Norristown, PA', lang: 'Español', cred: 'lic2', licensed: true, season: 'Carrying a lot: a building project and a new baby', last: 41, next: null, actions: A(['Share sabbath plan with elders']), prayers: ['Wisdom for the building decision'], pulse: 'Energy 2 of 5 · sleep patchy · would value a call', growth: [{ t: 'Anabaptist history course', done: true }, { t: 'Clinical pastoral education unit', done: false }, { t: 'Preach on peace theology and reflect', done: false }] },
+      { id: 'p2', channel: 'sms', name: 'Thanh Nguyen', initials: 'TN', church: 'Tin Lành Bình An', place: 'Philadelphia, PA', lang: 'Tiếng Việt', cred: 'ord', season: 'Settled and steady; mentoring two younger leaders', last: 12, next: { d: 1, time: '10:00 ET' }, actions: A(['Introduce young leaders to Mosaic Institute']), prayers: [], pulse: 'Energy 4 of 5', growth: [{ t: 'Plan a sabbatical for 2027', done: false }] },
+      { id: 'p3', channel: 'email', name: 'Ruth Hershberger', initials: 'RH', church: 'Riverbend Fellowship', place: 'Souderton, PA', lang: 'English', cred: 'ord', season: 'Getting ready for a spring sabbatical', last: 26, next: { d: 2, time: '14:00 ET' }, actions: A(['Draft sabbatical cover plan']), prayers: ['Rest and renewal'], pulse: '', growth: [{ t: 'Sabbatical plan agreed with congregation', done: false }] },
+      { id: 'p4', channel: 'whatsapp', name: 'Budi Santoso', initials: 'BS', church: 'Jemaat Kasih', place: 'Philadelphia, PA', lang: 'Bahasa Indonesia', cred: 'lic1', licensed: true, season: 'Finding his feet in a bilingual congregation', last: 33, next: null, actions: A(['Choose a mentor']), prayers: ['Unity between first and second generation'], pulse: '', growth: [{ t: 'Agree a mentor', done: false }, { t: 'Intro to Mosaic', done: true }, { t: 'Theological reflection paper', done: false }] },
+      { id: 'p5', channel: 'whatsapp', name: 'Jean-Baptiste Louis', initials: 'JL', church: 'Legliz Lavi Nouvo', place: 'Miami, FL', lang: 'Kreyòl ayisyen', cred: 'lsm', licensed: true, season: 'Energised: the youth ministry is growing fast', last: 8, next: { d: 3, time: '19:00 ET' }, actions: [], prayers: ['More volunteers for youth night'], pulse: 'Energy 5 of 5', growth: [{ t: 'Youth ministry training', done: false }] },
+      { id: 'p6', channel: 'sms', name: 'David Lin', initials: 'DL', church: 'Harvest Chinese Fellowship', place: 'New York, NY', lang: '中文', cred: 'ord', season: 'Grieving his father; asked to talk this week', last: 52, next: null, actions: A(['Connect David with pastoral care fund']), prayers: ['Comfort for the Lin family'], pulse: 'Would like to talk soon', growth: [] },
+      { id: 'p7', channel: 'email', name: 'Kevin Brubaker', initials: 'KB', church: 'Meadow Creek Mennonite', place: 'Harleysville, PA', lang: 'English', cred: 'lic3', licensed: true, season: 'Preparing for his ordination interview', last: 19, next: { d: 8, time: '09:30 ET' }, actions: A(['Gather congregational discernment letter']), prayers: [], pulse: '', growth: [{ t: 'Statement on ordination', done: true }, { t: 'Congregational discernment letter', done: false }, { t: "Mentor's report", done: false }] },
+      { id: 'p8', channel: 'whatsapp', name: 'Ana Torres', initials: 'AT', church: 'Iglesia Camino de Paz', place: 'Orlando, FL', lang: 'Español', cred: 'ord', season: 'Planting a second Spanish-speaking congregation', last: 4, next: { d: 6, time: '11:00 ET' }, actions: [], prayers: ['A meeting place for the new plant'], pulse: '', growth: [] },
+      { id: 'p9', channel: 'email', name: 'Steve Jones', initials: 'SJ', church: 'ReWild', place: 'Cornwall, UK', lang: 'English', cred: 'new', licensed: true, season: 'Just starting out, with the licensing decision this week', last: null, next: { d: 0, time: '15:00 UK · 10:00 ET' }, actions: A(['First session: get to know each other']), prayers: [], pulse: '', growth: [{ t: 'Agree a mentor', done: false }, { t: 'Plan licensing service', done: false }] },
+      { id: 'p10', channel: 'sms', name: 'Grace Kim', initials: 'GK', church: 'City Light Church', place: 'Lansdale, PA', lang: 'English', cred: 'ord', season: 'Navigating a staffing change', last: 29, next: null, actions: [], prayers: [], pulse: '', growth: [] }
+    ];
+    const AV = ['#B891C2', '#68B0AB', '#E5BB49', '#7A4E8A', '#2F7A5E', '#3F5A96', '#D9A73A', '#68B0AB', '#E5BB49', '#B891C2'];
+    const CP = [[21, 200], [140, 300], [9, 400], [300, 45], [75, 500], [-5, 280], [50, 250], [21, 365], [330, 330], [180, 30]];
+    return raw.map((p, i) => Object.assign(p, {
+      cpTrain: CP[i][0], cpCheck: CP[i][1],
+      av: AV[i],
+      avInk: ['#7A4E8A', '#2F7A5E', '#3F5A96'].indexOf(AV[i]) > -1 ? '#FFFFFF' : '#213054',
+      notes: p.last === null ? [] : [{ days: p.last, alive: ALIVE[i % 4], hard: HARD[i % 4] }]
+    }));
+  }
+  flash(msg) {
+    this.setState({ toast: msg });
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ toast: '' }), 3600);
+  }
+  componentWillUnmount() { clearTimeout(this._t); }
+  update(id, fn) {
+    this.setState({ pastors: this.state.pastors.map(p => p.id === id ? Object.assign({}, p, fn(p)) : p) });
+  }
+  bookOn(id, d) {
+    const p = this.state.pastors.find(x => x.id === id);
+    if (!p) return;
+    const t = this.T();
+    const time = p.place.indexOf('UK') > -1 ? '15:00 UK · 10:00 ET' : '10:00 ET';
+    this.setState({ pastors: this.state.pastors.map(x => x.id === id ? Object.assign({}, x, { next: { d: d, time: time } }) : x), dragId: null, over: -1 });
+    this.flash(this.fmt(t.tBooked, { name: p.name, day: this.dayLabel(t, d), lang: p.lang, channel: this.chText(t, p) }));
+  }
+  dash(t) {
+    const self = this;
+    const all = this.state.pastors;
+    const held = all.filter(p => p.last !== null && p.last <= 30).length;
+    const nob = all.filter(p => !p.next).map(p => ({ name: p.name }));
+    const ren = [];
+    all.forEach(p => {
+      [['cpTrain', t.cpTrain], ['cpCheck', t.cpCheck]].forEach(k => {
+        const d = p[k[0]];
+        if (typeof d === 'number' && d <= 90) ren.push({ d: d, name: p.name, what: k[1], when: d < 0 ? self.fmt(t.dbLapsed, { n: -d }) : self.fmt(t.dbInDays, { n: d }), style: 'flex:0 0 auto;font-weight:700;color:' + (d < 0 ? '#8E1B13' : d <= 30 ? '#8A6410' : '#1F4D3B') });
+      });
+    });
+    ren.sort((a, b) => a.d - b.d);
+    const carry = all.reduce((a, p) => a + p.actions.filter(x => !x.done).length, 0);
+    return { held: held, nob: nob, hasNob: nob.length > 0, noNob: nob.length === 0, ren: ren, noRen: ren.length === 0, carry: carry, carryNote: self.fmt(t.dbCarryNote, { n: carry }) };
+  }
+  renderVals() {
+    const st = this.state;
+    const self = this;
+    const t = this.T();
+    const fmt = (s, o) => self.fmt(s, o);
+    const all = st.pastors;
+    const lastLabel = (p) => p.last === null ? t.firstBooked : p.last === 0 ? t.metToday : p.last < 14 ? fmt(t.lastDays, { n: p.last }) : fmt(t.lastWeeks, { n: Math.round(p.last / 7) });
+    const nextLabel = (p) => p.next ? fmt(t.next, { day: self.dayLabel(t, p.next.d) }) : t.noSession;
+    const match = (p) => st.filter === 'all' ? true : st.filter === 'booked' ? !!p.next : st.filter === 'open' ? !p.next : st.filter === 'licensed' ? !!p.licensed : true;
+
+    const cpWhen = (d) => d < 0 ? fmt(t.lapsed, { n: -d }) : fmt(t.renews, { n: d });
+    const cpWhenD = (d) => d < 0 ? fmt(t.lapsedD, { n: -d }) : fmt(t.renewsD, { n: d });
+    const cpSoon = (p) => { const tr = p.cpTrain <= p.cpCheck; const d = tr ? p.cpTrain : p.cpCheck; return { d: d, text: fmt(t.cpCard, { item: tr ? t.cpTrain : t.cpCheck, when: cpWhen(d) }) }; };
+    const vals = (p) => {
+      const openActs = p.actions.filter(a => !a.done).length;
+      const cs = cpSoon(p);
+      return {
+        hasCp: cs.d <= 60, cpLabel: cs.text,
+        cpStyle: 'padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;' + (cs.d < 0 ? 'background:#FCE8E6;color:#8E1B13' : 'background:#FFF1C9;color:#5A410A'),
+        id: p.id, name: p.name, initials: p.initials, church: p.church, place: p.place, lang: p.lang, cred: self.credText(t, p), season: p.season,
+        openLabel: fmt(t.open, { name: p.name }),
+        lastLabel: lastLabel(p), nextLabel: nextLabel(p),
+        nextStyle: 'font-weight:700;color:' + (p.next ? '#1F5C57' : '#7A4E8A'),
+        hasActions: openActs > 0, actionsLabel: fmt(openActs === 1 ? t.act1 : t.actN, { n: openActs }),
+        hasPrayer: p.prayers.length > 0, prayerLabel: fmt(p.prayers.length === 1 ? t.pr1 : t.prN, { n: p.prayers.length }),
+        cardStyle: 'opacity:' + (st.dragId === p.id ? '.35' : '1') + (st.sel === p.id ? ';border-color:#213054;box-shadow:0 0 0 3px #E6E9F2,0 12px 28px rgba(33,48,84,.14)' : ''),
+        avStyle: 'flex:0 0 auto;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;background:' + p.av + ';color:' + p.avInk,
+        pick: () => self.setState({ sel: p.id, tab: 'notes', form: { how: '', alive: '', hard: '', acts: '' } }),
+        onDragStart: (e) => { try { e.dataTransfer.setData('text/plain', p.id); e.dataTransfer.effectAllowed = 'move'; } catch (err) {} self.setState({ dragId: p.id }); },
+        onDragEnd: () => { if (self.state.dragId) self.setState({ dragId: null, over: -1 }); }
+      };
+    };
+
+    const days = this.dayNums().map((num, i) => {
+      const items = all.filter(p => p.next && p.next.d === i);
+      const isOver = st.over === i;
+      return {
+        label: self.dayLabel(t, i),
+        style: 'min-height:112px;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px;box-sizing:border-box;transition:box-shadow .2s,background .2s;background:' + (isOver ? '#FBF4DE' : '#FFFFFF') + ';box-shadow:' + (isOver ? '0 0 0 3px #E5BB49' : 'inset 0 0 0 1px #E6E2DA') + (i === 5 ? ';margin-left:10px' : ''),
+        headStyle: 'font:700 13px "Josefin Sans","Noto Sans TC",sans-serif;letter-spacing:.08em;color:' + (i < 5 ? '#213054' : '#5A6378'),
+        items: items.map(p => ({
+          initials: p.initials, first: p.name.split(' ')[0], time: p.next.time,
+          av: 'flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:' + p.av + ';color:' + p.avInk,
+          style: 'all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:10px;background:#F1ECE3;color:#213054',
+          pick: () => self.setState({ sel: p.id, tab: 'notes' })
+        })),
+        onDragOver: (e) => { e.preventDefault(); if (self.state.over !== i) self.setState({ over: i }); },
+        onDragLeave: (e) => { if (e.currentTarget && e.relatedTarget && e.currentTarget.contains(e.relatedTarget)) return; if (self.state.over === i) self.setState({ over: -1 }); },
+        onDrop: (e) => { e.preventDefault(); let id = self.state.dragId; try { id = id || e.dataTransfer.getData('text/plain'); } catch (err) {} if (id) self.bookOn(id, i); }
+      };
+    });
+
+    const booked = all.filter(p => p.next).length;
+    const openActsAll = all.reduce((a, p) => a + p.actions.filter(x => !x.done).length, 0);
+    const prayers = all.reduce((a, p) => a + p.prayers.length, 0);
+    const FL = [['all', t.fAll, all.length], ['booked', t.fBooked, booked], ['open', t.fOpen, all.length - booked], ['licensed', t.fLic, all.filter(p => p.licensed).length]];
+
+    const sp = all.find(p => p.id === st.sel);
+    let sel = { name: '', initials: '', church: '', place: '', cred: '', lang: '', season: '', nextLabel: '', avBig: '', pulse: '', hasPulse: false, carry: [], hasCarry: false, notes: [], actions: [], noActions: true, growth: [], growthIntro: '', licensed: false, prayers: [], noPrayers: true, channel: '', cpTrain: '', cpCheck: '', cpTrainStyle: '', cpCheckStyle: '' };
+    if (sp) {
+      const box = (d) => 'flex:0 0 auto;width:24px;height:24px;border-radius:7px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:2px solid ' + (d ? '#2F7A5E' : '#B7AE9D') + ';background:' + (d ? '#2F7A5E' : '#FFFFFF');
+      const txt = (d) => d ? 'color:#7A8194;text-decoration:line-through' : 'color:#1B2333;font-weight:600';
+      const open = sp.actions.filter(a => !a.done);
+      const cpStyleFor = (d) => 'font-weight:700;color:' + (d < 0 ? '#8E1B13' : d <= 60 ? '#8A6410' : '#1F4D3B');
+      sel = {
+        cpTrain: cpWhenD(sp.cpTrain), cpCheck: cpWhenD(sp.cpCheck),
+        cpTrainStyle: cpStyleFor(sp.cpTrain), cpCheckStyle: cpStyleFor(sp.cpCheck),
+        name: sp.name, initials: sp.initials, church: sp.church, place: sp.place, cred: self.credText(t, sp), lang: sp.lang, channel: fmt(t.chLabel, { channel: self.chText(t, sp) }), season: sp.season, nextLabel: nextLabel(sp),
+        avBig: 'width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:19px;background:' + sp.av + ';color:' + sp.avInk + ';box-shadow:0 0 0 3px rgba(255,255,255,.35)',
+        pulse: sp.pulse, hasPulse: !!sp.pulse,
+        carry: open.map(a => ({ t: a.t })), hasCarry: open.length > 0,
+        notes: sp.notes.map(n => ({ when: n.days === 0 ? t.today : fmt(t.daysAgo, { n: n.days }), alive: n.alive, hard: n.hard })),
+        actions: sp.actions.map((a, k) => ({ t: a.t, done: a.done, aria: a.done ? 'true' : 'false', box: box(a.done), text: txt(a.done), toggle: () => self.update(sp.id, p => ({ actions: p.actions.map((x, j) => j === k ? { t: x.t, done: !x.done } : x) })) })),
+        noActions: sp.actions.length === 0,
+        growthIntro: sp.licensed ? t.growthLic : t.growthOrd,
+        growth: sp.growth.map((g, k) => ({ t: g.t, done: g.done, aria: g.done ? 'true' : 'false', box: box(g.done), text: txt(g.done), toggle: () => self.update(sp.id, p => ({ growth: p.growth.map((x, j) => j === k ? { t: x.t, done: !x.done } : x) })) })),
+        licensed: !!sp.licensed,
+        prayers: sp.prayers.map(x => ({ t: x })), noPrayers: sp.prayers.length === 0
+      };
+    }
+    const TABS = [['notes', t.tSessions], ['actions', t.tActions], ['growth', t.tGrowth], ['prayer', t.tPrayer]];
+    const f = st.form;
+    const setF = (k) => (e) => { const v = e && e.target ? e.target.value : ''; const nf = Object.assign({}, self.state.form); nf[k] = v; self.setState({ form: nf }); };
+
+    return {
+      t: t,
+      dash: this.dash(t),
+      langCode: st.lang,
+      langs: this.langs(),
+      notEnglish: st.lang !== 'en',
+      setLang: (e) => {
+        const v = e && e.target ? e.target.value : 'en';
+        try { window.localStorage.setItem('mosaic-portal-lang', v); } catch (err) {}
+        self.setState({ lang: v });
+        const D = self.dict();
+        const nt = Object.assign({}, D.en, D[v] || {});
+        self.flash(nt.langNote);
+      },
+      count: all.length,
+      h1: fmt(t.h1, { n: all.length }),
+      stats: [
+        { value: booked, label: t.s1l, sub: t.s1s, bg: '#E2F0EE', ink: '#1F5C57' },
+        { value: all.length - booked, label: t.s2l, sub: t.s2s, bg: '#F1E8F4', ink: '#5E3A6E' },
+        { value: openActsAll, label: t.s3l, sub: t.s3s, bg: '#FBF4DE', ink: '#6E4F0B' },
+        { value: prayers, label: t.s4l, sub: t.s4s, bg: '#E6E9F2', ink: '#213054' }
+      ],
+      days: days,
+      filters: FL.map(x => ({
+        label: x[1], n: x[2], aria: st.filter === x[0] ? 'true' : 'false',
+        style: st.filter === x[0] ? 'background:#213054;color:#FFFFFF' : 'background:#FFFFFF;color:#213054',
+        countStyle: 'min-width:22px;height:22px;padding:0 6px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;' + (st.filter === x[0] ? 'background:#E5BB49;color:#213054' : 'background:#F1ECE3;color:#213054'),
+        pick: () => self.setState({ filter: x[0] })
+      })),
+      pastors: all.filter(match).map(vals),
+      hasSel: !!sp, sel: sel,
+      tabs: TABS.map(x => ({ label: x[1], aria: st.tab === x[0] ? 'true' : 'false', style: st.tab === x[0] ? 'background:#FFFFFF;color:#213054;box-shadow:0 1px 3px rgba(33,48,84,.15)' : 'color:#4A5266', pick: () => self.setState({ tab: x[0] }) })),
+      isNotes: st.tab === 'notes', isActions: st.tab === 'actions', isGrowth: st.tab === 'growth', isPrayer: st.tab === 'prayer',
+      f: { how: f.how, alive: f.alive, hard: f.hard, acts: f.acts, setHow: setF('how'), setAlive: setF('alive'), setHard: setF('hard'), setActs: setF('acts') },
+      setSeason: (e) => { if (sp) { const v = e && e.target ? e.target.value : ''; self.update(sp.id, () => ({ season: v })); } },
+      saveNote: () => {
+        if (!sp) return;
+        const acts = (f.acts || '').split('\n').map(s => s.trim()).filter(Boolean);
+        self.setState({
+          pastors: self.state.pastors.map(p => p.id === sp.id ? Object.assign({}, p, {
+            last: 0,
+            notes: [{ days: 0, alive: f.alive || '—', hard: f.hard || '—' }].concat(p.notes),
+            actions: p.actions.concat(acts.map(x => ({ t: x, done: false })))
+          }) : p),
+          form: { how: '', alive: '', hard: '', acts: '' }
+        });
+        self.flash(t.tNoteSaved + (acts.length ? fmt(acts.length === 1 ? t.tActs1 : t.tActsN, { n: acts.length }) : ''));
+      },
+      bookLabel: sp && sp.next ? t.move : t.bookNext,
+      book: () => { if (!sp) return; const taken = all.filter(p => p.next).map(p => p.next.d); let d = 0; for (let i = 0; i < 10; i++) { if (taken.indexOf(i) === -1) { d = i; break; } } self.bookOn(sp.id, d); },
+      cpRemind: () => { if (sp) self.flash(fmt(t.tRemind, { first: sp.name.split(' ')[0], lang: sp.lang, channel: self.chText(t, sp) })); },
+      escalate: () => { if (sp) self.flash(fmt(t.tEscalate, { first: sp.name.split(' ')[0] })); },
+      draftReport: () => { if (sp) self.flash(fmt(sp.notes.length === 1 ? t.tDraft1 : t.tDraftN, { name: sp.name, n: sp.notes.length })); },
+      close: () => self.setState({ sel: null }),
+      hasToast: !!st.toast, toast: st.toast
+    };
+  }
+}
+</script>
+<script src="assets/morphdom-umd.min.js"></script>
+<script src="assets/dc-lite.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>#eh-coming{--p:#135C3C;--ink:#0E2A2B;--muted:#3E5653;--line:#B9C6C1;--bg:#EEF2EF;--panel:#E2EAE5;font-family:'Space Grotesk','Helvetica Neue',Arial,sans-serif;color:var(--ink);background:var(--bg);border-radius:16px;padding:clamp(24px,4vw,48px);max-width:1280px;width:100%;margin:0 auto;font-size:16px;line-height:1.45;box-sizing:border-box;overflow:hidden}
+#eh-coming *{box-sizing:border-box}
+#eh-coming p{margin:0}
+#eh-coming .ehc-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;flex-wrap:wrap;margin-bottom:28px}
+#eh-coming .ehc-kicker{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+#eh-coming h2{font-family:'Fraunces',Georgia,serif;font-weight:300;font-size:clamp(40px,6vw,68px);line-height:.98;margin:6px 0 0;color:var(--ink);letter-spacing:-.01em;text-transform:none}
+#eh-coming h2 em{color:var(--p);font-style:italic}
+#eh-coming .ehc-key{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+#eh-coming .ehc-key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--c);vertical-align:-1px}
+#eh-coming .ehc-grid{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,2.6fr);gap:20px;align-items:stretch}
+#eh-coming .ehc-feat{position:relative;height:100%;min-height:300px;background:var(--c);color:#fff;border-radius:14px;padding:28px 26px;overflow:hidden;display:flex;flex-direction:column;gap:6px}
+#eh-coming .ehc-rings{position:absolute;right:-70px;bottom:-70px;width:230px;height:230px;pointer-events:none}
+#eh-coming .ehc-rings circle{fill:none;stroke:#fff;stroke-opacity:.22;stroke-width:1.4}
+#eh-coming .ehc-flabel{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;opacity:.85;display:flex;align-items:center;gap:8px}
+#eh-coming .ehc-pulse{width:9px;height:9px;border-radius:50%;background:#fff;animation:ehc-pulse 1.6s ease-in-out infinite}
+#eh-coming .ehc-feat h3{font-family:'Fraunces',Georgia,serif;font-weight:300;font-size:clamp(32px,3.4vw,44px);line-height:1.02;margin:10px 0 0;color:#fff;text-transform:none;letter-spacing:-.01em}
+#eh-coming .ehc-forg{font-size:15px;opacity:.85}
+#eh-coming .ehc-fwhen{font-size:19px;font-weight:500;margin-top:auto !important;padding-top:18px}
+#eh-coming .ehc-fwhere{font-size:15px;opacity:.85}
+#eh-coming .ehc-fcat{align-self:flex-start;margin-top:12px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.18);padding:4px 10px;border-radius:99px;position:relative}
+#eh-coming .ehc-stripwrap{display:flex;flex-direction:column;gap:10px;min-width:0}
+#eh-coming .ehc-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#eh-coming .ehc-range{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+#eh-coming .ehc-navbtns{display:flex;gap:8px}
+#eh-coming .ehc-nav a{display:inline-block;font-family:'Space Grotesk',Arial,sans-serif;font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;text-decoration:none;color:var(--p);background:#fff;border:1px solid var(--line);padding:7px 14px;border-radius:99px;line-height:1.2;box-shadow:none}
+#eh-coming .ehc-nav a:hover{border-color:var(--p);background:#fff;color:var(--p)}
+#eh-coming .ehc-nav a[hidden]{display:none}
+#eh-coming .ehc-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;flex:1}
+#eh-coming .ehc-col{background:var(--panel);border-radius:12px;padding:12px 8px 10px;display:flex;flex-direction:column;min-width:0}
+#eh-coming .ehc-col.is-today{background:#fff;box-shadow:0 0 0 2px var(--p) inset}
+#eh-coming .ehc-colh{display:flex;flex-direction:column;align-items:center;padding-bottom:10px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+#eh-coming .ehc-colh span{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+#eh-coming .is-today .ehc-colh span{color:var(--p)}
+#eh-coming .ehc-colh b{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:30px;line-height:1.05}
+#eh-coming .ehc-colh small{font-size:12px;color:var(--muted)}
+#eh-coming .ehc-tiles{display:flex;flex-direction:column;gap:6px}
+#eh-coming .ehc-tile{background:#fff;border-left:4px solid var(--c);border-radius:6px;padding:6px 7px;opacity:0;animation:ehc-in .45s ease forwards}
+#eh-coming .is-today .ehc-tile{background:var(--bg)}
+#eh-coming .ehc-tile small{display:block;font-size:11.5px;font-weight:600;color:var(--muted)}
+#eh-coming .ehc-tile span{display:block;font-size:13.5px;line-height:1.25;overflow-wrap:anywhere}
+#eh-coming .ehc-tile.is-sp{background:#FBF3E0;border-left-color:#D99A1E}
+#eh-coming .ehc-tile.is-past{opacity:.45 !important;animation:none}
+#eh-coming .ehc-none{font-size:13px;color:var(--muted);text-align:center;padding:10px 0;font-style:italic}
+#eh-coming .ehc-specialwrap{margin-top:20px}
+#eh-coming .ehc-specialwrap[hidden]{display:none}
+#eh-coming .ehc-special{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+#eh-coming .ehc-sp{display:flex;gap:16px;align-items:center;background:#FBF3E0;border-radius:12px;padding:14px 16px}
+#eh-coming .ehc-spd{flex:none;width:58px;height:62px;border-radius:10px;background:#D99A1E;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+#eh-coming .ehc-spd small{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+#eh-coming .ehc-spd b{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:28px;margin-top:2px}
+#eh-coming .ehc-spk{font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#8A5A00}
+#eh-coming .ehc-spn{font-family:'Fraunces',Georgia,serif;font-size:20px;line-height:1.2}
+#eh-coming .ehc-spm{font-size:14px;color:var(--muted)}
+#eh-coming .ehc-foot{margin-top:24px;display:flex;justify-content:flex-end}
+#eh-coming a.ehc-more{display:inline-block;background:var(--p);color:#fff;text-decoration:none;font-family:'Space Grotesk',Arial,sans-serif;font-size:16px;font-weight:500;letter-spacing:0;text-transform:none;padding:12px 22px;border-radius:99px;line-height:1.2;border:0;box-shadow:none}
+#eh-coming a.ehc-more:hover{background:#0E4A30;color:#fff}
+#eh-coming a.ehc-more:focus-visible{outline:2px solid var(--p);outline-offset:3px}
+@keyframes ehc-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes ehc-pulse{0%,100%{opacity:1}50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){#eh-coming .ehc-tile{animation:none;opacity:1}#eh-coming .ehc-pulse{animation:none}}
+@media (max-width:960px){#eh-coming .ehc-grid{grid-template-columns:1fr}#eh-coming .ehc-feat{min-height:220px}
+#eh-coming .ehc-strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+#eh-coming .ehc-col{flex:0 0 160px;scroll-snap-align:start}}</style>
+<section id="eh-coming" data-days="5" data-link="/rhythms/" aria-labelledby="ehc-h">
+<div class="ehc-top"><div><p class="ehc-kicker">Rhythm of the house</p><h2 id="ehc-h">Coming <em>up</em></h2></div>
+<div class="ehc-key"><span style="--c:#135C3C">Pray</span><span style="--c:#D99A1E">Learn</span><span style="--c:#D6452C">Welcome</span><span style="--c:#5B9BE6">Serve</span></div></div>
+<div class="ehc-grid"><div class="ehc-featwrap"></div><div class="ehc-stripwrap"><div class="ehc-nav"><span class="ehc-range"></span><span class="ehc-navbtns"><a href="#" class="ehc-prev" role="button" hidden></a><a href="#" class="ehc-next" role="button"></a></span></div><div class="ehc-strip"></div></div></div>
+<div class="ehc-specialwrap" hidden><div class="ehc-special"></div></div>
+<div class="ehc-foot"><a class="ehc-more" href="/rhythms/">See the full rhythm &rarr;</a></div>
+</section>

@@ -1,0 +1,219 @@
+{
+ "_help": [
+  "Epiphany House rhythm: THE MASTER LIST. The website, app, calendar feeds and reminders all read this file.",
+  "days: 0 Mon, 1 Tue, 2 Wed, 3 Thu, 4 Fri, 5 Sat, 6 Sun. t: 24-hour UK time (leave out for 'time to be confirmed'). dur: minutes.",
+  "cat: P Pray, L Learn, H Welcome, S Serve. org: the host (shown as 'hosted by ...').",
+  "skip: dates a weekly or monthly gathering is cancelled, e.g. [\"2026-12-10\"].",
+  "monthly rule: wd weekday, n which one in the month; wk 1 = 'that weekday in week n', week 1 starting on the month's first Monday.",
+  "closures: date ranges with no regular gatherings (shown as 'not meeting'). Bank holidays are added automatically.",
+  "special: one-off events added by hand. Outlook calendar events are added automatically as well."
+ ],
+ "weekly": [
+  {
+   "name": "Morning Prayer",
+   "cat": "P",
+   "days": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "t": "08:30",
+   "dur": 30,
+   "where": "Chapel",
+   "meta": "Monday to Thursday · hosted by Another Way & the EH team",
+   "expect": "Thirty minutes of simple shared prayer, readings and silence."
+  },
+  {
+   "name": "Gardening",
+   "cat": "S",
+   "days": [
+    1
+   ],
+   "t": "09:00",
+   "dur": 180,
+   "where": "Epiphany House",
+   "meta": "Tuesdays · arrive any time",
+   "expect": "Outdoor jobs for all abilities. Many of us stay on for the Eucharist and shared lunch."
+  },
+  {
+   "name": "Wednesday Prayer",
+   "org": "CotE",
+   "cat": "P",
+   "days": [
+    2
+   ],
+   "t": "10:00",
+   "dur": 60,
+   "where": "Chapel",
+   "meta": "Wednesdays",
+   "expect": "Prayer together in the chapel. Everyone is welcome to join."
+  },
+  {
+   "name": "Sunday Gathering",
+   "org": "Another Way",
+   "cat": "P",
+   "days": [
+    6
+   ],
+   "t": "10:30",
+   "dur": 90,
+   "where": "Godrevy Room",
+   "meta": "Sundays · contact anotherway@trurocathedral.org.uk",
+   "expect": "An informal community gathering. Come as you are."
+  },
+  {
+   "name": "Eucharist",
+   "cat": "P",
+   "days": [
+    1
+   ],
+   "t": "12:00",
+   "dur": 40,
+   "where": "Chapel",
+   "meta": "Tuesdays",
+   "expect": "A short, simple communion service in the chapel."
+  },
+  {
+   "name": "Shared Lunch",
+   "cat": "H",
+   "days": [
+    1
+   ],
+   "t": "12:40",
+   "dur": 60,
+   "where": "Epiphany House",
+   "meta": "Every Tuesday",
+   "expect": "Bring your own picnic and eat together after the Eucharist."
+  },
+  {
+   "name": "Examen",
+   "cat": "P",
+   "days": [
+    3
+   ],
+   "skip": [
+    "2026-12-10"
+   ],
+   "t": "16:30",
+   "dur": 45,
+   "where": "Chapel",
+   "meta": "followed by end-of-day beverages · also on Zoom",
+   "expect": "A short guided look back over the day, then a drink and a chat."
+  },
+  {
+   "name": "Compline",
+   "org": "CotE",
+   "cat": "P",
+   "days": [
+    3
+   ],
+   "t": "20:30",
+   "dur": 30,
+   "where": "Online on Zoom",
+   "meta": "For the Zoom link, contact cote@epiphanyhouse.co.uk",
+   "expect": "Quiet night prayer to close the day, from wherever you are."
+  }
+ ],
+ "monthly": [
+  {
+   "name": "Worship & Intercession",
+   "cat": "P",
+   "rule": {
+    "wd": 4,
+    "n": 1
+   },
+   "week": 1,
+   "pat": "1st Friday",
+   "t": "22:00",
+   "dur": 240,
+   "where": "Chapel",
+   "meta": "Chapel · 10pm–2am, ending with Compline",
+   "expect": "Worship and prayer for Cornwall and the world."
+  },
+  {
+   "name": "Formation Group",
+   "org": "Another Way",
+   "cat": "L",
+   "rule": {
+    "wd": 1,
+    "n": 2,
+    "wk": 1
+   },
+   "week": 2,
+   "pat": "Tuesday · 2nd week",
+   "dur": 90,
+   "where": "Epiphany House",
+   "meta": "Contact anotherway@trurocathedral.org.uk",
+   "expect": "Exploring faith and discipleship together."
+  },
+  {
+   "name": "Social Action Group",
+   "org": "Another Way",
+   "cat": "S",
+   "rule": {
+    "wd": 1,
+    "n": 3,
+    "wk": 1
+   },
+   "week": 3,
+   "pat": "Tuesday · 3rd week",
+   "t": "19:30",
+   "dur": 90,
+   "where": "Epiphany House",
+   "meta": "7.30pm · anotherway@trurocathedral.org.uk",
+   "expect": "Planning and doing practical good in our community."
+  },
+  {
+   "name": "Community Meal",
+   "org": "Another Way",
+   "cat": "H",
+   "rule": {
+    "wd": 1,
+    "n": 4,
+    "wk": 1
+   },
+   "week": 4,
+   "pat": "Tuesday · 4th week",
+   "dur": 120,
+   "where": "Epiphany House",
+   "meta": "Contact anotherway@trurocathedral.org.uk",
+   "expect": ""
+  },
+  {
+   "name": "Quiet Day",
+   "org": "CotE",
+   "cat": "P",
+   "dates": [
+    "2026-11-14",
+    "2026-12-12",
+    "2027-01-16",
+    "2027-02-13",
+    "2027-03-13",
+    "2027-04-10",
+    "2027-05-15",
+    "2027-06-12",
+    "2027-07-10",
+    "2027-09-11",
+    "2027-10-16",
+    "2027-11-13",
+    "2027-12-11"
+   ],
+   "week": 2,
+   "pat": "Saturday · usually 2nd week",
+   "t": "10:00",
+   "dur": 360,
+   "where": "Epiphany House",
+   "meta": "10am–4pm · no August date · judith.wheatley1@gmail.com",
+   "expect": "Spiritual practices, silence and time alone with God. Bring a packed lunch; tea and coffee provided."
+  }
+ ],
+ "closures": [
+  {
+   "from": "2026-12-21",
+   "to": "2027-01-02",
+   "name": "Christmas break"
+  }
+ ],
+ "special": []
+}

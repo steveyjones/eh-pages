@@ -335,3 +335,19 @@
   all();renderMonths();renderOther();renderNext();renderSubscribe();loadData();loadFeed();
   setInterval(function(){var t=day0(new Date());if(!same(t,today)){today=t}renderNext()},60000);
 })();
+/* Full-bleed: the page around the rhythm takes the rhythm's own background, so there is no pale margin.
+   Only runs on the page that holds the rhythm; follows light/dark mode. */
+(function(){
+  var r=document.getElementById('eh-rhythm'); if(!r) return;
+  function paint(){
+    var bg=getComputedStyle(r).backgroundColor; if(!bg) return;
+    document.documentElement.style.backgroundColor=bg; document.body.style.backgroundColor=bg;
+    for(var el=r.parentElement; el&&el!==document.body; el=el.parentElement){
+      var c=getComputedStyle(el).backgroundColor;
+      if(c&&c!=='rgba(0, 0, 0, 0)'&&c!=='transparent') el.style.backgroundColor='transparent';
+    }
+  }
+  paint();
+  try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){setTimeout(paint,50)})}catch(e){}
+  window.addEventListener('load',paint);
+})();

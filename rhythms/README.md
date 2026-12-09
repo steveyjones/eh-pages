@@ -8,6 +8,7 @@ The rhythm of gatherings at Epiphany House: the master list, the Rhythms page an
 | `rhythms.js` | The Rhythms page (built) | Loaded by the page's Custom HTML block |
 | `coming-up.js` | The homepage "Coming up" module (built) | Loaded by the homepage's Elementor HTML widget |
 | `src/` | The sources of the two scripts (markup + CSS, and code) | Run `python3 rhythms/build.py` after editing, then push |
+| `app/index.html`, `app/sw.js` | The phone app at epiphanyhouse.co.uk/app/ | The snippet checks every 10 minutes and copies any changed file to the server. Bump `VERSION` in `sw.js` with each change so installed phones refresh. |
 | `wordpress/eh-calendar-A.php` | Copy of the WPCode snippet that serves the data, calendar feed (`/wp-json/eh/v1/rhythm.ics`) and JSON (`/wp-json/eh/v1/rhythm.json`) | Reference copy; it only needs pasting into WPCode if the snippet itself changes |
 
 GitHub Pages caches files for up to 10 minutes, so allow about 15 minutes for a change to show.
@@ -33,4 +34,4 @@ GitHub Pages caches files for up to 10 minutes, so allow about 15 minutes for a 
 
 ## Not covered here
 
-The phone app (`epiphanyhouse.co.uk/app/`) reads the same live data, so data changes reach it automatically. Changes to the app's own design or code still mean uploading its files to the server.
+The app's icons, manifest and OneSignal files stay on the server as they are; only `index.html` and `sw.js` are synced.

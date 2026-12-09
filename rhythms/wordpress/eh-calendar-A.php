@@ -4,6 +4,7 @@
  * THE MASTER LIST NOW LIVES ON GITHUB: steveyjones/eh-pages, file rhythms/data.json
  * (served at https://steveyjones.github.io/eh-pages/rhythms/data.json). Edit it there;
  * this snippet picks it up within about 15 minutes and clears the site cache itself.
+ * The phone app's files (rhythms/app/) are copied from GitHub to /app/ the same way.
  * The lists below are only a fallback for when GitHub can't be reached.
  *
  * Add with WPCode as a PHP snippet ("Run everywhere").
@@ -323,3 +324,37 @@ function eh_rhythm_wk_date($y, $m, $wd, $n, $tz) {
     $toMon = (7 - ((int) $d->format('N') - 1)) % 7;      // days from the 1st to the first Monday
     return $d->modify('+' . ($toMon + 7 * ($n - 1) + $wd) . ' days');
 }
+
+/**
+ * The phone app (/app/) also lives on GitHub (rhythms/app/index.html and sw.js).
+ * Every 10 minutes this checks GitHub and, if either file has changed, copies it to the server.
+ * Only those two files are ever written, and only from a complete, valid download.
+ */
+function eh_app_sync() {
+    if (get_transient('eh_app_sync_checked')) return;
+    set_transient('eh_app_sync_checked', 1, 10 * MINUTE_IN_SECONDS);
+    $dir = ABSPATH . 'app/';
+    if (!is_dir($dir) && !empty($_SERVER['DOCUMENT_ROOT'])) $dir = rtrim($_SERVER['DOCUMENT_ROOT'], '/') . '/app/';
+    if (!is_dir($dir) || !is_writable($dir)) return;
+    $base = 'https://steveyjones.github.io/eh-pages/rhythms/app/';
+    $want = [
+        'index.html' => function ($b) { return strlen($b) > 20000 && stripos($b, '</html>') !== false && strpos($b, 'rhythm.json') !== false; },
+        'sw.js'      => function ($b) { return strlen($b) > 200 && strpos($b, 'const VERSION') !== false; },
+    ];
+    $got = [];
+    foreach ($want as $name => $ok) {
+        $r = wp_remote_get($base . $name . '?v=' . time(), ['timeout' => 8]);
+        if (is_wp_error($r) || wp_remote_retrieve_response_code($r) !== 200) return;
+        $body = wp_remote_retrieve_body($r);
+        if (!$ok($body)) return;
+        $got[$name] = $body;
+    }
+    $changed = false;
+    foreach ($got as $name => $body) { // index.html first, then sw.js (which tells phones to update)
+        $path = $dir . $name;
+        if (file_exists($path) && md5_file($path) === md5($body)) continue;
+        if (file_put_contents($path . '.tmp', $body) !== false && rename($path . '.tmp', $path)) $changed = true;
+    }
+    if ($changed) update_option('eh_app_synced', current_time('mysql'), false);
+}
+add_action('init', 'eh_app_sync');

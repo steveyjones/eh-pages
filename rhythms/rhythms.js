@@ -73,7 +73,8 @@
   function bhn(d){return bh(d).replace(/ \(substitute\)/,'').replace(/ bank holiday$/i,'')}
   function bhLine(d){return cls(d)?cls(d)+' \u00b7 not meeting':'Bank holiday \u00b7 '+bhn(d)}
   function ppText(d){return cls(d)?'Not meeting over the '+cls(d)+'. Back as usual afterwards.':'Not meeting for the '+bhn(d)+' bank holiday. Back as usual next time.'}
-  function isPP(g,d){return !!(g.days||g.rule)&&!!bh(d)}
+  function ppLabel(d){var k=iso(d);if(bankHols(d.getFullYear())[k]||(BHS[k]&&!CLS[k]))return 'Postponed \u00b7 bank holiday';return 'Not meeting'+(CLS[k]?' \u00b7 '+CLS[k]:'')}
+  function isPP(g,d){return (g.days||g.rule)&&bh(d)?ppLabel(d):''}
   function onDate(g,d){
     if(g.skip&&g.skip.indexOf(iso(d))>-1) return false;
     if((g.days||g.rule)&&CLS[iso(d)]) return false;
@@ -173,7 +174,7 @@
     its.forEach(function(g,i){
       var t=fmtT(g.t), monthly=!g.days&&!g.date, pp=isPP(g,d);
       h+='<article class="eh-item'+(pp?' is-pp':'')+'" style="animation-delay:'+(i*70)+'ms"><div class="eh-time">'+t[0]+'<small>'+t[1]+'</small></div><div>'
-        +'<div class="eh-name">'+(monthly?qdot(COL[g.cat],g.week,14):'<i class="dot" style="background:'+COL[g.cat]+'"></i>')+esc(g.name)+(g.org?' <span class="org">\u2014 hosted by '+esc(g.org)+'</span>':'')+(pp?'<span class="eh-tag eh-pp">Postponed \u00b7 bank holiday</span>':(g.date?'<span class="eh-tag sp">Special</span>':(monthly?'<span class="eh-tag">Monthly</span>':'')))+'</div>'
+        +'<div class="eh-name">'+(monthly?qdot(COL[g.cat],g.week,14):'<i class="dot" style="background:'+COL[g.cat]+'"></i>')+esc(g.name)+(g.org?' <span class="org">\u2014 hosted by '+esc(g.org)+'</span>':'')+(pp?'<span class="eh-tag eh-pp">'+esc(pp)+'</span>':(g.date?'<span class="eh-tag sp">Special</span>':(monthly?'<span class="eh-tag">Monthly</span>':'')))+'</div>'
         +(pp?'<p class="eh-expect">'+esc(ppText(d))+'</p>':'<p class="eh-expect">'+esc(g.expect)+'</p>')
         +'<div class="eh-meta"><b style="color:'+TXT[g.cat]+'">'+LAB[g.cat]+'</b> \u00b7 '+esc(monthly?g.pat+' \u00b7 '+g.meta:(g.where&&g.where!=='Epiphany House'?g.where+' \u00b7 ':'')+g.meta)+'</div></div>'
         +'<div class="eh-calcell">'+(pp?'':calLink(g,d))+'</div></article>';
@@ -196,7 +197,7 @@
     for(var i=0;i<7;i++){
       var d=addDays(weekStart,i), its=itemsOn(d,'week'), cls=same(d,today)?' is-today':(d<today?' is-past':'');
       h+='<div class="eh-wkcol'+cls+'"><div class="eh-wkhead"><b>'+DAYS[i]+'</b>'+(same(d,today)?'<em>Today</em>':'')+'<span>'+d.getDate()+'</span></div>'+(bh(d)?'<div class="eh-wkbh">'+esc(bhLine(d))+'</div>':'')+'<div class="eh-wkbody">'
-        +(its.length?its.map(function(g){var t=fmtT(g.t),pp=isPP(g,d);return '<button type="button" class="eh-wki'+(pp?' is-pp':'')+'" data-i="'+i+'" style="--c:'+COL[g.cat]+'"><small>'+(g.t?t.join(''):'Time TBC')+'</small><span>'+esc(g.name)+(pp?'<span class="eh-tag eh-pp">Postponed</span>':(g.date?'<span class="eh-tag sp">Special</span>':(!g.days?'<span class="eh-tag">Monthly</span>':'')))+'</span></button>'}).join(''):'<div class="eh-wknone">Nothing planned</div>')
+        +(its.length?its.map(function(g){var t=fmtT(g.t),pp=isPP(g,d);return '<button type="button" class="eh-wki'+(pp?' is-pp':'')+'" data-i="'+i+'" style="--c:'+COL[g.cat]+'"><small>'+(g.t?t.join(''):'Time TBC')+'</small><span>'+esc(g.name)+(pp?'<span class="eh-tag eh-pp">'+esc(pp.split(' \u00b7 ')[0])+'</span>':(g.date?'<span class="eh-tag sp">Special</span>':(!g.days?'<span class="eh-tag">Monthly</span>':'')))+'</span></button>'}).join(''):'<div class="eh-wknone">Nothing planned</div>')
         +'</div></div>';
     }
     document.getElementById('eh-wk').innerHTML=h;

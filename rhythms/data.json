@@ -23,7 +23,14 @@
    "dur": 30,
    "where": "Chapel",
    "meta": "Monday to Thursday · hosted by Another Way & the EH team",
-   "expect": "Thirty minutes of simple shared prayer, readings and silence."
+   "expect": "Thirty minutes of simple shared prayer, readings and silence.",
+   "skip": [
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17"
+   ]
   },
   {
    "name": "Gardening",

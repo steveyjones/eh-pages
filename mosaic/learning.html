@@ -257,7 +257,7 @@ class Component extends DCLogic {
   componentWillUnmount() { this._m = false; clearTimeout(this._t); }
   safeSet(s) { if (this._m !== false) this.setState(s); }
   initialLang() {
-    try { const v = window.localStorage.getItem('mosaic-portal-lang'); if (v) return v; } catch (e) {}
+    try { const v = null; if (v) return v; } catch (e) {}
     return 'es';
   }
   langs() {

@@ -1,9 +1,7 @@
 // Epiphany House app: works offline. Change VERSION whenever you upload new app files.
-const VERSION = '2026-12-09.7';
+const VERSION = '2026-12-09.8';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'wordmark.png',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
-  'fonts/fraunces-300.woff2', 'fonts/fraunces-400.woff2', 'fonts/fraunces-300-italic.woff2', 'fonts/fraunces-400-italic.woff2',
-  'fonts/space-grotesk-400.woff2', 'fonts/space-grotesk-500.woff2', 'fonts/space-grotesk-600.woff2'];
+  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

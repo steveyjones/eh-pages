@@ -5,7 +5,7 @@
   var AW='anotherway@trurocathedral.org.uk', COTE='cote@epiphanyhouse.co.uk';
   // Weekly gatherings. days: 0=Mon … 6=Sun. dur (minutes) is only used for "on now" and calendar end times.
   var WEEKLY=[
-    {name:'Morning Prayer',cat:'P',days:[0,1,2,3],t:'08:30',dur:30,where:'Chapel',meta:'Monday to Thursday · hosted by Another Way & the EH team',expect:'Thirty minutes of simple shared prayer, readings and silence. No experience needed.'},
+    {name:'Morning Prayer',cat:'P',days:[0,1,2,3],t:'08:30',dur:30,where:'Chapel',meta:'Monday to Thursday · hosted by Another Way & the EH team',expect:'Thirty minutes of simple shared prayer, readings and silence.'},
     {name:'Gardening',cat:'S',days:[1],t:'09:00',dur:180,where:'Epiphany House',meta:'Tuesdays · arrive any time',expect:'Outdoor jobs for all abilities. Many of us stay on for the Eucharist and shared lunch.'},
     {name:'Wednesday Prayer',org:'CotE',cat:'P',days:[2],t:'10:00',dur:60,where:'Chapel',meta:'Wednesdays',expect:'Prayer together in the chapel. Everyone is welcome to join.'},
     {name:'Sunday Gathering',org:'Another Way',cat:'P',days:[6],t:'10:30',dur:90,where:'Godrevy Room',meta:'Sundays · contact '+AW,expect:'An informal community gathering. Come as you are.'},

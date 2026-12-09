@@ -441,7 +441,8 @@ body{background:var(--bg);margin:0}
     if(PUSH_STATE!=='ready'){
       var iv=(navigator.userAgent.match(/OS (\d+)_(\d+)/)||[]); var iosv=iv[1]?(+iv[1]+(+iv[2])/100):0;
       var why;
-      if(IOS&&iosv&&iosv<16.04) why='Notifications need iOS 16.4 or later. Update in Settings › General › Software Update, then open the app from your Home Screen again.';
+      if(/did not load|timed out/.test(PUSH_ERR)) why='Something on this phone is blocking the notification service, usually a VPN or an ad blocker. Turn it off for a moment, close and reopen this app, switch on the reminders you want, then turn it back on. Your reminders will still arrive.';
+      else if(IOS&&iosv&&iosv<16.04) why='Notifications need iOS 16.4 or later. Update in Settings › General › Software Update, then open the app from your Home Screen again.';
       else if(IOS) why='Notifications couldn’t be switched on in this copy of the app. Delete it from your Home Screen, then add it again from Safari: open epiphanyhouse.co.uk/app in Safari, tap Share, then “Add to Home Screen”.';
       else if(!STANDALONE) why='Notifications aren’t available in this browser. Install the app (browser menu › Install app or Add to Home screen) and open it from there.';
       else why='Notifications couldn’t be switched on just now. Close the app and open it again.';

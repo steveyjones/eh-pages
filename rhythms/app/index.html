@@ -314,7 +314,8 @@ body{background:var(--bg);margin:0}
   var ALL, SPEC;
   function prep(){ALL=WEEKLY.concat(MONTHLY); SPEC=OTHER.filter(function(o){return o.date}).map(function(o){var p=o.date.split('-');return Object.assign({},o,{dates:[o.date],d:new Date(+p[0],+p[1]-1,+p[2])})})}
   prep();
-  function onDate(g,d){ if(g.skip&&g.skip.indexOf(iso(d))>-1) return false; if((g.days||g.rule)&&CLS[iso(d)]) return false; if(g.days) return g.days.indexOf(wd(d))>-1; if(g.dates) return g.dates.indexOf(iso(d))>-1; return same(nth(d.getFullYear(),d.getMonth(),g.rule.wd,g.rule.n,g.rule.wk),d) }
+  function addIn(g,y,m){if(!g.add)return null;for(var i=0;i<g.add.length;i++){var p=g.add[i].split('-');if(+p[0]==y&&+p[1]-1==m)return new Date(+p[0],+p[1]-1,+p[2])}return null}
+  function onDate(g,d){ if(g.skip&&g.skip.indexOf(iso(d))>-1) return false; if((g.days||g.rule)&&CLS[iso(d)]) return false; if(g.add&&g.add.indexOf(iso(d))>-1) return true; if(g.days) return g.days.indexOf(wd(d))>-1; if(g.dates) return g.dates.indexOf(iso(d))>-1; return same(nth(d.getFullYear(),d.getMonth(),g.rule.wd,g.rule.n,g.rule.wk),d) }
   function everything(){return ALL.concat(SPEC)}
   function itemsOn(d,f){return everything().filter(function(g){return onDate(g,d)&&(f==='all'||g.cat===f)}).sort(function(a,b){return (a.t||'99')<(b.t||'99')?-1:1})}
   function qdot(c,w,s){return '<svg class="q" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="'+c+'" fill-opacity="0.28" stroke="'+c+'" stroke-width="1.5"></circle><path d="'+QP[w]+'" fill="'+c+'"></path></svg>'}
@@ -373,7 +374,7 @@ body{background:var(--bg);margin:0}
     var curM=monthRef.getFullYear()===today.getFullYear()&&monthRef.getMonth()===today.getMonth();
     var h='<h2>'+(curM?'This <em>month</em>':MONL[monthRef.getMonth()]+' <em>'+monthRef.getFullYear()+'</em>')+'</h2>'+moNav()+'<div class="list">';
     MONTHLY.forEach(function(g,i){
-      var dm=g.rule?nth(monthRef.getFullYear(),monthRef.getMonth(),g.rule.wd,g.rule.n,g.rule.wk):(g.dates.map(function(x){var p=x.split('-');return new Date(+p[0],+p[1]-1,+p[2])}).filter(function(x){return x.getMonth()==monthRef.getMonth()&&x.getFullYear()==monthRef.getFullYear()})[0]||null);
+      var dm=addIn(g,monthRef.getFullYear(),monthRef.getMonth())||(g.rule?(function(r){return (g.skip&&g.skip.indexOf(iso(r))>-1)?null:r})(nth(monthRef.getFullYear(),monthRef.getMonth(),g.rule.wd,g.rule.n,g.rule.wk)):(g.dates.map(function(x){var p=x.split('-');return new Date(+p[0],+p[1]-1,+p[2])}).filter(function(x){return x.getMonth()==monthRef.getMonth()&&x.getFullYear()==monthRef.getFullYear()})[0]||null));
       var done=dm&&dm<today, t=fmtT(g.t), pp=dm&&isPP(g,dm);
       h+='<article class="item mo" style="--c:'+COL[g.cat]+';animation-delay:'+(i*60)+'ms;'+(done?'opacity:.6':'')+'"'+(pp&&!done?' data-pp="1"':'')+'><div>'+qdot(COL[g.cat],g.week,26)+'</div><div><div class="k">'+esc(g.pat)+'</div><div class="name">'+nameHTML(g,done?'':pp).replace(/<span class="tag">Monthly<\/span>/,'')+'</div><p class="exp">'+esc(g.expect)+'</p><div class="meta"><b style="color:'+TXT[g.cat]+'">'+(dm?(done?'Done · ':pp?pp.split(' · ')[0]+' · ':'')+fmtD(dm):'Not this month')+'</b> · '+(g.t?t.join(''):'')+'</div></div>'
         +(dm&&!done&&!pp&&g.t?'<div class="row-act"><button type="button" class="mini" data-cal="'+esc(JSON.stringify({n:g.name,d:iso(dm)}))+'">＋ Calendar</button></div>':'')+'</article>'});

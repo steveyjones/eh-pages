@@ -40,6 +40,7 @@
   function onDate(g,d){
     if(g.skip) if(g.skip.indexOf(iso(d))>-1) return false;
     if(g.days||g.rule) if(OFFD[iso(d)]) return false;
+    if(g.add) if(g.add.indexOf(iso(d))>-1) return true;
     if(g.days) return g.days.indexOf(wd(d))>-1;
     if(g.dates) return g.dates.indexOf(iso(d))>-1;
     if(g.date) return g.date===iso(d);

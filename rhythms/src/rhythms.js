@@ -71,6 +71,7 @@
   function onDate(g,d){
     if(g.skip&&g.skip.indexOf(iso(d))>-1) return false;
     if((g.days||g.rule)&&CLS[iso(d)]) return false;
+    if(g.add&&g.add.indexOf(iso(d))>-1) return true;
     if(g.days) return g.days.indexOf(wd(d))>-1;
     if(g.dates) return g.dates.indexOf(iso(d))>-1;
     return same(nth(d.getFullYear(),d.getMonth(),g.rule.wd,g.rule.n,g.rule.wk),d);
@@ -179,8 +180,10 @@
     for(var i=0;i<400;i++){var d=addDays(day0(from),i);if(onDate(g,d)&&!isPP(g,d)){if(!g.t||at(d,g.t).getTime()+g.dur*60000>from.getTime()||i>0)return d}}
     return null;
   }
+  function addIn(g,y,m){if(!g.add)return null;for(var i=0;i<g.add.length;i++){var p=g.add[i].split('-');if(+p[0]==y&&+p[1]-1==m)return new Date(+p[0],+p[1]-1,+p[2])}return null}
   function thisMonth(g,y,m){
-    if(g.rule) return nth(y,m,g.rule.wd,g.rule.n,g.rule.wk);
+    var ex=addIn(g,y,m); if(ex) return ex;
+    if(g.rule){var r=nth(y,m,g.rule.wd,g.rule.n,g.rule.wk); return (g.skip&&g.skip.indexOf(iso(r))>-1)?null:r;}
     for(var i=0;i<g.dates.length;i++){var p=g.dates[i].split('-');if(+p[0]==y&&+p[1]-1==m)return new Date(+p[0],+p[1]-1,+p[2])}
     return null;
   }
@@ -206,7 +209,7 @@
       var pp=dm&&isPP(g,dm);
       var d=(dm&&!past&&!pp)?dm:nextOcc(g,now);
       var t=fmtT(g.t);
-      var when=pp?'<small>Postponed · bank holiday</small>'+fmtD(dm):dm?(past?'<small>Done this month</small>'+fmtD(dm):'<small>This month</small>'+fmtD(dm)):'<small>Not this month</small>'+(g.name==='Quiet Day'?'No date':'—');
+      var when=pp?'<small>'+esc(pp)+'</small>'+fmtD(dm):dm?(past?'<small>Done this month</small>'+fmtD(dm):'<small>This month</small>'+fmtD(dm)):'<small>Not this month</small>'+(g.name==='Quiet Day'?'No date':'—');
       var nxt=(past||!dm||pp)&&d?'<div class="eh-meta" style="margin-top:4px">Next: '+fmtD(d)+'</div>':'';
       h+='<article class="eh-m'+(past?' is-past':'')+(pp&&!past?' is-pp':'')+'"><div class="when"><span class="pat">'+qdot(COL[g.cat],g.week,18)+esc(g.pat)+'</span>'
         +'<div class="nextd">'+when+'</div>'+nxt+'</div>'

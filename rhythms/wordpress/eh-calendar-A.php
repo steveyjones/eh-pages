@@ -211,6 +211,11 @@ $bh += eh_rhythm_closures();
                 if (empty($e['t'])) $L[] = 'EXDATE;VALUE=DATE:' . str_replace('-', '', $ymd);
                 else $L[] = 'EXDATE;TZID=Europe/London:' . str_replace('-', '', $ymd) . 'T' . str_replace(':', '', $e['t']) . '00';
             }
+            // Extra one-off dates ('add' in data.json), e.g. a gathering moved to a different week.
+            foreach ((array) ($e['add'] ?? []) as $ymd) {
+                if (empty($e['t'])) $L[] = 'RDATE;VALUE=DATE:' . str_replace('-', '', $ymd);
+                else $L[] = 'RDATE;TZID=Europe/London:' . str_replace('-', '', $ymd) . 'T' . str_replace(':', '', $e['t']) . '00';
+            }
         }
         $where = $e['where'] === 'Online on Zoom' ? 'Online (Zoom)' : (($e['where'] && $e['where'] !== 'Epiphany House') ? $e['where'] . ', ' : '') . 'Epiphany House, Truro';
         $L[] = 'SUMMARY:' . eh_ics_escape($title);

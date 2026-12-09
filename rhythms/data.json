@@ -4,6 +4,7 @@
   "days: 0 Mon, 1 Tue, 2 Wed, 3 Thu, 4 Fri, 5 Sat, 6 Sun. t: 24-hour UK time (leave out for 'time to be confirmed'). dur: minutes.",
   "cat: P Pray, L Learn, H Welcome, S Serve. org: the host (shown as 'hosted by ...').",
   "skip: dates a weekly or monthly gathering is cancelled, e.g. [\"2026-12-10\"].",
+  "add: extra dates a weekly or monthly gathering also happens on, e.g. moving December's Social Action Group to [\"2026-12-15\"].",
   "monthly rule: wd weekday, n which one in the month; wk 1 = 'that weekday in week n', week 1 starting on the month's first Monday.",
   "closures: date ranges with no regular gatherings (shown as 'not meeting'). Bank holidays are added automatically.",
   "special: one-off events added by hand. Outlook calendar events are added automatically as well."
@@ -145,7 +146,10 @@
    "dur": 90,
    "where": "Epiphany House",
    "meta": "Contact anotherway@trurocathedral.org.uk",
-   "expect": "Exploring faith and discipleship together."
+   "expect": "Exploring faith and discipleship together.",
+   "skip": [
+    "2026-12-15"
+   ]
   },
   {
    "name": "Social Action Group",
@@ -162,7 +166,10 @@
    "dur": 90,
    "where": "Epiphany House",
    "meta": "7.30pm · anotherway@trurocathedral.org.uk",
-   "expect": "Planning and doing practical good in our community."
+   "expect": "Planning and doing practical good in our community.",
+   "add": [
+    "2026-12-15"
+   ]
   },
   {
    "name": "Community Meal",

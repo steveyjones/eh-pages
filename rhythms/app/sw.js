@@ -1,5 +1,5 @@
 // Epiphany House app: works offline. Change VERSION whenever you upload new app files.
-const VERSION = '2026-12-09.3';
+const VERSION = '2026-12-09.4';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'wordmark.png',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   'fonts/fraunces-300.woff2', 'fonts/fraunces-400.woff2', 'fonts/fraunces-300-italic.woff2', 'fonts/fraunces-400-italic.woff2',

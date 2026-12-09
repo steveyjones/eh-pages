@@ -404,19 +404,20 @@ body{background:var(--bg);margin:0}
   try{var cv=JSON.parse(localStorage.getItem('ehapp-verses')||'null'); if(cv&&cv.length) VERSES=cv}catch(e){}
   // ---- Notifications (OneSignal). Paste the OneSignal App ID here to switch them on.
   var PUSH_APP_ID='e7f9c9ae-2f15-4de9-a322-2dfc6c60e7f5';
-  var OS=null, PUSH_STATE=PUSH_APP_ID?'loading':'off', PUSH_MSG='';
+  var OS=null, PUSH_STATE=PUSH_APP_ID?'loading':'off', PUSH_MSG='', PUSH_ERR='';
   var IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   var prefs=store.get('push',{verse:false,P:false,L:false,H:false,S:false,X:false});
   if(PUSH_APP_ID&&!(IOS&&!STANDALONE)){
     window.OneSignalDeferred=window.OneSignalDeferred||[];
     var sc=document.createElement('script'); sc.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js'; sc.defer=true;
-    sc.onerror=function(){PUSH_STATE='unavailable'; if(view==='daily')render()}; document.head.appendChild(sc);
+    sc.onerror=function(){PUSH_STATE='unavailable'; PUSH_ERR='notification service did not load'; if(view==='daily')render()}; document.head.appendChild(sc);
+    setTimeout(function(){if(PUSH_STATE==='loading'){PUSH_STATE='unavailable';PUSH_ERR=PUSH_ERR||'timed out starting';if(view==='daily')render()}},12000);
     OneSignalDeferred.push(async function(OneSignal){
       try{
         await OneSignal.init({appId:PUSH_APP_ID,safari_web_id:'web.onesignal.auto.10e68f2c-7ec7-4c79-8552-0b1b9ea0a897',serviceWorkerPath:'app/push/onesignal/OneSignalSDKWorker.js',serviceWorkerParam:{scope:'/app/push/onesignal/'},
           promptOptions:{slidedown:{prompts:[{type:'push',autoPrompt:false}]}},welcomeNotification:{disable:true}});
         OS=OneSignal; PUSH_STATE=OneSignal.Notifications.isPushSupported()?'ready':'unsupported';
-      }catch(err){PUSH_STATE='unavailable'}
+      }catch(err){PUSH_STATE='unavailable'; PUSH_ERR=String(err&&err.message||err).slice(0,140)}
       if(view==='daily')render();
     });
   }
@@ -437,7 +438,16 @@ body{background:var(--bg);margin:0}
     if(PUSH_STATE==='off') return h+'<p class="lede">Reminders before gatherings and a noon nudge for the Verse of the Day are coming soon.</p>';
     if(IOS&&!STANDALONE) return h+'<p class="lede">On iPhone, add Epiphany House to your Home Screen first (Share, then “Add to Home Screen”). Open it from there and switch on the reminders you want.</p>';
     if(PUSH_STATE==='loading') return h+'<p class="lede">Loading…</p>';
-    if(PUSH_STATE!=='ready') return h+'<p class="lede">Notifications don’t work in this browser. Try Chrome, Edge or Safari, or add the app to your Home Screen.</p>';
+    if(PUSH_STATE!=='ready'){
+      var iv=(navigator.userAgent.match(/OS (\d+)_(\d+)/)||[]); var iosv=iv[1]?(+iv[1]+(+iv[2])/100):0;
+      var why;
+      if(IOS&&iosv&&iosv<16.04) why='Notifications need iOS 16.4 or later. Update in Settings › General › Software Update, then open the app from your Home Screen again.';
+      else if(IOS) why='Notifications couldn’t be switched on in this copy of the app. Delete it from your Home Screen, then add it again from Safari: open epiphanyhouse.co.uk/app in Safari, tap Share, then “Add to Home Screen”.';
+      else if(!STANDALONE) why='Notifications aren’t available in this browser. Install the app (browser menu › Install app or Add to Home screen) and open it from there.';
+      else why='Notifications couldn’t be switched on just now. Close the app and open it again.';
+      var diag=[IOS?'iOS '+(iv[1]?iv[1]+'.'+iv[2]:'?'):(navigator.userAgentData&&navigator.userAgentData.platform||navigator.platform), STANDALONE?'home screen':'browser', ('Notification' in window)?'notif yes':'notif no', ('PushManager' in window)?'push yes':'push no', ('serviceWorker' in navigator)?'sw yes':'sw no', PUSH_STATE+(PUSH_ERR?': '+PUSH_ERR:'')].join(' · ');
+      return h+'<p class="lede">'+esc(why)+'</p><p style="font-size:12px;opacity:.6;margin-top:8px">Details for the website team: '+esc(diag)+'</p>';
+    }
     var rows=[['verse','Verse of the Day','Every day at 12 noon',''],['P','Pray','30 minutes before each gathering','P'],['L','Learn','30 minutes before each gathering','L'],['H','Welcome','30 minutes before each gathering','H'],['S','Serve','30 minutes before each gathering','S'],['X','Special days','6pm the evening before','']];
     return h+'<div class="set">'+rows.map(function(r){return '<div class="r"><span><span>'+(r[3]?'<i class="dotc" style="background:'+COL[r[3]]+'"></i>':'')+r[1]+'</span><small>'+r[2]+'</small></span>'+sw('p-'+r[0],prefs[r[0]])+'</div>'}).join('')+'</div>'
       +(PUSH_MSG?'<p class="note" role="alert" style="color:var(--welcome-t)">'+PUSH_MSG+'</p>':'<p class="note">Switch on only what you want. You can change these any time.</p>');

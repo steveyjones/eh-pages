@@ -4,6 +4,7 @@
 Each output is one script the website loads from GitHub Pages:
   rhythms.js    -> Rhythms page   <div id="eh-rhythm-mount"></div><script src=".../rhythms/rhythms.js"></script>
   coming-up.js  -> Homepage       <div id="eh-coming-mount"></div><script src=".../rhythms/coming-up.js"></script>
+  newsletter.js -> Homepage       <div id="eh-news-mount"></div><script src=".../rhythms/newsletter.js"></script>
 """
 import json, pathlib
 here = pathlib.Path(__file__).resolve().parent
@@ -25,3 +26,4 @@ def build(name, mount):
 
 build('rhythms', 'eh-rhythm-mount')
 build('coming-up', 'eh-coming-mount')
+build('newsletter', 'eh-news-mount')

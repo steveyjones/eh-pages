@@ -220,6 +220,9 @@ body{background:var(--bg);margin:0}
 .next p,.next .act{position:relative;z-index:1}
 .next p{max-width:calc(100% - 64px)}
 @media (prefers-reduced-motion:reduce){.next .ring,.ring .sw-spin{animation:none!important}}
+
+/* Postponed or not meeting: strike through the gathering */
+.item.pp .name,.li.pp span,[data-pp] .name{text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:var(--muted)}
 </style>
 
 <body>

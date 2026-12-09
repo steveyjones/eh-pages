@@ -167,7 +167,7 @@
     its.forEach(function(g,i){
       var t=fmtT(g.t), monthly=!g.days&&!g.date, pp=isPP(g,d);
       h+='<article class="eh-item'+(pp?' is-pp':'')+'" style="animation-delay:'+(i*70)+'ms"><div class="eh-time">'+t[0]+'<small>'+t[1]+'</small></div><div>'
-        +'<div class="eh-name">'+(monthly?qdot(COL[g.cat],g.week,14):'<i class="dot" style="background:'+COL[g.cat]+'"></i>')+esc(g.name)+(g.org?' <span class="org">— hosted by '+esc(g.org)+'</span>':'')+(pp?'<span class="eh-tag eh-pp">'+esc(pp)+'</span>':(g.date?'<span class="eh-tag sp">Special</span>':(monthly?'<span class="eh-tag">Monthly</span>':'')))+'</div>'
+        +'<div class="eh-name">'+(monthly?qdot(COL[g.cat],g.week,14):'<i class="dot" style="background:'+COL[g.cat]+'"></i>')+(pp?'<span class="eh-strike">':'')+esc(g.name)+(g.org?' <span class="org">— hosted by '+esc(g.org)+'</span>':'')+(pp?'</span>':'')+(pp?'<span class="eh-tag eh-pp">'+esc(pp)+'</span>':(g.date?'<span class="eh-tag sp">Special</span>':(monthly?'<span class="eh-tag">Monthly</span>':'')))+'</div>'
         +(pp?'<p class="eh-expect">'+esc(ppText(d))+'</p>':'<p class="eh-expect">'+esc(g.expect)+'</p>')
         +'<div class="eh-meta"><b style="color:'+TXT[g.cat]+'">'+LAB[g.cat]+'</b> · '+esc(monthly?g.pat+' · '+g.meta:(g.where&&g.where!=='Epiphany House'?g.where+' · ':'')+g.meta)+'</div></div>'
         +'<div class="eh-calcell">'+(pp?'':calLink(g,d))+'</div></article>';

@@ -29,16 +29,16 @@ Each page holds three parts:
 
 There is no build step to host it. Any static host works, such as GitHub Pages.
 
-## GHL pages (Mosaic - Leaders sub-account)
+## CRM pages (Mosaic - Leaders sub-account)
 
-Each GHL page holds one Custom Code element and nothing else:
+Each CRM page holds one Custom Code element and nothing else:
 
 ```html
 <div class="mosaic-page" data-page="credentialing"></div>
 <script src="https://steveyjones.github.io/eh-pages/mosaic/embed.js"></script>
 ```
 
-`data-page` is the file name without `.html`. By default the page fills the browser window over the GHL page; add `data-mode="inline"` to keep it inside the GHL layout instead. `embed.js` loads the page fresh from GitHub on each visit, so a push shows on GHL within a few minutes and GHL never needs editing.
+`data-page` is the file name without `.html`. By default the page fills the browser window over the CRM page; add `data-mode="inline"` to keep it inside the CRM layout instead. `embed.js` loads the page fresh from GitHub on each visit, so a push shows on CRM within a few minutes and CRM never needs editing.
 
 ## Updating
 

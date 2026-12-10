@@ -17,10 +17,19 @@
     new FormData(form).forEach(function(v,k){ if(k!=='website') data[k]=v; });
     var nm=String(data.name||'').trim().split(/\s+/); data.first_name=nm.shift()||''; data.last_name=nm.join(' ');
     data.form_title='Message';
+    // Newsletter box ticked: after the message, send the same sign-up the homepage newsletter form sends (GHL tags it eh-newsletter).
+    var news=null;
+    if(data.newsletter) news={form:'newsletter',form_title:'Newsletter',tags:'eh-newsletter',tag:'eh-newsletter',first_name:data.first_name,last_name:data.last_name,
+      name:String(data.name).trim(),email:data.email,consent:'yes',consent_text:root.querySelector('.ehct-news span').textContent.replace(/ \(Optional\)$/,'').trim(),
+      consent_at:data.sent,page:data.page,sent:data.sent,source:'Contact page form'};
+    function post(d){return fetch(WEBHOOK,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(d).toString()});}
+    function sendNews(){ if(!news) return; var d=news; news=null; post(d).catch(function(){}); }
     btn.disabled=true; btn.textContent='Sending…';
-    fetch(WEBHOOK,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(data).toString()})
+    post(data)
       .then(function(){
-        root.innerHTML='<div role="status" tabindex="-1"><h3>Thank you</h3><p>Your message is with us and we’ll reply soon.</p></div>';
+        var signed=!!news;
+        if(news){ setTimeout(sendNews,3000); window.addEventListener('pagehide',sendNews); }   // a pause, so GHL creates one contact, not two
+        root.innerHTML='<div role="status" tabindex="-1"><h3>Thank you</h3><p>Your message is with us and we’ll reply soon.'+(signed?' You’re on the newsletter list too.':'')+'</p></div>';
         root.firstChild.focus(); root.scrollIntoView({block:'center'});
       })
       .catch(function(){btn.disabled=false; btn.textContent='Send message'; fail('That didn’t send. Please try again, or email the house directly.');});

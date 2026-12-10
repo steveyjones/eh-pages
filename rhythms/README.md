@@ -8,7 +8,7 @@ The rhythm of gatherings at Epiphany House: the master list, the Rhythms page an
 | `rhythms.js` | The Rhythms page (built) | Loaded by the page's Custom HTML block |
 | `coming-up.js` | The homepage "Coming up" module (built) | Loaded by the homepage's Elementor HTML widget |
 | `newsletter.js` | The homepage newsletter sign-up (built). Sends each sign-up to GHL (Epiphany House) through the website inbound webhook, with `form=newsletter` and `tags=eh-newsletter` | Loaded by the homepage's Elementor HTML widget |
-| `contact.js` | The Contact page message form (built). Sends the same data to the same GHL webhook as the Get involved pop-up's "Send a message" (`form=message`) | Loaded by the Contact page's Elementor HTML widget |
+| `contact.js` | The Contact page message form (built). Sends the same data to the same GHL webhook as the Get involved pop-up's "Send a message" (`form=message`). If the newsletter box is ticked it then sends a second `form=newsletter` post, so the existing GHL step tags `eh-newsletter` | Loaded by the Contact page's Elementor HTML widget |
 | `src/` | The sources of the two scripts (markup + CSS, and code) | Run `python3 rhythms/build.py` after editing, then push |
 | `app/index.html`, `app/sw.js` | The phone app at epiphanyhouse.co.uk/app/ | The snippet checks every 10 minutes and copies any changed file to the server. Bump `VERSION` in `sw.js` with each change so installed phones refresh. |
 | `wordpress/eh-calendar-A.php` | Copy of the WPCode snippet that serves the data, calendar feed (`/wp-json/eh/v1/rhythm.ics`) and JSON (`/wp-json/eh/v1/rhythm.json`) | Reference copy; it only needs pasting into WPCode if the snippet itself changes |

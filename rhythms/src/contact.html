@@ -1,0 +1,44 @@
+<link rel="stylesheet" href="https://use.typekit.net/mij0hjr.css">
+<style>
+#eh-contact{--ink:#0E2A2B;--muted:#3E5653;--c:#9E3E3A;font-family:'soleil','Helvetica Neue',Arial,sans-serif;font-size:16px;font-weight:400;line-height:1.5;color:var(--ink);background:#F7F9F7;border-radius:16px;padding:clamp(22px,4vw,44px);width:100%;max-width:1280px;margin:0 auto;box-sizing:border-box;position:relative;text-align:left}
+#eh-contact *{box-sizing:border-box}
+#eh-contact h3{font-family:'nocturne-serif-lights',Georgia,serif!important;font-weight:300!important;font-size:clamp(32px,4vw,42px)!important;line-height:1.1!important;letter-spacing:0!important;text-transform:none!important;margin:0 0 6px!important;color:var(--ink)!important}
+#eh-contact h3 em{font-style:italic;color:var(--c)!important}
+#eh-contact p{margin:0}
+#eh-contact .ehct-lead{color:var(--muted);margin:0 0 20px}
+#eh-contact form{margin:0;display:block}
+#eh-contact .ehct-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#eh-contact .full{grid-column:1/-1}
+#eh-contact .ehct-f label{display:block;font:600 12px/1.3 'soleil','Helvetica Neue',Arial,sans-serif!important;letter-spacing:.1em!important;text-transform:uppercase!important;color:var(--muted)!important;margin:0 0 8px!important;padding:0}
+#eh-contact .ehct-f input,#eh-contact .ehct-f select,#eh-contact .ehct-f textarea{font:400 16px/1.4 'soleil','Helvetica Neue',Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:var(--ink)!important;background-color:#fff!important;border:1.5px solid #B9C6C1!important;border-radius:8px!important;padding:11px 12px!important;width:100%!important;height:auto!important;min-height:48px;margin:0!important;box-shadow:none!important}
+#eh-contact .ehct-f textarea{min-height:150px;resize:vertical;display:block}
+#eh-contact .ehct-f input:focus,#eh-contact .ehct-f select:focus,#eh-contact .ehct-f textarea:focus{border-color:var(--c)!important;outline:2px solid var(--c)!important;outline-offset:1px}
+#eh-contact.tried .ehct-f :invalid{border-color:var(--c)!important}
+#eh-contact .ehct-consent{display:flex;align-items:flex-start;gap:10px;font:400 15px/1.45 'soleil','Helvetica Neue',Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:var(--ink)!important;margin:18px 0 0!important;cursor:pointer}
+#eh-contact .ehct-consent input{width:20px!important;height:20px!important;margin:1px 0 0!important;flex:none;accent-color:#0E2A2B;cursor:pointer}
+#eh-contact .ehct-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#eh-contact .ehct-err{color:#B23A22;font-size:15px;margin:14px 0 0}
+#eh-contact [hidden]{display:none!important}
+#eh-contact button.ehct-go{font:600 16px/1.2 'soleil','Helvetica Neue',Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:#EEF2EF!important;background:#0E2A2B!important;border:0!important;border-radius:999px!important;padding:14px 26px!important;margin:22px 0 0!important;min-height:48px;width:auto;cursor:pointer;box-shadow:none!important;-webkit-appearance:none;appearance:none}
+#eh-contact button.ehct-go:hover{background:#1D4546!important}
+#eh-contact button.ehct-go:focus-visible{outline:2px solid var(--c)!important;outline-offset:3px}
+#eh-contact button.ehct-go:disabled{opacity:.6;cursor:default}
+#eh-contact button.ehct-go::before,#eh-contact button.ehct-go::after{display:none!important;content:none!important}
+@media (max-width:600px){#eh-contact .ehct-grid{grid-template-columns:1fr}}
+</style>
+<section id="eh-contact" aria-labelledby="ehct-h">
+  <form novalidate>
+    <h3 id="ehct-h">Send a <em>message</em></h3>
+    <p class="ehct-lead">We read every message. If it's urgent, please call the house.</p>
+    <div class="ehct-grid">
+      <div class="ehct-f full"><label for="ehct-topic">What's it about?</label><select id="ehct-topic" name="topic"><option>General question</option><option>Bookings</option><option>Prayer request</option><option>Volunteering</option><option>Press or partnership</option></select></div>
+      <div class="ehct-f"><label for="ehct-name">Your name</label><input id="ehct-name" name="name" type="text" required autocomplete="name"></div>
+      <div class="ehct-f"><label for="ehct-email">Email</label><input id="ehct-email" name="email" type="email" required autocomplete="email"></div>
+      <div class="ehct-f full"><label for="ehct-msg">Your message</label><textarea id="ehct-msg" name="msg" required></textarea></div>
+    </div>
+    <div class="ehct-hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <label class="ehct-consent"><input type="checkbox" name="consent" value="yes" required><span>I'm happy for Epiphany House to use these details to reply to me. We never share them.</span></label>
+    <p class="ehct-err" role="alert" hidden></p>
+    <button type="submit" class="ehct-go">Send message</button>
+  </form>
+</section>

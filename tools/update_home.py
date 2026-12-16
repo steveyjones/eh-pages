@@ -45,6 +45,10 @@ if m and year:
     day, mon, tm, place = int(m.group(1)), m.group(2), m.group(3).strip(), m.group(4).strip()
     try:
         d = datetime.datetime.strptime(f'{day} {mon[:3]} {year}', '%d %b %Y')
+        # the year comes from "Data to"; a meeting in January after December data is next year
+        dt_mon = datetime.datetime.strptime(data['data_to'].split()[1][:3], '%b').month
+        if d.month - dt_mon < -6:
+            d = d.replace(year=year + 1)
         hh = re.match(r'(\d+)(?:[.:](\d+))?\s*(am|pm)', tm)
         h = int(hh.group(1)) % 12 + (12 if hh and hh.group(3) == 'pm' else 0) if hh else 10
         found = {'iso': d.strftime('%Y-%m-%dT') + f'{h:02d}:{int(hh.group(2) or 0) if hh else 0:02d}:00',

@@ -132,13 +132,32 @@ if k and os.path.exists(reg_path):
                 pp = paper(p)
                 if pp in seen: continue
                 seen.append(pp)
-                names.append('data protection set (P09–P15)' if pp == 'data' else re.sub(r' (Policy|Policy and Reporting Procedure|and Conditions)$', '', p['policy']).lower().replace('ai ', 'AI '))
+                if pp == 'data': names.append('data protection set (P09–P15)'); continue
+                # a paper that covers several register entries (one combined document) is named by its file, not its first entry
+                if sum(1 for q in first if paper(q) == pp) > 1:
+                    stem = re.sub(r'^(P\d+(-P\d+)?\s+)+', '', os.path.splitext(pp)[0])
+                    stem = re.sub(r'\s+-\s+DRAFT.*$', '', stem)
+                    names.append(re.sub(r' Policy and Arrangements$', '', stem).lower().replace('ai ', 'AI ')); continue
+                names.append(re.sub(r' (Policy|Policy and Reporting Procedure|and Conditions)$', '', p['policy']).lower().replace('ai ', 'AI '))
             later = [f'{len({paper(p) for p in meets[mt]})} in {mkey(mt).strftime("%B")}' for mt in order[1:]]
             d0 = mkey(order[0])
             total = sum(len({paper(p) for p in meets[mt]}) for mt in order)
             k['v'] = f'{len(seen)}/{total}'
             k['sub'] = f'papers on {d0.day} {d0.strftime("%B")} — ' + ', '.join(names) + ('. Then ' + ' and '.join(later) + '.' if later else '.')
     except Exception as ex: notes.append(f'policy register not read: {ex}')
+
+# key information: the safeguarding line follows the safeguarding row of the report's policies table (section 7)
+row = next((r for r in re.findall(r'<tr>(.*?)</tr>', section('policies'), re.S) if '<b>Safeguarding</b>' in r), None)
+if row:
+    cells = [text(c) for c in re.findall(r'<td[^>]*>(.*?)</td>', row, re.S)]
+    status, when = (cells[3], cells[5]) if len(cells) >= 6 else ('', '')
+    try: when = datetime.datetime.strptime(when, '%d %b %Y').strftime('%-d %B').lstrip()
+    except ValueError: pass
+    if status.lower() in ('approved', 'current'): line = f'The safeguarding policy was approved on {when}.'
+    elif 'diocese' in status.lower(): line = f'The safeguarding policy is with the Diocesan Safeguarding team and comes for sign-off on {when}.'
+    else: line = f'The safeguarding policy comes for sign-off on {when}.'
+    data.setdefault('keyinfo_notes', {})['Safeguarding'] = line
+else: notes.append('safeguarding row not found in the policies table; key information line kept')
 
 # good news: quotes from the report's Good news section
 stories = re.findall(r'<figure class="story"><blockquote>(.*?)</blockquote><figcaption><b>(.*?)</b>\s*·\s*(.*?)</figcaption>', section('goodnews'), re.S)

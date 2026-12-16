@@ -64,10 +64,12 @@ if m and year:
 money = section('money')
 rows = re.findall(r'<tr><td>(.*?)</td><td class="num">(.*?)</td><td>(.*?)</td></tr>', money)
 k = kpi('Year ahead')
+# Steve, 16 Dec 2026: the year-ahead figures follow the report again (two residents at £700 and £660)
+if 'Year ahead' in data.get('kpi_lock', []): data['kpi_lock'].remove('Year ahead')
 if k and len(rows) >= 4 and 'Year ahead' not in data.get('kpi_lock', []):
     base, one, onev = rows[0][1], rows[1][1], rows[3][1]
     k['v'] = text(one)
-    k['sub'] = f'With one more let at £660. Three residents alone: {text(base)}. One more let and the events: {text(onev)}.'
+    k['sub'] = f'With one more let at £660. Two residents alone: {text(base)}. One more let and the events: {text(onev)}.'
 else: notes.append('year-ahead kept (locked or table not read)')
 
 # forward book (section 2)

@@ -37,6 +37,7 @@ def kpi(go_k):
 # data-to and meeting
 m = re.search(r'<b>Data to</b>\s*\w+ (\d+ \w+ \d{4})', r)
 year = None
+report_d = None  # the report's own meeting date
 if m:
     data['data_to'] = m.group(1); year = int(m.group(1)[-4:])
 m = re.search(r'<b>Meeting</b>\s*\w+ (\d+) (\w+), ([^,<]+), ([^<]+)</span>', r)
@@ -48,7 +49,7 @@ if m and year:
         h = int(hh.group(1)) % 12 + (12 if hh and hh.group(3) == 'pm' else 0) if hh else 10
         found = {'iso': d.strftime('%Y-%m-%dT') + f'{h:02d}:{int(hh.group(2) or 0) if hh else 0:02d}:00',
                  'label': d.strftime('%A %-d %B'), 'time': tm, 'place': place}
-        data['report_meeting'] = found['label']
+        data['report_meeting'] = found['label']; report_d = d
         # the report's own meeting only becomes "next meeting" if it is still ahead;
         # otherwise the next meeting set on the homepage stays
         if d.date() >= datetime.date.today():
@@ -144,6 +145,11 @@ if k and os.path.exists(reg_path):
             total = sum(len({paper(p) for p in meets[mt]}) for mt in order)
             k['v'] = f'{len(seen)}/{total}'
             k['sub'] = f'papers on {d0.day} {d0.strftime("%B")} — ' + ', '.join(names) + ('. Then ' + ' and '.join(later) + '.' if later else '.')
+            # the homepage is about the report's meeting: if no papers come to it, say so rather than lead with a later meeting
+            if report_d and d0.date() > report_d.date():
+                k['v'] = f'0/{total}'
+                k['sub'] = (f'None for sign-off on {report_d.day} {report_d.strftime("%B")}: trustees are asked to agree '
+                            f'the 2027 policy schedule, {total} papers at two or three a meeting.')
     except Exception as ex: notes.append(f'policy register not read: {ex}')
 
 # key information: the safeguarding line follows the safeguarding row of the report's policies table (section 7)
@@ -154,7 +160,12 @@ if row:
     try: when = datetime.datetime.strptime(when, '%d %b %Y').strftime('%-d %B').lstrip()
     except ValueError: pass
     if status.lower() in ('approved', 'current'): line = f'The safeguarding policy was approved on {when}.'
-    elif 'diocese' in status.lower(): line = f'The safeguarding policy is with the Diocesan Safeguarding team and comes for sign-off on {when}.'
+    elif 'diocese' in status.lower():
+        line = f'The safeguarding policy is with the Diocesan Safeguarding team and comes for sign-off on {when}.'
+        try:
+            if report_d and datetime.datetime.strptime(cells[5], '%d %b %Y').date() > report_d.date():
+                line = f'The safeguarding policy is still with the Diocesan Safeguarding team, so it is not on the agenda for {report_d.day} {report_d.strftime("%B")}.'
+        except ValueError: pass
     else: line = f'The safeguarding policy comes for sign-off on {when}.'
     data.setdefault('keyinfo_notes', {})['Safeguarding'] = line
 else: notes.append('safeguarding row not found in the policies table; key information line kept')

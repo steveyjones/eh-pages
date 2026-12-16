@@ -146,6 +146,19 @@ if k and os.path.exists(reg_path):
             k['sub'] = f'papers on {d0.day} {d0.strftime("%B")} — ' + ', '.join(names) + ('. Then ' + ' and '.join(later) + '.' if later else '.')
     except Exception as ex: notes.append(f'policy register not read: {ex}')
 
+# key information: the safeguarding line follows the safeguarding row of the report's policies table (section 7)
+row = next((r for r in re.findall(r'<tr>(.*?)</tr>', section('policies'), re.S) if '<b>Safeguarding</b>' in r), None)
+if row:
+    cells = [text(c) for c in re.findall(r'<td[^>]*>(.*?)</td>', row, re.S)]
+    status, when = (cells[3], cells[5]) if len(cells) >= 6 else ('', '')
+    try: when = datetime.datetime.strptime(when, '%d %b %Y').strftime('%-d %B').lstrip()
+    except ValueError: pass
+    if status.lower() in ('approved', 'current'): line = f'The safeguarding policy was approved on {when}.'
+    elif 'diocese' in status.lower(): line = f'The safeguarding policy is with the Diocesan Safeguarding team and comes for sign-off on {when}.'
+    else: line = f'The safeguarding policy comes for sign-off on {when}.'
+    data.setdefault('keyinfo_notes', {})['Safeguarding'] = line
+else: notes.append('safeguarding row not found in the policies table; key information line kept')
+
 # good news: quotes from the report's Good news section
 stories = re.findall(r'<figure class="story"><blockquote>(.*?)</blockquote><figcaption><b>(.*?)</b>\s*·\s*(.*?)</figcaption>', section('goodnews'), re.S)
 if stories: data['good_news'] = [{'q': text(q), 'who': text(w), 'when': text(t)} for q, w, t in stories]

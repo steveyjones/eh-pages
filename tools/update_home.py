@@ -132,7 +132,13 @@ if k and os.path.exists(reg_path):
                 pp = paper(p)
                 if pp in seen: continue
                 seen.append(pp)
-                names.append('data protection set (P09–P15)' if pp == 'data' else re.sub(r' (Policy|Policy and Reporting Procedure|and Conditions)$', '', p['policy']).lower().replace('ai ', 'AI '))
+                if pp == 'data': names.append('data protection set (P09–P15)'); continue
+                # a paper that covers several register entries (one combined document) is named by its file, not its first entry
+                if sum(1 for q in first if paper(q) == pp) > 1:
+                    stem = re.sub(r'^(P\d+(-P\d+)?\s+)+', '', os.path.splitext(pp)[0])
+                    stem = re.sub(r'\s+-\s+DRAFT.*$', '', stem)
+                    names.append(re.sub(r' Policy and Arrangements$', '', stem).lower().replace('ai ', 'AI ')); continue
+                names.append(re.sub(r' (Policy|Policy and Reporting Procedure|and Conditions)$', '', p['policy']).lower().replace('ai ', 'AI '))
             later = [f'{len({paper(p) for p in meets[mt]})} in {mkey(mt).strftime("%B")}' for mt in order[1:]]
             d0 = mkey(order[0])
             total = sum(len({paper(p) for p in meets[mt]}) for mt in order)

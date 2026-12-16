@@ -163,16 +163,21 @@ if row:
     status, when = (cells[3], cells[5]) if len(cells) >= 6 else ('', '')
     try: when = datetime.datetime.strptime(when, '%d %b %Y').strftime('%-d %B').lstrip()
     except ValueError: pass
-    if status.lower() in ('approved', 'current'): line = f'The safeguarding policy was approved on {when}.'
-    elif 'diocese' in status.lower():
-        line = f'The safeguarding policy is with the Diocesan Safeguarding team and comes for sign-off on {when}.'
-        try:
-            if report_d and datetime.datetime.strptime(cells[5], '%d %b %Y').date() > report_d.date():
-                line = f'The safeguarding policy is still with the Diocesan Safeguarding team, so it is not on the agenda for {report_d.day} {report_d.strftime("%B")}.'
-        except ValueError: pass
-    else: line = f'The safeguarding policy comes for sign-off on {when}.'
+    # Steve, 16 Dec 2026: until it is approved, the line is simply that the policy is up for review
+    if status.lower() in ('approved', 'current'): line = f'The Safeguarding Policy was approved on {when}.'
+    else: line = 'Safeguarding Policy is up for review.'
     data.setdefault('keyinfo_notes', {})['Safeguarding'] = line
 else: notes.append('safeguarding row not found in the policies table; key information line kept')
+
+# key information: the workplan's milestones report to the report's own meeting
+if report_d:
+    data.setdefault('keyinfo_notes', {})['Workplan'] = f'Milestones now report to the {report_d.day} {report_d.strftime("%B")} meeting.'
+
+# residents (Steve, 16 Dec 2026): two in mid-December, as one left and one arrived. Change here when it changes.
+k = kpi('Residents')
+if k:
+    k['v'] = '2'
+    k['sub'] = 'From mid-December: one resident left and one arrived. The plan needs one or two more.'
 
 # good news: quotes from the report's Good news section
 stories = re.findall(r'<figure class="story"><blockquote>(.*?)</blockquote><figcaption><b>(.*?)</b>\s*·\s*(.*?)</figcaption>', section('goodnews'), re.S)

@@ -55,7 +55,10 @@
    "dur": 60,
    "where": "Chapel",
    "meta": "Wednesdays",
-   "expect": "Prayer together in the chapel. Everyone is welcome to join."
+   "expect": "Prayer together in the chapel. Everyone is welcome to join.",
+   "skip": [
+    "2027-01-06"
+   ]
   },
   {
    "name": "Sunday Gathering",
@@ -244,6 +247,16 @@
    "where": "Epiphany House",
    "meta": "In place of the usual Sunday Gathering · contact anotherway@trurocathedral.org.uk",
    "expect": "Another Way's Sunday gathering this week is a shared meal for Epiphany."
+  },
+  {
+   "name": "Commissioning Service",
+   "org": "CotE",
+   "cat": "P",
+   "date": "2027-01-16",
+   "dur": 60,
+   "where": "Epiphany House",
+   "meta": "At the end of the Quiet Day (10am–4pm) · contact cote@epiphanyhouse.co.uk",
+   "expect": "The annual commissioning of CotE Members and Companions, at the end of the Quiet Day. Family and friends welcome. More details to follow."
   },
   {
    "name": "Kres",

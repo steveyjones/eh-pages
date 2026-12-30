@@ -32,7 +32,7 @@ GitHub Pages caches files for up to 10 minutes, so allow about 15 minutes for a 
 - **Cancel one gathering on one date:** add `"skip": ["2026-12-10"]` to it.
 - **A break with no regular gatherings:** add to `closures`, e.g. `{"from": "2026-12-21", "to": "2027-01-02", "name": "Christmas break"}`. Bank holidays are handled automatically.
 - **Change a time:** edit `t` (24-hour). Remove `t` for "time to be confirmed".
-- **One-off event:** add to `special`: `{"name": "...", "date": "2027-03-01", "t": "19:00", "dur": 60, "cat": "P", "where": "Epiphany House", "expect": ""}`. Events in the Outlook calendar are added automatically too.
+- **One-off event:** add to `special`: `{"name": "...", "date": "2027-03-01", "t": "19:00", "dur": 60, "cat": "P", "where": "Epiphany House", "expect": ""}`. Add `"away": true` if it is not at Epiphany House, so calendar entries carry the right place. Events in the Outlook calendar are added automatically too.
 
 ## Not covered here
 

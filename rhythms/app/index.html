@@ -460,7 +460,7 @@ body{background:var(--bg);margin:0}
   function openCal(info){
     var g=everything().filter(function(x){return x.name===info.n})[0]; if(!g||!g.t) return;
     var p=info.d.split('-'), d=new Date(+p[0],+p[1]-1,+p[2]), s=at(d,g.t), e=new Date(s.getTime()+g.dur*60000), q=encodeURIComponent;
-    var title=g.name+(g.org?' — hosted by '+g.org:'')+' · Epiphany House', desc=g.expect+'\n'+(g.meta||'')+'\nPlease check with the organiser before you come.', loc=g.where==='Online on Zoom'?'Online (Zoom)':(g.where&&g.where!=='Epiphany House'?g.where+', ':'')+'Epiphany House, Truro';
+    var title=g.name+(g.org?' — hosted by '+g.org:'')+' · Epiphany House', desc=g.expect+'\n'+(g.meta||'')+'\nPlease check with the organiser before you come.', loc=g.away?g.where:g.where==='Online on Zoom'?'Online (Zoom)':(g.where&&g.where!=='Epiphany House'?g.where+', ':'')+'Epiphany House, Truro';
     var ms='?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject='+q(title)+'&startdt='+q(s.toISOString())+'&enddt='+q(e.toISOString())+'&body='+q(desc)+'&location='+q(loc);
     var opts=[['Google Calendar','','#4285F4','https://calendar.google.com/calendar/render?action=TEMPLATE&text='+q(title)+'&dates='+gstamp(s)+'/'+gstamp(e)+'&ctz=Europe/London&details='+q(desc)+'&location='+q(loc)],
       ['Apple Calendar','iPhone, iPad, Mac','#8E8E93',null],['Outlook','Outlook.com, Hotmail','#0F6CBD','https://outlook.live.com/calendar/0/deeplink/compose'+ms],['Microsoft 365','Work or school','#D83B01','https://outlook.office.com/calendar/0/deeplink/compose'+ms]];

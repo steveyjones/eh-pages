@@ -7,7 +7,7 @@
   "add: extra dates a weekly or monthly gathering also happens on, e.g. moving December's Social Action Group to [\"2026-12-15\"].",
   "monthly rule: wd weekday, n which one in the month; wk 1 = 'that weekday in week n', week 1 starting on the month's first Monday.",
   "closures: date ranges with no regular gatherings (shown as 'not meeting'). Bank holidays are added automatically.",
-  "special: one-off events added by hand. Outlook calendar events are added automatically as well."
+  "special: one-off events added by hand. Outlook calendar events are added automatically as well. Add \"away\": true if it is not at Epiphany House."
  ],
  "weekly": [
   {
@@ -22,7 +22,7 @@
    "t": "08:30",
    "dur": 30,
    "where": "Chapel",
-   "meta": "Monday to Thursday · hosted by Another Way & the EH team",
+   "meta": "Mon & Wed hosted by Another Way (Mondays also on Zoom) · Tue & Thu hosted by the EH team",
    "expect": "Thirty minutes of simple shared prayer, readings and silence.",
    "skip": [
     "2026-12-09",
@@ -68,7 +68,11 @@
    "dur": 90,
    "where": "Godrevy Room",
    "meta": "Sundays · contact anotherway@trurocathedral.org.uk",
-   "expect": "An informal community gathering. Come as you are."
+   "expect": "An informal community gathering. Come as you are.",
+   "skip": [
+    "2027-01-03",
+    "2027-01-24"
+   ]
   },
   {
    "name": "Eucharist",
@@ -229,5 +233,40 @@
    "name": "Christmas break"
   }
  ],
- "special": []
+ "special": [
+  {
+   "name": "Epiphany Agape Meal",
+   "org": "Another Way",
+   "cat": "H",
+   "date": "2027-01-03",
+   "t": "10:30",
+   "dur": 90,
+   "where": "Epiphany House",
+   "meta": "In place of the usual Sunday Gathering · contact anotherway@trurocathedral.org.uk",
+   "expect": "Another Way's Sunday gathering this week is a shared meal for Epiphany."
+  },
+  {
+   "name": "Kres",
+   "org": "Another Way",
+   "cat": "P",
+   "date": "2027-01-17",
+   "t": "18:00",
+   "dur": 60,
+   "where": "Truro Cathedral",
+   "away": true,
+   "meta": "Contact anotherway@trurocathedral.org.uk",
+   "expect": "Ambient music, poetry and visual arts. Free to attend, all welcome."
+  },
+  {
+   "name": "St Agnes Pilgrimage",
+   "org": "Another Way",
+   "cat": "P",
+   "date": "2027-01-24",
+   "dur": 60,
+   "where": "St Agnes",
+   "away": true,
+   "meta": "No Sunday Gathering at the house today · contact anotherway@trurocathedral.org.uk",
+   "expect": "A pilgrimage with Another Way. Time and meeting place to be confirmed."
+  }
+ ]
 }

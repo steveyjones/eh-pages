@@ -217,7 +217,7 @@ $bh += eh_rhythm_closures();
                 else $L[] = 'RDATE;TZID=Europe/London:' . str_replace('-', '', $ymd) . 'T' . str_replace(':', '', $e['t']) . '00';
             }
         }
-        $where = $e['where'] === 'Online on Zoom' ? 'Online (Zoom)' : (($e['where'] && $e['where'] !== 'Epiphany House') ? $e['where'] . ', ' : '') . 'Epiphany House, Truro';
+        $where = !empty($e['away']) ? $e['where'] : ($e['where'] === 'Online on Zoom' ? 'Online (Zoom)' : (($e['where'] && $e['where'] !== 'Epiphany House') ? $e['where'] . ', ' : '') . 'Epiphany House, Truro');
         $L[] = 'SUMMARY:' . eh_ics_escape($title);
         $L[] = 'LOCATION:' . eh_ics_escape($where);
         $L[] = 'DESCRIPTION:' . eh_ics_escape(trim(($e['expect'] ?? '') . "\n" . ($e['meta'] ?? '') . "\n\n" . $note));

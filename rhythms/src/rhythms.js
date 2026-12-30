@@ -91,7 +91,7 @@
     var g=c.g, s=at(c.d,g.t), e=new Date(s.getTime()+g.dur*60000);
     return {title:g.name+(g.org?' — hosted by '+g.org:'')+' · Epiphany House', s:s, e:e,
       desc:g.expect+'\n'+(g.meta||'')+'\nPlease check with the organiser before you come.',
-      loc:g.where==='Online on Zoom'?'Online (Zoom)':(g.where&&g.where!=='Epiphany House'?g.where+', ':'')+'Epiphany House, Truro, Cornwall'};
+      loc:g.away?g.where:g.where==='Online on Zoom'?'Online (Zoom)':(g.where&&g.where!=='Epiphany House'?g.where+', ':'')+'Epiphany House, Truro, Cornwall'};
   }
   function utc(d){return d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')}
   function icsText(x){
@@ -230,7 +230,7 @@
       var g=o.g, t=fmtT(g.t);
       h+='<article class="eh-m"><div class="when"><span class="pat">'+DAYL[wd(o.d)]+'</span>'
         +'<div class="nextd">'+o.d.getDate()+' '+MON[o.d.getMonth()]+' '+o.d.getFullYear()+'<small style="margin:4px 0 0">'+t.join('')+'</small></div></div>'
-        +'<div><div class="eh-name"><i class="dot" style="background:'+COL[g.cat]+'"></i>'+esc(g.name)+'</div>'
+        +'<div><div class="eh-name"><i class="dot" style="background:'+COL[g.cat]+'"></i>'+esc(g.name)+(g.org?' <span class="org">— hosted by '+esc(g.org)+'</span>':'')+'</div>'
         +(g.expect?'<p class="eh-expect">'+esc(g.expect)+'</p>':'')
         +'<div class="eh-meta"><b style="color:'+TXT[g.cat]+'">'+LAB[g.cat]+'</b> · '+esc(g.where||'Epiphany House')+'</div></div>'
         +'<div class="eh-calcell">'+calLink(g,o.d)+'</div></article>';
